@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬 표준 라이브러리 string 코드 예제 (45선)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #1e293b;
+            --code-text: #f8fafc;
+            --output-bg: #f1f5f9;
+            --accent: #0ea5e9;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.2);
+        }
+        header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.92;
+            margin-bottom: 1rem;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        .toc {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .toc h2 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+        .toc ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.5rem;
+        }
+        .toc a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            display: block;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .toc a:hover {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+        section {
+            margin-bottom: 3rem;
+        }
+        h2.section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        th, td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background-color: #f1f5f9;
+            font-weight: 700;
+            color: #334155;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        code.inline {
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            font-size: 0.9em;
+        }
+        .example-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .example-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.85rem;
+        }
+        .example-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .copy-btn {
+            background: #e2e8f0;
+            border: none;
+            color: #334155;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .copy-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 1.1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin-bottom: 0.85rem;
+        }
+        .output-box {
+            background: var(--output-bg);
+            border-left: 4px solid var(--accent);
+            padding: 0.85rem 1rem;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            font-size: 0.88rem;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+        .output-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+            display: block;
+            font-family: sans-serif;
+        }
+        .note {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-top: 0.6rem;
+        }
+        .widget-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+        .widget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .widget-control label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: #475569;
+        }
+        .widget-control input, .widget-control select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.92rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+        .stat-item {
+            background: #f1f5f9;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-item .val {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .stat-item .lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .caesar-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            margin: 0.5rem 0;
+        }
+        .caesar-cell {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e2e8f0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .caesar-cell.shifted {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .bar-chart {
+            margin-top: 1rem;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 150px;
+            padding: 1rem 0.5rem 0.25rem 0.5rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .bar-col {
+            flex: 1;
+            min-width: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .bar-fill {
+            width: 100%;
+            background: var(--primary);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s;
+        }
+        .bar-val {
+            font-size: 0.7rem;
+            color: #475569;
+            margin-bottom: 2px;
+        }
+        .bar-lbl {
+            font-size: 0.75rem;
+            font-family: monospace;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <span class="badge">Python 3.14 표준 라이브러리</span>
+            <span class="badge">무설치 내장 모듈</span>
+        </div>
+        <h1>파이썬 string 모듈 코드 예제 45선</h1>
+        <p>문자열 상수, 사용자 정의 서식 지정(Formatter), 템플릿 치환(Template), 단어 변환(capwords) 및 실생활 융합 프로젝트까지 한눈에 익히는 완벽 가이드</p>
+        <pre style="background: rgba(15, 23, 42, 0.75); margin-bottom: 0;">import string  # 별도의 pip install 없이 바로 사용 가능</pre>
+    </header>
+
+    <nav class="toc">
+        <h2>목차 바로가기</h2>
+        <ul>
+            <li><a href="#sec-overview">0. 주요 상수·클래스·메서드 요약</a></li>
+            <li><a href="#sec-1">Ⅰ. 문자열 상수 예제 (01~10)</a></li>
+            <li><a href="#sec-2">Ⅱ. 문자열 상수 응용 예제 (11~15)</a></li>
+            <li><a href="#sec-3">Ⅲ. Formatter 클래스 예제 (16~24)</a></li>
+            <li><a href="#sec-4">Ⅳ. 문자열 서식 지정 문법 (25~31)</a></li>
+            <li><a href="#sec-5">Ⅴ. Template 클래스 예제 (32~38)</a></li>
+            <li><a href="#sec-6">Ⅵ. capwords() 함수 예제 (39~41)</a></li>
+            <li><a href="#sec-7">Ⅶ. 실생활 융합 프로젝트 (42~45)</a></li>
+            <li><a href="#sec-8">Ⅷ. 전체 45개 예제 학습 체계</a></li>
+        </ul>
+    </nav>
+
+    <!-- 0. 요약 -->
+    <section id="sec-overview">
+        <h2 class="section-title">0. 주요 상수와 클래스 및 메서드 (Python 3.14 기준)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 28%;">상수·클래스·함수</th>
+                    <th>기능 설명</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code class="inline">ascii_letters</code></td><td>영문 대소문자 전체 (a-z, A-Z)</td></tr>
+                <tr><td><code class="inline">ascii_lowercase</code></td><td>영문 소문자 (a-z)</td></tr>
+                <tr><td><code class="inline">ascii_uppercase</code></td><td>영문 대문자 (A-Z)</td></tr>
+                <tr><td><code class="inline">digits</code></td><td>10진수 숫자 문자 (0-9)</td></tr>
+                <tr><td><code class="inline">hexdigits</code></td><td>16진수 문자 (0-9, a-f, A-F)</td></tr>
+                <tr><td><code class="inline">octdigits</code></td><td>8진수 문자 (0-7)</td></tr>
+                <tr><td><code class="inline">punctuation</code></td><td>ASCII 구두점 및 특수문자</td></tr>
+                <tr><td><code class="inline">printable</code></td><td>출력 가능한 모든 ASCII 문자 (영문자, 숫자, 구두점, 공백)</td></tr>
+                <tr><td><code class="inline">whitespace</code></td><td>공백 문자 (스페이스, 탭, 줄바꿈 등)</td></tr>
+                <tr><td><code class="inline">Formatter</code></td><td>사용자 정의 문자열 서식 처리 클래스</td></tr>
+                <tr><td><code class="inline">Template</code></td><td>달러 기호($)를 이용한 안전한 문자열 치환 클래스</td></tr>
+                <tr><td><code class="inline">capwords()</code></td><td>공백을 정리하고 각 단어의 첫 글자를 대문자로 변환</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Ⅰ. 문자열 상수 예제 -->
+    <section id="sec-1">
+        <h2 class="section-title">Ⅰ. 문자열 상수 예제</h2>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 01. 모든 문자열 상수 출력하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+print("영문자:", string.ascii_letters)
+print("소문자:", string.ascii_lowercase)
+print("대문자:", string.ascii_uppercase)
+print("10진수:", string.digits)
+print("16진수:", string.hexdigits)
+print("8진수:", string.octdigits)
+print("특수문자:", string.punctuation)
+print("출력 문자:", repr(string.printable))
+print("공백 문자:", repr(string.whitespace))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>영문자: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+소문자: abcdefghijklmnopqrstuvwxyz
+대문자: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+10진수: 0123456789
+16진수: 0123456789abcdefABCDEF
+8진수: 01234567
+특수문자: !"#$%&'()*+,-./:;&lt;=&gt;?@[\]^_`{|}~
+출력 문자: '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!"#$%&\'()*+,-./:;&lt;=&gt;?@[\\]^_`{|}~ \t\n\r\x0b\x0c'
+공백 문자: ' \t\n\r\x0b\x0c'</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 02. 영문 소문자 출력하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+for i, ch in enumerate(string.ascii_lowercase, 1):
+    print(i, ch)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>1 a
+2 b
+3 c
+...
+25 y
+26 z</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 03. 영문 대문자를 숫자로 변환하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+alphabet = string.ascii_uppercase
+text = "PYTHON"
+
+for ch in text:
+    number = alphabet.index(ch) + 1
+    print(ch, number)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>P 16
+Y 25
+T 20
+H 8
+O 15
+N 14</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 04. 문자열에서 숫자만 추출하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "Python 3.14, Student 1305"
+result = ""
+
+for ch in text:
+    if ch in string.digits:
+        result += ch
+
+print(result)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>3141305</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 05. 16진수 문자열 검사하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+def is_hex(text):
+    return bool(text) and all(
+        ch in string.hexdigits for ch in text
+    )
+
+print(is_hex("1A3F"))
+print(is_hex("12GH"))
+print(is_hex("FF00FF"))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>True
+False
+True</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 06. 8진수 문자열 검사하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+def is_octal(text):
+    return bool(text) and all(
+        ch in string.octdigits for ch in text
+    )
+
+print(is_octal("1237"))
+print(is_octal("1289"))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>True
+False</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 07. 특수문자 제거하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "Hello, Python! How are you?"
+result = ""
+
+for ch in text:
+    if ch not in string.punctuation:
+        result += ch
+
+print(result)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>Hello Python How are you</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 08. 공백 문자 제거하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "Hello\tPython\nHello World"
+result = "".join(
+    ch for ch in text
+    if ch not in string.whitespace
+)
+
+print(result)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>HelloPythonHelloWorld</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 09. 문자의 종류 판별하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "Python 3.14!"
+
+for ch in text:
+    if ch in string.ascii_uppercase:
+        kind = "대문자"
+    elif ch in string.ascii_lowercase:
+        kind = "소문자"
+    elif ch in string.digits:
+        kind = "숫자"
+    elif ch in string.punctuation:
+        kind = "특수문자"
+    elif ch in string.whitespace:
+        kind = "공백"
+    else:
+        kind = "기타"
+    print(repr(ch), kind)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>'P' 대문자
+'y' 소문자
+'t' 소문자
+'h' 소문자
+'o' 소문자
+'n' 소문자
+' ' 공백
+'3' 숫자
+'.' 특수문자
+'1' 숫자
+'4' 숫자
+'!' 특수문자</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 10. 문자열 구성 요소 개수 분석하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "Hello Python 3.14!"
+upper = 0
+lower = 0
+digits = 0
+special = 0
+spaces = 0
+
+for ch in text:
+    if ch in string.ascii_uppercase:
+        upper += 1
+    elif ch in string.ascii_lowercase:
+        lower += 1
+    elif ch in string.digits:
+        digits += 1
+    elif ch in string.punctuation:
+        special += 1
+    elif ch in string.whitespace:
+        spaces += 1
+
+print("대문자:", upper)
+print("소문자:", lower)
+print("숫자:", digits)
+print("특수문자:", special)
+print("공백:", spaces)</pre>
+            <div class="stats-grid">
+                <div class="stat-item"><div class="val">2개</div><div class="lbl">대문자</div></div>
+                <div class="stat-item"><div class="val">9개</div><div class="lbl">소문자</div></div>
+                <div class="stat-item"><div class="val">3개</div><div class="lbl">숫자</div></div>
+                <div class="stat-item"><div class="val">2개</div><div class="lbl">특수문자</div></div>
+                <div class="stat-item"><div class="val">2개</div><div class="lbl">공백</div></div>
+            </div>
+            <p class="note">분석 대상: <code class="inline">Hello Python 3.14!</code> — 전체 18개 문자</p>
+        </div>
+    </section>
+
+    <!-- Ⅱ. 문자열 상수 응용 예제 -->
+    <section id="sec-2">
+        <h2 class="section-title">Ⅱ. 문자열 상수 응용 예제</h2>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 11. 무작위 비밀번호 생성하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+import secrets
+
+characters = (
+    string.ascii_letters
+    + string.digits
+    + string.punctuation
+)
+
+password = "".join(
+    secrets.choice(characters)
+    for _ in range(16)
+)
+
+print("생성된 비밀번호:", password)</pre>
+            <p class="note">실행할 때마다 다른 비밀번호가 생성됩니다. 보안 목적의 난수 생성에는 <code class="inline">random</code>보다 <code class="inline">secrets</code>가 적합합니다.</p>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 12. 비밀번호 구성 조건 검사하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+password = input("비밀번호: ")
+
+upper = any(ch in string.ascii_uppercase for ch in password)
+lower = any(ch in string.ascii_lowercase for ch in password)
+digit = any(ch in string.digits for ch in password)
+special = any(ch in string.punctuation for ch in password)
+
+if len(password) >= 12 and all([upper, lower, digit, special]):
+    print("구성 조건 충족")
+else:
+    print("구성 조건 불충족")</pre>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 13. 알파벳 빈도 분석하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "Python Programming".lower()
+counts = dict.fromkeys(string.ascii_lowercase, 0)
+
+for ch in text:
+    if ch in counts:
+        counts[ch] += 1
+
+for ch, count in counts.items():
+    if count > 0:
+        print(ch, "*" * count, count)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>a * 1
+g ** 2
+h * 1
+i * 1
+m ** 2
+n ** 2
+o ** 2
+p ** 2
+r ** 2
+t * 1
+y * 1</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 14. 카이사르 암호 만들기 (시뮬레이션 포함)</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+def encrypt(text, shift):
+    alphabet = string.ascii_lowercase
+    result = ""
+    for ch in text:
+        if ch in alphabet:
+            index = alphabet.index(ch)
+            index = (index + shift) % 26
+            result += alphabet[index]
+        else:
+            result += ch
+    return result
+
+text = "hello python"
+encrypted = encrypt(text, 3)
+decrypted = encrypt(encrypted, -3)
+
+print("평문:", text)
+print("암호문:", encrypted)
+print("복호문:", decrypted)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>평문: hello python
+암호문: khoor sbwkrq
+복호문: hello python</div>
+
+            <div class="widget-box">
+                <strong>카이사르 암호 실시간 시뮬레이션</strong>
+                <div class="widget-grid" style="margin-top:0.75rem;">
+                    <div class="widget-control">
+                        <label for="caesar-text">평문 (영문 소문자)</label>
+                        <input type="text" id="caesar-text" value="hello python" oninput="updateCaesar()">
+                    </div>
+                    <div class="widget-control">
+                        <label for="caesar-shift">이동 거리: <span id="shift-val">3</span></label>
+                        <input type="range" id="caesar-shift" min="0" max="25" value="3" oninput="updateCaesar()">
+                    </div>
+                </div>
+                <div id="caesar-map-orig" class="caesar-row"></div>
+                <div id="caesar-map-enc" class="caesar-row"></div>
+                <div class="output-box" style="margin-top:0.75rem;">암호화 결과: <strong id="caesar-result">khoor sbwkrq</strong></div>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 15. 모든 두 자리 영문 코드 생성하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+count = 0
+for a in string.ascii_uppercase:
+    for b in string.ascii_uppercase:
+        print(a + b, end=" ")
+        count += 1
+    print()
+
+print("전체 개수:", count)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>AA AB AC ... AZ
+BA BB BC ... BZ
+...
+ZA ZB ZC ... ZZ
+전체 개수: 676</div>
+            <p class="note">전체 경우의 수: <strong>26² = 676</strong> — 완전탐색 및 중첩 반복문을 학습하기에 적합한 예제입니다.</p>
+        </div>
+    </section>
+
+    <!-- Ⅲ. Formatter 클래스 예제 -->
+    <section id="sec-3">
+        <h2 class="section-title">Ⅲ. Formatter 클래스 예제</h2>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 16. format() — 기본 서식 지정</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+formatter = Formatter()
+result = formatter.format(
+    "이름: {name}, 점수: {score}",
+    name="홍길동",
+    score=98
+)
+print(result)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>이름: 홍길동, 점수: 98</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 17. vformat() — 튜플과 딕셔너리 전달</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+formatter = Formatter()
+args = ("홍길동", 95)
+kwargs = {"subject": "정보"}
+
+result = formatter.vformat(
+    "{0}: {subject} {1}점",
+    args,
+    kwargs
+)
+print(result)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>홍길동: 정보 95점</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 18. parse() — 서식 문자열 분석</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+formatter = Formatter()
+text = "이름={name}, 점수={score:.2f}"
+
+for item in formatter.parse(text):
+    print(item)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>('이름=', 'name', '', None)
+(', 점수=', 'score', '.2f', None)</div>
+            <p class="note">반환되는 튜플의 구조: <code class="inline">(literal_text, field_name, format_spec, conversion)</code></p>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 19. get_field() — 필드 탐색하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+formatter = Formatter()
+data = {"name": "홍길동", "score": 95}
+
+value, key = formatter.get_field(
+    "student[score]",
+    (),
+    {"student": data}
+)
+print(value)
+print(key)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>95
+student</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 20. get_value() — 값 가져오기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+formatter = Formatter()
+args = (10, 20, 30)
+kwargs = {"name": "Python"}
+
+print(formatter.get_value(1, args, kwargs))
+print(formatter.get_value("name", args, kwargs))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>20
+Python</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 21. format_field() — 숫자 서식 지정</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+formatter = Formatter()
+print(formatter.format_field(3.141592, ".3f"))
+print(formatter.format_field(1234567, ",d"))
+print(formatter.format_field(255, "08b"))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>3.142
+1,234,567
+11111111</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 22. convert_field() — 자료 표현 변환</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+formatter = Formatter()
+text = "안녕\nPython"
+
+print(formatter.convert_field(text, "s"))
+print(formatter.convert_field(text, "r"))
+print(formatter.convert_field(text, "a"))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>안녕
+Python
+'안녕\nPython'
+'\uc548\ub155\nPython'</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 23. check_unused_args() — 사용하지 않은 인자 검사</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+class StrictFormatter(Formatter):
+    def check_unused_args(self, used_args, args, kwargs):
+        all_args = set(range(len(args))) | set(kwargs)
+        unused = all_args - used_args
+        if unused:
+            raise ValueError(f"사용하지 않은 인자: {unused}")
+
+formatter = StrictFormatter()
+try:
+    print(formatter.format(
+        "{name}",
+        name="홍길동",
+        score=95
+    ))
+except ValueError as error:
+    print(error)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>사용하지 않은 인자: {'score'}</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 24. 객체 지향 사용자 정의 Formatter</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Formatter
+
+class MyFormatter(Formatter):
+    def format_field(self, value, spec):
+        if spec == "upper":
+            return str(value).upper()
+        if spec == "lower":
+            return str(value).lower()
+        if spec == "square":
+            return str(value ** 2)
+        return super().format_field(value, spec)
+
+formatter = MyFormatter()
+print(formatter.format("{:upper}", "python"))
+print(formatter.format("{:lower}", "HELLO"))
+print(formatter.format("{:square}", 12))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>PYTHON
+hello
+144</div>
+        </div>
+    </section>
+
+    <!-- Ⅳ. 문자열 서식 지정 문법 -->
+    <section id="sec-4">
+        <h2 class="section-title">Ⅳ. 문자열 서식 지정 문법</h2>
+        <p class="note" style="margin-bottom: 1.25rem;">다음 예제에서는 <code class="inline">Formatter</code>와 서식 지정 문법을 공유하는 내장 문자열 메서드 <code class="inline">str.format()</code>을 활용합니다.</p>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 25. 문자열 정렬하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>text = "Python"
+
+print("|{:&lt;20}|".format(text))
+print("|{:^20}|".format(text))
+print("|{:&gt;20}|".format(text))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>|Python              |
+|       Python       |
+|              Python|</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 26. 채움 문자 지정하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>print("{:*^20}".format("Python"))
+print("{:=^20}".format("Python"))
+print("{:-&gt;20}".format("Python"))
+print("{:_&lt;20}".format("Python"))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>*******Python*******
+=======Python=======
+--------------Python
+Python______________</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 27. 진법 변환하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>number = 255
+
+print("2진수: {:b}".format(number))
+print("8진수: {:o}".format(number))
+print("10진수: {:d}".format(number))
+print("16진수: {:x}".format(number))
+print("16진수: {:X}".format(number))
+
+print("\n접두사 포함")
+print("{:#b}".format(number))
+print("{:#o}".format(number))
+print("{:#x}".format(number))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>2진수: 11111111
+8진수: 377
+10진수: 255
+16진수: ff
+16진수: FF
+
+접두사 포함
+0b11111111
+0o377
+0xff</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 28. 실수의 다양한 표현</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import math
+
+x = math.pi
+print("{:.2f}".format(x))
+print("{:.4f}".format(x))
+print("{:.6f}".format(x))
+print("{:.3e}".format(x))
+print("{:.4g}".format(x))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>3.14
+3.1416
+3.141593
+3.142e+00
+3.142</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 29. 부호와 0 채우기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>print("{:+d}".format(123))
+print("{:+d}".format(-123))
+print("{:08d}".format(123))
+print("{:+08d}".format(123))
+print("{:08d}".format(-123))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>+123
+-123
+00000123
++0000123
+-0000123</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 30. 금액 및 백분율 표현</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>price = 1250000
+rate = 0.87654
+
+print("금액: {:,}원".format(price))
+print("비율: {:.2%}".format(rate))
+print("금액: {:_}".format(price))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>금액: 1,250,000원
+비율: 87.65%
+금액: 1_250_000</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 31. Python 3.14의 소수 부분 자릿수 구분</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from decimal import Decimal
+
+x = Decimal("1234567.123456789")
+print(format(x, ",.9,f"))
+print(format(x, "_.9_f"))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>1,234,567.123,456,789
+1_234_567.123_456_789</div>
+            <p class="note">이 예제는 <strong>Python 3.14 이상</strong>을 대상으로 합니다.</p>
+
+            <div class="widget-box">
+                <strong>문자열 서식 지정 실시간 실습</strong>
+                <div class="widget-grid" style="margin-top:0.75rem;">
+                    <div class="widget-control">
+                        <label for="fmt-num">숫자 입력</label>
+                        <input type="number" id="fmt-num" value="12345.6789" step="any" oninput="updateFormatSim()">
+                    </div>
+                    <div class="widget-control">
+                        <label for="fmt-type">출력 형식</label>
+                        <select id="fmt-type" onchange="updateFormatSim()">
+                            <option value="f">고정 소수점 (f)</option>
+                            <option value="e">과학적 표기법 (e)</option>
+                            <option value="%">백분율 (%)</option>
+                            <option value=",f">천 단위 구분 (,f)</option>
+                        </select>
+                    </div>
+                    <div class="widget-control">
+                        <label for="fmt-prec">소수점 이하 자릿수</label>
+                        <input type="number" id="fmt-prec" value="2" min="0" max="10" oninput="updateFormatSim()">
+                    </div>
+                    <div class="widget-control">
+                        <label for="fmt-width">최소 출력 너비</label>
+                        <input type="number" id="fmt-width" value="20" min="1" max="40" oninput="updateFormatSim()">
+                    </div>
+                    <div class="widget-control">
+                        <label for="fmt-align">정렬 방식</label>
+                        <select id="fmt-align" onchange="updateFormatSim()">
+                            <option value="<">왼쪽 (&lt;)</option>
+                            <option value="^">가운데 (^)</option>
+                            <option value=">" selected>오른쪽 (&gt;)</option>
+                        </select>
+                    </div>
+                    <div class="widget-control">
+                        <label for="fmt-fill">채움 문자</label>
+                        <select id="fmt-fill" onchange="updateFormatSim()">
+                            <option value=" ">공백</option>
+                            <option value="*">*</option>
+                            <option value="-">-</option>
+                            <option value="_">_</option>
+                        </select>
+                    </div>
+                </div>
+                <pre id="fmt-code-preview" style="margin-bottom:0.5rem;">print(format(12345.6789, " >20.2f"))</pre>
+                <div class="output-box">예상 출력 결과: <span id="fmt-output-preview">|            12345.68|</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ⅴ. Template 클래스 예제 -->
+    <section id="sec-5">
+        <h2 class="section-title">Ⅴ. Template 클래스 예제</h2>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 32. substitute() — 문자열 치환</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Template
+
+# 뒤에 문자가 바로 붙는 변수는 중괄호(${변수})로 구분
+template = Template(
+    "${name} 학생의 ${subject} 점수는 ${score}점입니다."
+)
+
+result = template.substitute(
+    name="홍길동",
+    subject="정보",
+    score=98
+)
+print(result)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>홍길동 학생의 정보 점수는 98점입니다.</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 33. 딕셔너리를 이용한 문자열 치환</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Template
+
+template = Template(
+    "학번: $id, 이름: $name, 점수: $score"
+)
+
+student = {
+    "id": 1305,
+    "name": "홍길동",
+    "score": 95
+}
+
+print(template.substitute(student))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>학번: 1305, 이름: 홍길동, 점수: 95</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 34. safe_substitute() — 누락된 값 처리</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Template
+
+template = Template("이름: $name, 점수: $score")
+
+print(template.safe_substitute(name="홍길동"))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>이름: 홍길동, 점수: $score</div>
+            <p class="note"><code class="inline">substitute()</code>는 필요한 값이 없으면 <code class="inline">KeyError</code> 예외가 발생하지만, <code class="inline">safe_substitute()</code>는 해당 치환 부분을 그대로 유지합니다.</p>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 35. is_valid() — 템플릿 문법 검사</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Template
+
+t1 = Template("Hello $name")
+t2 = Template("Hello $")
+t3 = Template("Hello ${name}")
+
+print(t1.is_valid())
+print(t2.is_valid())
+print(t3.is_valid())</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>True
+False
+True</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 36. get_identifiers() — 변수 이름 추출</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Template
+
+template = Template(
+    "$name 학생은 $subject 과목에서 "
+    "${score}점을 받았습니다. $name"
+)
+
+variables = template.get_identifiers()
+print(variables)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>['name', 'subject', 'score']</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 37. 사용자 정의 구분 기호</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Template
+
+class MyTemplate(Template):
+    delimiter = "@"
+
+template = MyTemplate("이름: @name, 점수: @score")
+print(template.substitute(name="홍길동", score=100))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>이름: 홍길동, 점수: 100</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 38. HTML 코드 자동 생성하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Template
+from html import escape
+
+template = Template("""&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;$title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;$title&lt;/h1&gt;
+    &lt;p&gt;$content&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;""")
+
+html = template.substitute(
+    title=escape("파이썬 프로그래밍"),
+    content=escape("문자열 템플릿을 학습합니다.")
+)
+
+with open("example.html", "w", encoding="utf-8") as file:
+    file.write(html)
+
+print("HTML 파일 생성 완료")</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>HTML 파일 생성 완료</div>
+        </div>
+    </section>
+
+    <!-- Ⅵ. capwords() 함수 예제 -->
+    <section id="sec-6">
+        <h2 class="section-title">Ⅵ. capwords() 함수 예제</h2>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 39. 영문 단어의 첫 글자 대문자 변환</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "hello python programming"
+print(string.capwords(text))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>Hello Python Programming</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 40. 공백 정리 및 대문자 변환</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "   hello    python   world   "
+print(repr(string.capwords(text)))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>'Hello Python World'</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 41. 구분 기호 지정하기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+text = "python-data-science"
+result = string.capwords(text, sep="-")
+print(result)</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>Python-Data-Science</div>
+        </div>
+    </section>
+
+    <!-- Ⅶ. 실생활 융합 프로젝트 -->
+    <section id="sec-7">
+        <h2 class="section-title">Ⅶ. 실생활 융합 프로젝트</h2>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 42. 학생 성적 보고서 자동 생성</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>from string import Template
+
+students = [
+    {"id": 1301, "name": "김민수", "score": 95},
+    {"id": 1302, "name": "이서연", "score": 87},
+    {"id": 1303, "name": "박지우", "score": 98},
+    {"id": 1304, "name": "최현우", "score": 92}
+]
+
+template = Template(
+    "학번: $id | 이름: $name | 점수: $score | 등급: $grade"
+)
+
+def get_grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    elif score >= 60:
+        return "D"
+    return "E"
+
+reports = []
+for student in students:
+    data = student.copy()
+    data["grade"] = get_grade(student["score"])
+    reports.append(template.substitute(data))
+
+print("\n".join(reports))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>학번: 1301 | 이름: 김민수 | 점수: 95 | 등급: A
+학번: 1302 | 이름: 이서연 | 점수: 87 | 등급: B
+학번: 1303 | 이름: 박지우 | 점수: 98 | 등급: A
+학번: 1304 | 이름: 최현우 | 점수: 92 | 등급: A</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 43. 데이터 시각화 — 알파벳 빈도 분석</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+import matplotlib.pyplot as plt
+
+text = """Python is a powerful programming language.
+Python is useful for mathematics, science,
+artificial intelligence and data analysis."""
+
+counts = dict.fromkeys(string.ascii_lowercase, 0)
+for ch in text.lower():
+    if ch in counts:
+        counts[ch] += 1
+
+plt.figure(figsize=(12, 5))
+plt.bar(counts.keys(), counts.values())
+plt.title("Alphabet Frequency Analysis")
+plt.xlabel("Alphabet")
+plt.ylabel("Frequency")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.show()</pre>
+            <div id="freq-chart" class="bar-chart" title="Alphabet Frequency Analysis"></div>
+            <p class="note">이 예제만 외부 라이브러리인 <code class="inline">matplotlib</code>이 필요합니다.</p>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 44. 단어 빈도 분석과 정렬</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+from collections import Counter
+
+text = """Python is easy.
+Python is powerful.
+Python is useful for science."""
+
+table = str.maketrans("", "", string.punctuation)
+text = text.lower().translate(table)
+words = text.split()
+counts = Counter(words)
+
+for word, count in counts.most_common():
+    print("{:&lt;12} {:&gt;3}".format(word, count))</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>python         3
+is             3
+easy           1
+powerful       1
+useful         1
+for            1
+science        1</div>
+        </div>
+
+        <div class="example-card">
+            <div class="example-header">
+                <span class="example-title">예제 45. 객체 지향 문자열 분석기</span>
+                <button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+            </div>
+            <pre>import string
+
+class StringAnalyzer:
+    def __init__(self, text):
+        self.text = text
+
+    def count_upper(self):
+        return sum(ch in string.ascii_uppercase for ch in self.text)
+
+    def count_lower(self):
+        return sum(ch in string.ascii_lowercase for ch in self.text)
+
+    def count_digits(self):
+        return sum(ch in string.digits for ch in self.text)
+
+    def count_special(self):
+        return sum(ch in string.punctuation for ch in self.text)
+
+    def count_spaces(self):
+        return sum(ch in string.whitespace for ch in self.text)
+
+    def summary(self):
+        return {
+            "대문자": self.count_upper(),
+            "소문자": self.count_lower(),
+            "숫자": self.count_digits(),
+            "특수문자": self.count_special(),
+            "공백": self.count_spaces(),
+        }
+
+analyzer = StringAnalyzer("Python 3.14 Standard Library!")
+print(analyzer.summary())</pre>
+            <div class="output-box"><span class="output-label">실행 결과</span>{'대문자': 3, '소문자': 18, '숫자': 3, '특수문자': 2, '공백': 3}</div>
+        </div>
+    </section>
+
+    <!-- Ⅷ. 학습 체계 -->
+    <section id="sec-8">
+        <h2 class="section-title">Ⅷ. 전체 45개 예제 학습 체계</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">단계</th>
+                    <th style="width: 20%;">예제 번호</th>
+                    <th>핵심 학습 내용</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>1단계</strong></td><td>01 ~ 10</td><td>문자열 상수와 문자 판별</td></tr>
+                <tr><td><strong>2단계</strong></td><td>11 ~ 15</td><td>난수, 암호화, 빈도 분석, 완전탐색</td></tr>
+                <tr><td><strong>3단계</strong></td><td>16 ~ 24</td><td>Formatter 및 객체 지향 프로그래밍</td></tr>
+                <tr><td><strong>4단계</strong></td><td>25 ~ 31</td><td>문자열 정렬, 진법, 수치 표현</td></tr>
+                <tr><td><strong>5단계</strong></td><td>32 ~ 38</td><td>Template과 문서 자동 생성</td></tr>
+                <tr><td><strong>6단계</strong></td><td>39 ~ 41</td><td>단어 변환 및 전처리</td></tr>
+                <tr><td><strong>7단계</strong></td><td>42 ~ 45</td><td>성적 처리, 데이터 과학, 객체 지향 융합</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        Python 3.14 표준 라이브러리 <strong>string</strong> 학습 가이드 (예제 01 ~ 45)
+    </footer>
+</div>
+
+<script>
+    function copyCode(btn) {
+        const pre = btn.closest('.example-card').querySelector('pre');
+        navigator.clipboard.writeText(pre.innerText).then(() => {
+            const orig = btn.innerText;
+            btn.innerText = '복사 완료!';
+            btn.style.background = '#10b981';
+            btn.style.color = 'white';
+            setTimeout(() => {
+                btn.innerText = orig;
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 1500);
+        });
+    }
+
+    function updateCaesar() {
+        const alphabet = "abcdefghijklmnopqrstuvwxyz";
+        const text = document.getElementById("caesar-text").value.toLowerCase();
+        const shift = parseInt(document.getElementById("caesar-shift").value, 10);
+        document.getElementById("shift-val").innerText = shift;
+
+        const origRow = document.getElementById("caesar-map-orig");
+        const encRow = document.getElementById("caesar-map-enc");
+        origRow.innerHTML = "";
+        encRow.innerHTML = "";
+
+        for (let i = 0; i < 26; i++) {
+            const c1 = document.createElement("div");
+            c1.className = "caesar-cell";
+            c1.innerText = alphabet[i];
+            origRow.appendChild(c1);
+
+            const c2 = document.createElement("div");
+            c2.className = "caesar-cell shifted";
+            c2.innerText = alphabet[(i + shift) % 26];
+            encRow.appendChild(c2);
+        }
+
+        let res = "";
+        for (const ch of text) {
+            const idx = alphabet.indexOf(ch);
+            res += idx !== -1 ? alphabet[(idx + shift) % 26] : ch;
+        }
+        document.getElementById("caesar-result").innerText = res;
+    }
+
+    function updateFormatSim() {
+        const num = parseFloat(document.getElementById("fmt-num").value) || 0;
+        const type = document.getElementById("fmt-type").value;
+        const prec = Math.max(0, parseInt(document.getElementById("fmt-prec").value, 10) || 0);
+        const width = Math.max(0, parseInt(document.getElementById("fmt-width").value, 10) || 0);
+        const align = document.getElementById("fmt-align").value;
+        const fill = document.getElementById("fmt-fill").value;
+
+        const spec = `${fill}${align}${width}.${prec}${type}`;
+        document.getElementById("fmt-code-preview").innerText = `print(format(${num}, "${spec}"))`;
+
+        let formatted = "";
+        if (type === "f") {
+            formatted = num.toFixed(prec);
+        } else if (type === ",f") {
+            const parts = num.toFixed(prec).split(".");
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            formatted = parts.join(".");
+        } else if (type === "e") {
+            formatted = num.toExponential(prec);
+        } else if (type === "%") {
+            formatted = (num * 100).toFixed(prec) + "%";
+        }
+
+        if (formatted.length < width) {
+            const padLen = width - formatted.length;
+            if (align === "<") {
+                formatted = formatted + fill.repeat(padLen);
+            } else if (align === ">") {
+                formatted = fill.repeat(padLen) + formatted;
+            } else {
+                const left = Math.floor(padLen / 2);
+                const right = padLen - left;
+                formatted = fill.repeat(left) + formatted + fill.repeat(right);
+            }
+        }
+        document.getElementById("fmt-output-preview").innerText = `|${formatted}|`;
+    }
+
+    function renderFreqChart() {
+        const sampleText = `Python is a powerful programming language.
+Python is useful for mathematics, science,
+artificial intelligence and data analysis.`.toLowerCase();
+        const alphabet = "abcdefghijklmnopqrstuvwxyz";
+        const counts = {};
+        for (const ch of alphabet) counts[ch] = 0;
+        for (const ch of sampleText) {
+            if (counts[ch] !== undefined) counts[ch]++;
+        }
+        const maxVal = Math.max(...Object.values(counts));
+        const chart = document.getElementById("freq-chart");
+        for (const ch of alphabet) {
+            const val = counts[ch];
+            const col = document.createElement("div");
+            col.className = "bar-col";
+            const heightPct = maxVal > 0 ? Math.round((val / maxVal) * 95) : 0;
+            col.innerHTML = `<div class="bar-val">${val}</div><div class="bar-fill" style="height:${heightPct}px;"></div><div class="bar-lbl">${ch}</div>`;
+            chart.appendChild(col);
+        }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        updateCaesar();
+        updateFormatSim();
+        renderFreqChart();
+    });
+</script>
+</body>
+</html>
