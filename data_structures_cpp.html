@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>자료구조 C++ 예제 100선</title><style>body{font-family:Malgun Gothic,system-ui,sans-serif;background:#f1f5f9;color:#172b42;margin:0;line-height:1.75}main{max-width:1050px;margin:auto;padding:24px}header{background:#153650;color:white;padding:32px;border-radius:16px}h1{line-height:1.3}nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}nav a,button{background:#e0edf5;color:#173b55;padding:8px 12px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}article{background:white;border:1px solid #d7e0e8;border-radius:12px;padding:22px;margin:16px 0}h2{border-bottom:3px solid #347e92;padding-top:20px}pre{background:#132637;color:#e9f4ff;padding:18px;border-radius:8px;overflow:auto;line-height:1.55;font-size:15px;tab-size:4}pre.out{background:#edf5ef;color:#183d29}input[type=search]{padding:12px;width:min(90%,480px);font-size:16px}summary{cursor:pointer}.task{color:#315e70}@media print{body{background:white}button,nav,input,.controls{display:none}article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:#eee}}</style><main><header><h1>자료구조 기초부터 심화까지</h1><p>C++17 학습 예제 100선 · 핵심 원리 · 실행 코드 · 실제 출력 · 탐구 활동</p></header><p>C++17 표준 라이브러리만 사용합니다. 각 코드는 독립 실행 예제입니다. g++ -std=c++17 example.cpp -o example 명령으로 컴파일할 수 있습니다. V는 정점 수, E는 간선 수, h는 트리 높이입니다. 복잡도는 일반적인 연산 비용 모델을 기준으로 합니다. 연결 노드 예제는 지역 객체의 주소를 사용하여 수동 메모리 해제 없이 포인터의 원리를 학습합니다.</p><nav><a href="#s0">1. 자료구조 기초</a><a href="#s1">2. 배열</a><a href="#s2">3. 연결 리스트</a><a href="#s3">4. 스택</a><a href="#s4">5. 큐와 덱</a><a href="#s5">6. 트리</a><a href="#s6">7. 힙과 해시</a><a href="#s7">8. 그래프</a><a href="#s8">9. 정렬과 탐색</a><a href="#s9">10. 심화 자료구조</a></nav><div class="controls"><input oninput="filter(this.value)" placeholder="예제 제목 또는 개념 검색" type="search"/> <button onclick="window.print()">인쇄 / PDF</button><p id="progress">학습 완료 0 / 100</p></div><h2 id="s0">1. 자료구조 기초</h2><article data-search="001. 리스트 생성 vector는 동일한 타입의 원소를 연속 저장하는 가변 길이 배열이다. 인덱스는 0부터 시작하며 back()은 마지막 원소를 반환한다." id="e1"><h3>001. vector 생성</h3><p><b>핵심 원리와 실행 과정</b> — vector는 동일한 타입의 원소를 연속 저장하는 가변 길이 배열이다. 인덱스는 0부터 시작하며 back()은 마지막 원소를 반환한다.</p><p><b>복잡도:</b> 접근 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; a{10,20,30};
+    cout&lt;&lt;a[0]&lt;&lt;" "&lt;&lt;a.back();
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">10 30
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="002. 리스트 삽입 삭제 insert는 지정 반복자 위치에 삽입하며 뒤 원소를 이동한다. push_back은 끝에 추가하고 pop_back은 반환값 없이 마지막 원소를 제거한다." id="e2"><h3>002. vector 삽입 삭제</h3><p><b>핵심 원리와 실행 과정</b> — insert는 지정 반복자 위치에 삽입하며 뒤 원소를 이동한다. push_back은 끝에 추가하고 pop_back은 반환값 없이 마지막 원소를 제거한다.</p><p><b>복잡도:</b> 중간 삽입 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt; a{1,3};
+    a.insert(a.begin()+1,2);
+    a.push_back(4);
+    cout&lt;&lt;a.back()&lt;&lt;" ";
+    a.pop_back();
+    show(a);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">4 1 2 3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="003. 슬라이싱 C++에는 Python식 슬라이싱 문법이 없다. 인덱스를 2씩 증가시키며 부분 범위를 읽고 reverse로 전체 순서를 뒤집는다." id="e3"><h3>003. 부분 범위와 역순</h3><p><b>핵심 원리와 실행 과정</b> — C++에는 Python식 슬라이싱 문법이 없다. 인덱스를 2씩 증가시키며 부분 범위를 읽고 reverse로 전체 순서를 뒤집는다.</p><p><b>복잡도:</b> 복사 길이 k: O(k)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt; a(10);
+    iota(a.begin(),a.end(),0);
+    for(int i=2;i&lt;7;i+=2) cout&lt;&lt;a[i]&lt;&lt;" ";
+    cout&lt;&lt;"\n";
+    reverse(a.begin(),a.end());
+    show(a);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2 4 6 
+9 8 7 6 5 4 3 2 1 0
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="004. 튜플 const tuple은 여러 타입의 값을 묶어 변경을 제한한다. 구조적 바인딩으로 좌표를 분리한다." id="e4"><h3>004. tuple과 구조적 바인딩</h3><p><b>핵심 원리와 실행 과정</b> — const tuple은 여러 타입의 값을 묶어 변경을 제한한다. 구조적 바인딩으로 좌표를 분리한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;tuple&gt;
+using namespace std;
+
+int main() {
+    const tuple&lt;int,int&gt; p{3,4};
+    auto [x,y]=p;
+    cout&lt;&lt;x*x+y*y;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">25
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="005. 집합 중복을 제거하며 원소의 포함 여부를 평균적으로 빠르게 확인한다." id="e5"><h3>005. unordered_set 집합</h3><p><b>핵심 원리와 실행 과정</b> — 중복을 제거하며 원소의 포함 여부를 평균적으로 빠르게 확인한다.</p><p><b>복잡도:</b> 평균 포함 검사 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;unordered_set&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    unordered_set&lt;int&gt; s{1,2,2,3};
+    vector&lt;int&gt; a(s.begin(),s.end());
+    sort(a.begin(),a.end());
+    show(a);
+    cout&lt;&lt;boolalpha&lt;&lt;(s.count(2)&gt;0);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 3 
+true
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="006. 집합 연산 교집합은 공통 원소, 합집합은 전체 원소, 차집합은 한쪽에만 있는 원소이다." id="e6"><h3>006. set 집합 연산</h3><p><b>핵심 원리와 실행 과정</b> — 교집합은 공통 원소, 합집합은 전체 원소, 차집합은 한쪽에만 있는 원소이다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;set&gt;
+#include &lt;algorithm&gt;
+#include &lt;iterator&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    set&lt;int&gt; a{1,2,3},b{2,3,4};
+    vector&lt;int&gt; c;
+    set_intersection(a.begin(),a.end(),b.begin(),b.end(),back_inserter(c));
+    show(c);
+    c.clear();
+    set_union(a.begin(),a.end(),b.begin(),b.end(),back_inserter(c));
+    show(c);
+    c.clear();
+    set_difference(a.begin(),a.end(),b.begin(),b.end(),back_inserter(c));
+    show(c);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2 3 
+1 2 3 4 
+1
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="007. 사전 map은 키와 값을 연결하는 정렬 연관 컨테이너이다. count로 존재 여부를 확인한 뒤 at으로 읽는다." id="e7"><h3>007. map 사전</h3><p><b>핵심 원리와 실행 과정</b> — map은 키와 값을 연결하는 정렬 연관 컨테이너이다. count로 존재 여부를 확인한 뒤 at으로 읽는다.</p><p><b>복잡도:</b> 검색 O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    map&lt;string,int&gt; d{{"국어",90},{"정보",100}};
+    cout&lt;&lt;(d.count("수학")?d.at("수학"):0)&lt;&lt;" "&lt;&lt;d.at("정보");
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 100
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="008. 빈도 집계 각 원소를 키로 삼아 기존 빈도에 1을 더한다." id="e8"><h3>008. 빈도 집계</h3><p><b>핵심 원리와 실행 과정</b> — 각 원소를 키로 삼아 기존 빈도에 1을 더한다.</p><p><b>복잡도:</b> 평균 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;unordered_map&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    unordered_map&lt;char,int&gt; d;
+    for(char c:string("banana")) ++d[c];
+    for(char c:string("ban")) cout&lt;&lt;c&lt;&lt;":"&lt;&lt;d[c]&lt;&lt;" ";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">b:1 a:3 n:2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="009. 정렬 키 stable_sort의 비교 함수는 점수 내림차순을 지정한다. 원본 벡터 자체가 정렬된다." id="e9"><h3>009. 비교 함수 정렬</h3><p><b>핵심 원리와 실행 과정</b> — stable_sort의 비교 함수는 점수 내림차순을 지정한다. 원본 벡터 자체가 정렬된다.</p><p><b>복잡도:</b> 일반적으로 O(n log n), 추가 메모리 부족 시 O(n log² n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    vector&lt;pair&lt;string,int&gt;&gt; a{{"가",80},{"나",95},{"다",90}};
+    stable_sort(a.begin(),a.end(),[](auto x,auto y){return x.second&gt;y.second;});
+    for(auto [name,score]:a) cout&lt;&lt;name&lt;&lt;" "&lt;&lt;score&lt;&lt;"\n";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">나 95
+다 90
+가 80
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="010. 얕은 복사와 깊은 복사 shared_ptr 복사는 같은 객체를 공유한다. 역참조한 vector를 별도로 복사하면 독립적인 값 복사가 된다." id="e10"><h3>010. 공유 참조와 값 복사</h3><p><b>핵심 원리와 실행 과정</b> — shared_ptr 복사는 같은 객체를 공유한다. 역참조한 vector를 별도로 복사하면 독립적인 값 복사가 된다.</p><p><b>복잡도:</b> 복사하는 전체 원소 수에 비례</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;memory&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;shared_ptr&lt;vector&lt;int&gt;&gt;&gt; a{make_shared&lt;vector&lt;int&gt;&gt;(1,1),make_shared&lt;vector&lt;int&gt;&gt;(1,2)};
+    auto b=a;
+    vector&lt;vector&lt;int&gt;&gt; c;
+    for(auto p:a)c.push_back(*p);
+    a[0]-&gt;push_back(9);
+    show(*b[0]);
+    show(c[0]);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 9 
+1
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s1">2. 배열</h2><article data-search="011. 고정형 정수 배열 std::array는 컴파일 시 크기가 정해진 동일 타입의 배열이다. sizeof(int)는 구현에 따라 달라진다." id="e11"><h3>011. 고정형 정수 배열</h3><p><b>핵심 원리와 실행 과정</b> — std::array는 컴파일 시 크기가 정해진 동일 타입의 배열이다. sizeof(int)는 구현에 따라 달라진다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;array&gt;
+using namespace std;
+
+int main() {
+    array&lt;int,3&gt; a{2,4,6};
+    cout&lt;&lt;a[1]&lt;&lt;" "&lt;&lt;sizeof(int);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">4 4
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="012. 배열 순회 인덱스 반복문으로 위치와 값을 함께 읽는다." id="e12"><h3>012. 배열 순회</h3><p><b>핵심 원리와 실행 과정</b> — 인덱스 반복문으로 위치와 값을 함께 읽는다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;cstddef&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; a{3,1,4};
+    for(size_t i=0;i&lt;a.size();++i) cout&lt;&lt;i&lt;&lt;" "&lt;&lt;a[i]&lt;&lt;"\n";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 3
+1 1
+2 4
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="013. 최댓값 위치 현재 최댓값의 위치를 저장하고 더 큰 값을 만날 때 갱신한다." id="e13"><h3>013. 최댓값 위치</h3><p><b>핵심 원리와 실행 과정</b> — 현재 최댓값의 위치를 저장하고 더 큰 값을 만날 때 갱신한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; a{3,8,2,9,1};
+    int best=0;
+    for(int i=1;i&lt;(int)a.size();++i) if(a[i]&gt;a[best]) best=i;
+    cout&lt;&lt;best&lt;&lt;" "&lt;&lt;a[best];
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3 9
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="014. 배열 뒤집기 양쪽 인덱스의 값을 교환하여 추가 배열 없이 뒤집는다." id="e14"><h3>014. 배열 뒤집기</h3><p><b>핵심 원리와 실행 과정</b> — 양쪽 인덱스의 값을 교환하여 추가 배열 없이 뒤집는다.</p><p><b>복잡도:</b> 시간 O(n), 추가 공간 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;utility&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt; a{1,2,3,4,5};
+    int l=0,r=a.size()-1;
+    while(l&lt;r) swap(a[l++],a[r--]);
+    show(a);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">5 4 3 2 1
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="015. 이차원 배열 vector&lt;vector&lt;int&gt;&gt;는 각 행을 독립적인 벡터로 생성한다." id="e15"><h3>015. 이차원 배열</h3><p><b>핵심 원리와 실행 과정</b> — vector&lt;vector&lt;int&gt;&gt;는 각 행을 독립적인 벡터로 생성한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt; a(2,vector&lt;int&gt;(3));
+    a[0][1]=7;
+    for(auto row:a) show(row);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 7 0 
+0 0 0
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="016. 행렬 전치 행과 열의 인덱스를 서로 바꾼다." id="e16"><h3>016. 행렬 전치</h3><p><b>핵심 원리와 실행 과정</b> — 행과 열의 인덱스를 서로 바꾼다.</p><p><b>복잡도:</b> O(rc)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt; a{{1,2,3},{4,5,6}},b(3,vector&lt;int&gt;(2));
+    for(int i=0;i&lt;2;++i)for(int j=0;j&lt;3;++j)b[j][i]=a[i][j];
+    for(auto row:b)show(row);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 4 
+2 5 
+3 6
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="017. 행렬 곱 왼쪽 행과 오른쪽 열의 내적을 계산한다." id="e17"><h3>017. 행렬 곱</h3><p><b>핵심 원리와 실행 과정</b> — 왼쪽 행과 오른쪽 열의 내적을 계산한다.</p><p><b>복잡도:</b> 정사각 n차 O(n³)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    int a[2][2]={{1,2},{3,4}},b[2][2]={{2,0},{1,2}},c[2][2]={};
+    for(int i=0;i&lt;2;++i)for(int j=0;j&lt;2;++j)for(int k=0;k&lt;2;++k)c[i][j]+=a[i][k]*b[k][j];
+    for(auto &amp;row:c)show(row);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">4 4 
+10 8
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="018. 누적합 p[i]는 앞 i개 원소의 합이다. 구간 [l,r)의 합은 p[r]-p[l]이다." id="e18"><h3>018. 누적합</h3><p><b>핵심 원리와 실행 과정</b> — p[i]는 앞 i개 원소의 합이다. 구간 [l,r)의 합은 p[r]-p[l]이다.</p><p><b>복잡도:</b> 전처리 O(n), 질의 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt; a{2,4,6,8},p{0};
+    for(int x:a)p.push_back(p.back()+x);
+    show(p);
+    cout&lt;&lt;p[3]-p[1];
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 2 6 12 20 
+10
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="019. 슬라이딩 윈도 고정 길이 구간을 옮길 때 빠지는 값과 들어오는 값만 반영한다." id="e19"><h3>019. 슬라이딩 윈도</h3><p><b>핵심 원리와 실행 과정</b> — 고정 길이 구간을 옮길 때 빠지는 값과 들어오는 값만 반영한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; a{2,1,5,3,4};
+    int k=3,s=accumulate(a.begin(),a.begin()+k,0),best=s;
+    for(int i=k;i&lt;(int)a.size();++i){s+=a[i]-a[i-k];
+    best=max(best,s);
+    } cout&lt;&lt;best;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">12
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="020. 희소 행렬 map&lt;pair&lt;int,int&gt;,int&gt;에 0이 아닌 좌표와 값만 저장한다." id="e20"><h3>020. 희소 행렬</h3><p><b>핵심 원리와 실행 과정</b> — map&lt;pair&lt;int,int&gt;,int&gt;에 0이 아닌 좌표와 값만 저장한다.</p><p><b>복잡도:</b> 행렬 순회 O(rc), 삽입 O(log k), 저장 O(k)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    int a[2][3]={{0,3,0},{0,0,7}};
+    map&lt;pair&lt;int,int&gt;,int&gt; d;
+    for(int i=0;i&lt;2;++i)for(int j=0;j&lt;3;++j)if(a[i][j])d[{i,j}]=a[i][j];
+    for(auto [p,v]:d)cout&lt;&lt;p.first&lt;&lt;","&lt;&lt;p.second&lt;&lt;":"&lt;&lt;v&lt;&lt;"\n";
+    cout&lt;&lt;(d.count({0,0})?d.at({0,0}):0);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0,1:3
+1,2:7
+0
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s2">3. 연결 리스트</h2><article data-search="021. 노드 생성 노드는 값과 다음 노드 참조를 가진다." id="e21"><h3>021. 노드 생성</h3><p><b>핵심 원리와 실행 과정</b> — 노드는 값과 다음 노드 참조를 가진다.</p><p><b>복잡도:</b> O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node p{7};
+    cout&lt;&lt;p.v&lt;&lt;" "&lt;&lt;(p.next==nullptr);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">7 1
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="022. 노드 연결 next를 다른 노드로 지정하면 연결이 만들어진다." id="e22"><h3>022. 노드 연결</h3><p><b>핵심 원리와 실행 과정</b> — next를 다른 노드로 지정하면 연결이 만들어진다.</p><p><b>복잡도:</b> O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node b{2},a{1,&amp;b};
+    cout&lt;&lt;a.next-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="023. 단일 리스트 순회 nullptr을 만날 때까지 next 포인터를 따라간다." id="e23"><h3>023. 단일 리스트 순회</h3><p><b>핵심 원리와 실행 과정</b> — nullptr을 만날 때까지 next 포인터를 따라간다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node c{3},b{2,&amp;c},a{1,&amp;b};
+    for(Node* p=&amp;a;p;p=p-&gt;next)cout&lt;&lt;p-&gt;v&lt;&lt;"\n";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1
+2
+3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="024. 머리 삽입 새 노드가 기존 머리를 가리키도록 한 뒤 머리를 갱신한다." id="e24"><h3>024. 머리 삽입</h3><p><b>핵심 원리와 실행 과정</b> — 새 노드가 기존 머리를 가리키도록 한 뒤 머리를 갱신한다.</p><p><b>복잡도:</b> O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node b{2},a{1,&amp;b};
+    Node* head=&amp;b;
+    a.next=head;
+    head=&amp;a;
+    cout&lt;&lt;head-&gt;v&lt;&lt;" "&lt;&lt;head-&gt;next-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="025. 꼬리 삽입 꼬리 참조가 없으면 마지막 노드까지 순회해야 한다." id="e25"><h3>025. 꼬리 삽입</h3><p><b>핵심 원리와 실행 과정</b> — 꼬리 참조가 없으면 마지막 노드까지 순회해야 한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node c{3},b{2},a{1,&amp;b};
+    Node* p=&amp;a;
+    while(p-&gt;next)p=p-&gt;next;
+    p-&gt;next=&amp;c;
+    cout&lt;&lt;p-&gt;next-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="026. 중간 삽입 삽입할 이전 노드를 알고 있다면 두 연결만 변경한다." id="e26"><h3>026. 중간 삽입</h3><p><b>핵심 원리와 실행 과정</b> — 삽입할 이전 노드를 알고 있다면 두 연결만 변경한다.</p><p><b>복잡도:</b> O(1) (이전 노드가 주어진 경우)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node c{3},a{1,&amp;c},b{2,a.next};
+    a.next=&amp;b;
+    cout&lt;&lt;a.next-&gt;v&lt;&lt;" "&lt;&lt;a.next-&gt;next-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2 3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="027. 노드 삭제 이전 노드의 next를 변경하여 대상 노드를 연결에서 제외한다. 지역 객체이므로 delete를 사용하지 않는다." id="e27"><h3>027. 노드 삭제</h3><p><b>핵심 원리와 실행 과정</b> — 이전 노드의 next를 변경하여 대상 노드를 연결에서 제외한다. 지역 객체이므로 delete를 사용하지 않는다.</p><p><b>복잡도:</b> O(1) (이전 노드가 주어진 경우)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node c{3},b{2,&amp;c},a{1,&amp;b};
+    a.next=a.next-&gt;next;
+    cout&lt;&lt;a.next-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="028. 리스트 역전 현재 노드의 다음 참조를 저장한 후 이전 노드 방향으로 바꾼다." id="e28"><h3>028. 리스트 역전</h3><p><b>핵심 원리와 실행 과정</b> — 현재 노드의 다음 참조를 저장한 후 이전 노드 방향으로 바꾼다.</p><p><b>복잡도:</b> 시간 O(n), 추가 공간 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node c{3},b{2,&amp;c},a{1,&amp;b};
+    Node *p=&amp;a,*prev=nullptr;
+    while(p){auto nxt=p-&gt;next;
+    p-&gt;next=prev;
+    prev=p;
+    p=nxt;
+    } cout&lt;&lt;prev-&gt;v&lt;&lt;" "&lt;&lt;prev-&gt;next-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3 2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="029. 이중 연결 리스트 이전과 다음 참조를 모두 유지하면 양방향 이동이 가능하다." id="e29"><h3>029. 이중 연결 리스트</h3><p><b>핵심 원리와 실행 과정</b> — 이전과 다음 참조를 모두 유지하면 양방향 이동이 가능하다.</p><p><b>복잡도:</b> 연결 변경 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    struct D{int v;
+    D *prev=nullptr,*next=nullptr;
+    };
+    D a{1},b{2};
+    a.next=&amp;b;
+    b.prev=&amp;a;
+    cout&lt;&lt;b.prev-&gt;v&lt;&lt;" "&lt;&lt;a.next-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="030. 원형 연결 리스트 마지막 노드가 머리를 가리킨다. 시작점으로 돌아오면 순회를 끝낸다." id="e30"><h3>030. 원형 연결 리스트</h3><p><b>핵심 원리와 실행 과정</b> — 마지막 노드가 머리를 가리킨다. 시작점으로 돌아오면 순회를 끝낸다.</p><p><b>복잡도:</b> 순회 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Node { int v; Node* next = nullptr; };
+
+int main() {
+    Node a{1},b{2,&amp;a};
+    a.next=&amp;b;
+    Node* p=&amp;a;
+    do{cout&lt;&lt;p-&gt;v&lt;&lt;"\n";
+    p=p-&gt;next;
+    }while(p!=&amp;a);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1
+2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s3">4. 스택</h2><article data-search="031. 스택 기본 std::stack의 push와 pop으로 후입선출을 구현한다. pop은 값을 반환하지 않으므로 top으로 먼저 읽는다." id="e31"><h3>031. 스택 기본</h3><p><b>핵심 원리와 실행 과정</b> — std::stack의 push와 pop으로 후입선출을 구현한다. pop은 값을 반환하지 않으므로 top으로 먼저 읽는다.</p><p><b>복잡도:</b> 끝 연산 분할상환 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    stack&lt;int&gt; s;
+    for(int x:{1,2,3})s.push(x);
+    while(!s.empty()){cout&lt;&lt;s.top()&lt;&lt;"\n";
+    s.pop();
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3
+2
+1
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="032. 스택 peek empty로 빈 상태를 검사한 뒤 top으로 맨 위 값을 읽는다." id="e32"><h3>032. 스택 peek</h3><p><b>핵심 원리와 실행 과정</b> — empty로 빈 상태를 검사한 뒤 top으로 맨 위 값을 읽는다.</p><p><b>복잡도:</b> O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+int main() {
+    stack&lt;int&gt; s;
+    s.push(10);
+    s.push(20);
+    if(!s.empty())cout&lt;&lt;s.top()&lt;&lt;" "&lt;&lt;s.size();
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">20 2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="033. 괄호 검사 닫는 괄호가 등장하면 가장 최근의 열린 괄호와 짝을 비교한다." id="e33"><h3>033. 괄호 검사</h3><p><b>핵심 원리와 실행 과정</b> — 닫는 괄호가 등장하면 가장 최근의 열린 괄호와 짝을 비교한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    auto valid=[](string text){stack&lt;char&gt;s;
+    map&lt;char,char&gt; p{{')','('},{']','['},{'}','{'}};
+    for(char c:text){if(c=='('||c=='['||c=='{')s.push(c);
+    else if(p.count(c)){if(s.empty()||s.top()!=p[c])return false;
+    s.pop();
+    }}return s.empty();
+    };
+    cout&lt;&lt;boolalpha&lt;&lt;valid("([])")&lt;&lt;" "&lt;&lt;valid("([)]");
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">true false
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="034. 문자열 역순 문자를 스택에 넣은 후 역순으로 꺼낸다." id="e34"><h3>034. 문자열 역순</h3><p><b>핵심 원리와 실행 과정</b> — 문자를 스택에 넣은 후 역순으로 꺼낸다.</p><p><b>복잡도:</b> 시간·공간 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    stack&lt;char&gt;s;
+    for(char c:string("Python"))s.push(c);
+    while(!s.empty()){cout&lt;&lt;s.top();
+    s.pop();
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">nohtyP
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="035. 후위 수식 연산자를 만나면 오른쪽 피연산자를 먼저 꺼낸다." id="e35"><h3>035. 후위 수식</h3><p><b>핵심 원리와 실행 과정</b> — 연산자를 만나면 오른쪽 피연산자를 먼저 꺼낸다.</p><p><b>복잡도:</b> 토큰 수에 비례</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int main() {
+    stack&lt;int&gt;s;
+    istringstream in("8 3 - 2 *");
+    string t;
+    while(in&gt;&gt;t){if(isdigit(t[0]))s.push(stoi(t));
+    else{int b=s.top();
+    s.pop();
+    int a=s.top();
+    s.pop();
+    s.push(t=="-"?a-b:a*b);
+    }}cout&lt;&lt;s.top();
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">10
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="036. 실행 취소 작업 이전 상태를 스택에 저장하면 최근 상태로 복원할 수 있다." id="e36"><h3>036. 실행 취소</h3><p><b>핵심 원리와 실행 과정</b> — 작업 이전 상태를 스택에 저장하면 최근 상태로 복원할 수 있다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    stack&lt;string&gt; history;
+    string text;
+    for(string w:{"안녕","하세요"}){history.push(text);
+    text+=w;
+    }cout&lt;&lt;text&lt;&lt;"\n";
+    text=history.top();
+    history.pop();
+    cout&lt;&lt;text;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">안녕하세요
+안녕
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="037. 십진수 이진수 변환 2로 나눈 나머지를 역순으로 읽으면 이진 표현이 된다." id="e37"><h3>037. 십진수 이진수 변환</h3><p><b>핵심 원리와 실행 과정</b> — 2로 나눈 나머지를 역순으로 읽으면 이진 표현이 된다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+int main() {
+    int n=13;
+    stack&lt;int&gt;s;
+    do{s.push(n%2);
+    n/=2;
+    }while(n);
+    while(!s.empty()){cout&lt;&lt;s.top();
+    s.pop();
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1101
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="038. 재귀 호출 종료 조건에 도달하면 호출 스택이 역순으로 복귀한다." id="e38"><h3>038. 재귀 호출</h3><p><b>핵심 원리와 실행 과정</b> — 종료 조건에 도달하면 호출 스택이 역순으로 복귀한다.</p><p><b>복잡도:</b> 시간·호출 공간 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+using namespace std;
+
+int main() {
+    function&lt;long long(int)&gt; fact=[&amp;](int n){return n&lt;=1?1LL:n*fact(n-1);
+    };
+    cout&lt;&lt;fact(5);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">120
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="039. 명시적 스택 재귀 대신 처리할 상태를 직접 스택에 저장할 수 있다." id="e39"><h3>039. 명시적 스택</h3><p><b>핵심 원리와 실행 과정</b> — 재귀 대신 처리할 상태를 직접 스택에 저장할 수 있다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+int main() {
+    stack&lt;int&gt;s;
+    s.push(5);
+    int result=1;
+    while(!s.empty()){int n=s.top();
+    s.pop();
+    if(n&gt;1){result*=n;
+    s.push(n-1);
+    }}cout&lt;&lt;result;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">120
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="040. 단조 스택 작은 값을 제거하며 다음으로 큰 원소를 찾는다. 각 인덱스는 최대 한 번 삽입·삭제된다." id="e40"><h3>040. 단조 스택</h3><p><b>핵심 원리와 실행 과정</b> — 작은 값을 제거하며 다음으로 큰 원소를 찾는다. 각 인덱스는 최대 한 번 삽입·삭제된다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;stack&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt;a{2,1,4,3},ans(a.size(),-1);
+    stack&lt;int&gt;s;
+    for(int i=0;i&lt;(int)a.size();++i){while(!s.empty()&amp;&amp;a[s.top()]&lt;a[i]){ans[s.top()]=a[i];
+    s.pop();
+    }s.push(i);
+    }show(ans);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">4 4 -1 -1
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s4">5. 큐와 덱</h2><article data-search="041. 큐 기본 std::queue의 push, front, pop으로 선입선출을 구현한다." id="e41"><h3>041. 큐 기본</h3><p><b>핵심 원리와 실행 과정</b> — std::queue의 push, front, pop으로 선입선출을 구현한다.</p><p><b>복잡도:</b> 양끝 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    queue&lt;int&gt;q;
+    for(int x:{1,2,3})q.push(x);
+    while(!q.empty()){cout&lt;&lt;q.front()&lt;&lt;"\n";
+    q.pop();
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1
+2
+3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="042. 대기 번호 요청을 도착 순서대로 저장하고 처리한다." id="e42"><h3>042. 대기 번호</h3><p><b>핵심 원리와 실행 과정</b> — 요청을 도착 순서대로 저장하고 처리한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int main() {
+    queue&lt;int&gt;q;
+    for(int i=101;i&lt;104;++i)q.push(i);
+    cout&lt;&lt;"호출 "&lt;&lt;q.front()&lt;&lt;"\n";
+    q.pop();
+    while(!q.empty()){cout&lt;&lt;q.front()&lt;&lt;" ";
+    q.pop();
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">호출 101
+102 103
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="043. 리스트 큐의 한계 vector의 erase(begin())은 뒤 원소를 이동하지만 deque의 pop_front는 상수 시간이다." id="e43"><h3>043. 리스트 큐의 한계</h3><p><b>핵심 원리와 실행 과정</b> — vector의 erase(begin())은 뒤 원소를 이동하지만 deque의 pop_front는 상수 시간이다.</p><p><b>복잡도:</b> 리스트 앞 삭제 O(n), deque O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;deque&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt;a{1,2,3};
+    deque&lt;int&gt;q(a.begin(),a.end());
+    cout&lt;&lt;a.front()&lt;&lt;" "&lt;&lt;q.front();
+    a.erase(a.begin());
+    q.pop_front();
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 1
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="044. 원형 큐 머리와 원소 수로 빈 상태와 가득 찬 상태를 구분하고 나머지 연산으로 순환한다." id="e44"><h3>044. 원형 큐</h3><p><b>핵심 원리와 실행 과정</b> — 머리와 원소 수로 빈 상태와 가득 찬 상태를 구분하고 나머지 연산으로 순환한다.</p><p><b>복잡도:</b> O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    struct Q{vector&lt;int&gt;a;
+    int h=0,size=0;
+    Q(int n):a(n){} void put(int x){if(size==(int)a.size())throw overflow_error("full");
+    a[(h+size++)%a.size()]=x;
+    }int get(){if(!size)throw underflow_error("empty");
+    int x=a[h];
+    h=(h+1)%a.size();
+    --size;
+    return x;
+    }};
+    Q q(2);
+    q.put(1);
+    q.put(2);
+    cout&lt;&lt;q.get()&lt;&lt;"\n";
+    q.put(3);
+    cout&lt;&lt;q.get()&lt;&lt;" ";
+    cout&lt;&lt;q.get();
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1
+2 3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="045. 덱 양방향 연산 앞뒤 모두 삽입과 삭제가 가능하다." id="e45"><h3>045. 덱 양방향 연산</h3><p><b>핵심 원리와 실행 과정</b> — 앞뒤 모두 삽입과 삭제가 가능하다.</p><p><b>복잡도:</b> 양끝 연산 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;deque&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    deque&lt;int&gt;d{2};
+    d.push_front(1);
+    d.push_back(3);
+    cout&lt;&lt;d.back()&lt;&lt;" ";
+    d.pop_back();
+    cout&lt;&lt;d.front()&lt;&lt;" ";
+    d.pop_front();
+    show(d);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3 1 2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="046. 회문 검사 양끝 문자가 같은지 비교하며 범위를 줄인다." id="e46"><h3>046. 회문 검사</h3><p><b>핵심 원리와 실행 과정</b> — 양끝 문자가 같은지 비교하며 범위를 줄인다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;deque&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string w="level";
+    deque&lt;char&gt;d(w.begin(),w.end());
+    bool ok=true;
+    while(d.size()&gt;1){if(d.front()!=d.back()){ok=false;
+    break;
+    }d.pop_front();
+    d.pop_back();
+    }cout&lt;&lt;boolalpha&lt;&lt;ok;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">true
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="047. 라운드 로빈 한 번에 일정량의 작업을 처리하고 남은 작업은 뒤로 보낸다." id="e47"><h3>047. 라운드 로빈</h3><p><b>핵심 원리와 실행 과정</b> — 한 번에 일정량의 작업을 처리하고 남은 작업은 뒤로 보낸다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    queue&lt;pair&lt;string,int&gt;&gt;q;
+    q.push({"A",3});
+    q.push({"B",2});
+    while(!q.empty()){auto [name,t]=q.front();
+    q.pop();
+    cout&lt;&lt;name&lt;&lt;"\n";
+    if(t&gt;1)q.push({name,t-1});
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">A
+B
+A
+B
+A
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="048. 요세푸스 문제 앞의 사람을 뒤로 보내는 순환을 반복하고 k번째 사람을 제거한다." id="e48"><h3>048. 요세푸스 문제</h3><p><b>핵심 원리와 실행 과정</b> — 앞의 사람을 뒤로 보내는 순환을 반복하고 k번째 사람을 제거한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;deque&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    deque&lt;int&gt;q{1,2,3,4,5,6,7};
+    vector&lt;int&gt;out;
+    while(!q.empty()){for(int i=0;i&lt;2;++i){q.push_back(q.front());
+    q.pop_front();
+    }out.push_back(q.front());
+    q.pop_front();
+    }show(out);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3 6 2 7 5 1 4
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="049. 최근 기록 보관 deque에는 maxlen 옵션이 없으므로 크기가 3을 넘을 때 직접 pop_front를 호출한다." id="e49"><h3>049. 최근 기록 보관</h3><p><b>핵심 원리와 실행 과정</b> — deque에는 maxlen 옵션이 없으므로 크기가 3을 넘을 때 직접 pop_front를 호출한다.</p><p><b>복잡도:</b> 기록당 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;deque&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    deque&lt;int&gt;q;
+    for(int x=0;x&lt;5;++x){q.push_back(x);
+    if(q.size()&gt;3)q.pop_front();
+    }show(q);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2 3 4
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="050. 단조 덱 구간 최댓값 범위를 벗어난 인덱스를 앞에서 제거하고 작은 후보를 뒤에서 제거한다." id="e50"><h3>050. 단조 덱 구간 최댓값</h3><p><b>핵심 원리와 실행 과정</b> — 범위를 벗어난 인덱스를 앞에서 제거하고 작은 후보를 뒤에서 제거한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;deque&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt;a{1,3,2,5,4},out;
+    int k=3;
+    deque&lt;int&gt;q;
+    for(int i=0;i&lt;(int)a.size();++i){while(!q.empty()&amp;&amp;q.front()&lt;=i-k)q.pop_front();
+    while(!q.empty()&amp;&amp;a[q.back()]&lt;=a[i])q.pop_back();
+    q.push_back(i);
+    if(i&gt;=k-1)out.push_back(a[q.front()]);
+    }show(out);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3 5 5
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s5">6. 트리</h2><article data-search="051. 이진 트리 표현 각 노드에 왼쪽과 오른쪽 자식 참조를 저장한다." id="e51"><h3>051. 이진 트리 표현</h3><p><b>핵심 원리와 실행 과정</b> — 각 노드에 왼쪽과 오른쪽 자식 참조를 저장한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    cout&lt;&lt;t-&gt;v&lt;&lt;" "&lt;&lt;t-&gt;l-&gt;v&lt;&lt;" "&lt;&lt;t-&gt;r-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">4 2 6
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="052. 전위 순회 재귀 종료 조건은 빈 노드이다. 실행 순서: 노드 값 출력 → 왼쪽 순회 → 오른쪽 순회." id="e52"><h3>052. 전위 순회</h3><p><b>핵심 원리와 실행 과정</b> — 재귀 종료 조건은 빈 노드이다. 실행 순서: 노드 값 출력 → 왼쪽 순회 → 오른쪽 순회.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    function&lt;void(Tree*)&gt; walk=[&amp;](Tree*n){if(!n)return;
+    cout&lt;&lt;n-&gt;v&lt;&lt;"\n";
+    walk(n-&gt;l);
+    walk(n-&gt;r);
+    };
+    walk(t);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">4
+2
+1
+3
+6
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="053. 중위 순회 재귀 종료 조건은 빈 노드이다. 실행 순서: 왼쪽 순회 → 노드 값 출력 → 오른쪽 순회." id="e53"><h3>053. 중위 순회</h3><p><b>핵심 원리와 실행 과정</b> — 재귀 종료 조건은 빈 노드이다. 실행 순서: 왼쪽 순회 → 노드 값 출력 → 오른쪽 순회.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    function&lt;void(Tree*)&gt; walk=[&amp;](Tree*n){if(!n)return;
+    walk(n-&gt;l);
+    cout&lt;&lt;n-&gt;v&lt;&lt;"\n";
+    walk(n-&gt;r);
+    };
+    walk(t);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1
+2
+3
+4
+6
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="054. 후위 순회 재귀 종료 조건은 빈 노드이다. 실행 순서: 왼쪽 순회 → 오른쪽 순회 → 노드 값 출력." id="e54"><h3>054. 후위 순회</h3><p><b>핵심 원리와 실행 과정</b> — 재귀 종료 조건은 빈 노드이다. 실행 순서: 왼쪽 순회 → 오른쪽 순회 → 노드 값 출력.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    function&lt;void(Tree*)&gt; walk=[&amp;](Tree*n){if(!n)return;
+    walk(n-&gt;l);
+    walk(n-&gt;r);
+    cout&lt;&lt;n-&gt;v&lt;&lt;"\n";
+    };
+    walk(t);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1
+3
+2
+6
+4
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="055. 층별 순회 큐에 자식을 넣어 깊이가 작은 노드부터 방문한다." id="e55"><h3>055. 층별 순회</h3><p><b>핵심 원리와 실행 과정</b> — 큐에 자식을 넣어 깊이가 작은 노드부터 방문한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    queue&lt;Tree*&gt;q;
+    q.push(t);
+    while(!q.empty()){auto n=q.front();
+    q.pop();
+    cout&lt;&lt;n-&gt;v&lt;&lt;"\n";
+    if(n-&gt;l)q.push(n-&gt;l);
+    if(n-&gt;r)q.push(n-&gt;r);
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">4
+2
+6
+1
+3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="056. 트리 높이 빈 트리 높이를 0으로 정의하고 자식 높이의 최댓값에 1을 더한다." id="e56"><h3>056. 트리 높이</h3><p><b>핵심 원리와 실행 과정</b> — 빈 트리 높이를 0으로 정의하고 자식 높이의 최댓값에 1을 더한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;functional&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    function&lt;int(Tree*)&gt; h=[&amp;](Tree*n){return n?1+max(h(n-&gt;l),h(n-&gt;r)):0;
+    };
+    cout&lt;&lt;h(t);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="057. 잎 노드 개수 자식이 없는 노드는 1을 반환하고 나머지는 자식의 결과를 합한다." id="e57"><h3>057. 잎 노드 개수</h3><p><b>핵심 원리와 실행 과정</b> — 자식이 없는 노드는 1을 반환하고 나머지는 자식의 결과를 합한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    function&lt;int(Tree*)&gt; f=[&amp;](Tree*n){if(!n)return 0;
+    if(!n-&gt;l&amp;&amp;!n-&gt;r)return 1;
+    return f(n-&gt;l)+f(n-&gt;r);
+    };
+    cout&lt;&lt;f(t);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="058. 이진 탐색 트리 검색 현재 노드보다 작으면 왼쪽, 크면 오른쪽으로 이동한다." id="e58"><h3>058. 이진 탐색 트리 검색</h3><p><b>핵심 원리와 실행 과정</b> — 현재 노드보다 작으면 왼쪽, 크면 오른쪽으로 이동한다.</p><p><b>복잡도:</b> O(h)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    int x=3;
+    auto n=t;
+    while(n&amp;&amp;n-&gt;v!=x)n=x&lt;n-&gt;v?n-&gt;l:n-&gt;r;
+    cout&lt;&lt;boolalpha&lt;&lt;(n!=nullptr);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">true
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="059. 이진 탐색 트리 삽입 빈 자리에 노드를 생성하고 재귀 반환값을 자식 참조에 연결한다." id="e59"><h3>059. 이진 탐색 트리 삽입</h3><p><b>핵심 원리와 실행 과정</b> — 빈 자리에 노드를 생성하고 재귀 반환값을 자식 참조에 연결한다.</p><p><b>복잡도:</b> O(h)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    Tree e{7};
+    function&lt;Tree*(Tree*)&gt; ins=[&amp;](Tree*n)-&gt;Tree*{if(!n)return &amp;e;
+    if(e.v&lt;n-&gt;v)n-&gt;l=ins(n-&gt;l);
+    else if(e.v&gt;n-&gt;v)n-&gt;r=ins(n-&gt;r);
+    return n;
+    };
+    t=ins(t);
+    cout&lt;&lt;t-&gt;r-&gt;r-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">7
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="060. 이진 탐색 트리 삭제 자식이 둘이면 오른쪽 서브트리의 최솟값으로 대체하고 그 노드를 삭제한다." id="e60"><h3>060. 이진 탐색 트리 삭제</h3><p><b>핵심 원리와 실행 과정</b> — 자식이 둘이면 오른쪽 서브트리의 최솟값으로 대체하고 그 노드를 삭제한다.</p><p><b>복잡도:</b> O(h)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+using namespace std;
+struct Tree { int v; Tree* l = nullptr; Tree* r = nullptr; };
+
+int main() {
+    Tree a{1},b{3},c{2,&amp;a,&amp;b},d{6},root{4,&amp;c,&amp;d};
+    Tree* t=&amp;root;
+    function&lt;Tree*(Tree*,int)&gt; del=[&amp;](Tree*n,int x)-&gt;Tree*{if(!n)return nullptr;
+    if(x&lt;n-&gt;v)n-&gt;l=del(n-&gt;l,x);
+    else if(x&gt;n-&gt;v)n-&gt;r=del(n-&gt;r,x);
+    else{if(!n-&gt;l)return n-&gt;r;
+    if(!n-&gt;r)return n-&gt;l;
+    auto p=n-&gt;r;
+    while(p-&gt;l)p=p-&gt;l;
+    n-&gt;v=p-&gt;v;
+    n-&gt;r=del(n-&gt;r,p-&gt;v);
+    }return n;
+    };
+    t=del(t,4);
+    cout&lt;&lt;t-&gt;v;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">6
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 포인터가 가리키는 노드의 변화를 그림으로 표현하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s6">7. 힙과 해시</h2><article data-search="061. 최소 힙 greater 비교자를 사용하는 priority_queue는 가장 작은 값을 top에 둔다. pop 후 다음 최솟값을 확인한다." id="e61"><h3>061. 최소 힙</h3><p><b>핵심 원리와 실행 과정</b> — greater 비교자를 사용하는 priority_queue는 가장 작은 값을 top에 둔다. pop 후 다음 최솟값을 확인한다.</p><p><b>복잡도:</b> 삽입 O(log n), top O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;functional&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    priority_queue&lt;int,vector&lt;int&gt;,greater&lt;int&gt;&gt; h;
+    for(int x:{5,2,8,1})h.push(x);
+    cout&lt;&lt;h.top();
+    h.pop();
+    cout&lt;&lt;" "&lt;&lt;h.top();
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="062. 최대 힙 기본 priority_queue는 가장 큰 값을 top에 둔다." id="e62"><h3>062. 최대 힙</h3><p><b>핵심 원리와 실행 과정</b> — 기본 priority_queue는 가장 큰 값을 top에 둔다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    priority_queue&lt;int&gt;h;
+    for(int x:{3,9,1})h.push(x);
+    cout&lt;&lt;h.top();
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">9
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="063. 우선순위 큐 튜플은 첫 원소부터 비교한다. 작은 우선순위 숫자가 먼저 처리된다." id="e63"><h3>063. 우선순위 큐</h3><p><b>핵심 원리와 실행 과정</b> — 튜플은 첫 원소부터 비교한다. 작은 우선순위 숫자가 먼저 처리된다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;functional&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    priority_queue&lt;pair&lt;int,string&gt;,vector&lt;pair&lt;int,string&gt;&gt;,greater&lt;pair&lt;int,string&gt;&gt;&gt;h;
+    h.push({3,"일반"});
+    h.push({1,"긴급"});
+    h.push({2,"중요"});
+    while(!h.empty()){auto [p,n]=h.top();
+    h.pop();
+    cout&lt;&lt;p&lt;&lt;" "&lt;&lt;n&lt;&lt;"\n";
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 긴급
+2 중요
+3 일반
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="064. 상위 K개 최대 힙에서 세 번 top과 pop을 수행하여 상위 세 값을 얻는다." id="e64"><h3>064. 상위 K개</h3><p><b>핵심 원리와 실행 과정</b> — 최대 힙에서 세 번 top과 pop을 수행하여 상위 세 값을 얻는다.</p><p><b>복잡도:</b> 힙 삽입 O(n log n), 추출 O(k log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    priority_queue&lt;int&gt;h;
+    for(int x:{5,2,9,7,1,8})h.push(x);
+    for(int i=0;i&lt;3;++i){cout&lt;&lt;h.top()&lt;&lt;" ";
+    h.pop();
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">9 8 7
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="065. 두 정렬 목록 병합 std::merge는 정렬된 두 범위를 비교하며 새 벡터로 병합한다." id="e65"><h3>065. 두 정렬 목록 병합</h3><p><b>핵심 원리와 실행 과정</b> — std::merge는 정렬된 두 범위를 비교하며 새 벡터로 병합한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;iterator&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt;a{1,4,7},b{2,3,9},c;
+    merge(a.begin(),a.end(),b.begin(),b.end(),back_inserter(c));
+    show(c);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 3 4 7 9
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="066. 힙 삽입 직접 구현 새 값을 끝에 추가한 뒤 부모보다 작으면 교환한다." id="e66"><h3>066. 힙 삽입 직접 구현</h3><p><b>핵심 원리와 실행 과정</b> — 새 값을 끝에 추가한 뒤 부모보다 작으면 교환한다.</p><p><b>복잡도:</b> O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;utility&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt;h{1,4,3,8};
+    h.push_back(2);
+    int i=h.size()-1;
+    while(i&gt;0){int p=(i-1)/2;
+    if(h[p]&lt;=h[i])break;
+    swap(h[p],h[i]);
+    i=p;
+    }show(h);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 3 8 4
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="067. 해시 인덱스 정수 키를 배열 크기로 나눈 나머지를 위치로 사용한다." id="e67"><h3>067. 해시 인덱스</h3><p><b>핵심 원리와 실행 과정</b> — 정수 키를 배열 크기로 나눈 나머지를 위치로 사용한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    for(int x:{12,17,9})cout&lt;&lt;x&lt;&lt;" "&lt;&lt;x%5&lt;&lt;"\n";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">12 2
+17 2
+9 4
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="068. 체이닝 같은 위치에 대응된 키를 버킷 리스트에 함께 보관한다." id="e68"><h3>068. 체이닝</h3><p><b>핵심 원리와 실행 과정</b> — 같은 위치에 대응된 키를 버킷 리스트에 함께 보관한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;b(5);
+    for(int x:{12,17,9})b[x%5].push_back(x);
+    for(auto row:b)show(row);
+    cout&lt;&lt;boolalpha&lt;&lt;(find(b[2].begin(),b[2].end(),17)!=b[2].end());
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">12 17 
+
+9 
+true
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="069. 선형 조사 optional&lt;int&gt;로 빈 칸과 저장된 정수를 구분한다. 충돌하면 다음 칸을 조사한다. 예제는 빈 칸이 남아 있다고 가정한다." id="e69"><h3>069. 선형 조사</h3><p><b>핵심 원리와 실행 과정</b> — optional&lt;int&gt;로 빈 칸과 저장된 정수를 구분한다. 충돌하면 다음 칸을 조사한다. 예제는 빈 칸이 남아 있다고 가정한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;optional&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    vector&lt;optional&lt;int&gt;&gt;a(5);
+    for(int x:{12,17,22}){int i=x%5;
+    while(a[i])i=(i+1)%5;
+    a[i]=x;
+    }for(auto x:a)if(x)cout&lt;&lt;*x&lt;&lt;" ";
+    else cout&lt;&lt;"empty ";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">empty empty 12 17 22
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="070. LRU 캐시 list로 사용 순서를 유지하고 unordered_map으로 값과 리스트 반복자를 관리한다. 가장 오래 사용하지 않은 키를 제거한다." id="e70"><h3>070. LRU 캐시</h3><p><b>핵심 원리와 실행 과정</b> — list로 사용 순서를 유지하고 unordered_map으로 값과 리스트 반복자를 관리한다. 가장 오래 사용하지 않은 키를 제거한다.</p><p><b>복잡도:</b> 평균 연산 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;list&gt;
+#include &lt;unordered_map&gt;
+#include &lt;iterator&gt;
+#include &lt;utility&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    list&lt;int&gt;order;
+    unordered_map&lt;int,pair&lt;int,list&lt;int&gt;::iterator&gt;&gt;c;
+    for(int x:{1,2,1,3}){if(c.count(x))order.erase(c[x].second);
+    order.push_back(x);
+    c[x]={x*x,prev(order.end())};
+    if(c.size()&gt;2){c.erase(order.front());
+    order.pop_front();
+    }}for(int x:order)cout&lt;&lt;x&lt;&lt;":"&lt;&lt;c[x].first&lt;&lt;" ";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1:1 3:9
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s7">8. 그래프</h2><article data-search="071. 인접행렬 정점 쌍의 연결을 0과 1로 표현한다." id="e71"><h3>071. 인접행렬</h3><p><b>핵심 원리와 실행 과정</b> — 정점 쌍의 연결을 0과 1로 표현한다.</p><p><b>복잡도:</b> 공간 O(V²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;utility&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;a(4,vector&lt;int&gt;(4));
+    for(auto [u,v]:vector&lt;pair&lt;int,int&gt;&gt;{{0,1},{0,2},{1,3}})a[u][v]=a[v][u]=1;
+    for(auto row:a)show(row);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 1 1 0 
+1 0 0 1 
+1 0 0 0 
+0 1 0 0
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="072. 인접리스트 각 정점의 이웃만 저장한다." id="e72"><h3>072. 인접리스트</h3><p><b>핵심 원리와 실행 과정</b> — 각 정점의 이웃만 저장한다.</p><p><b>복잡도:</b> 공간 O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;g{{1,2},{0,3},{0,3},{1,2}};
+    show(g[0]);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="073. BFS 큐에 넣는 순간 방문 표시를 하여 중복 삽입을 막는다." id="e73"><h3>073. BFS</h3><p><b>핵심 원리와 실행 과정</b> — 큐에 넣는 순간 방문 표시를 하여 중복 삽입을 막는다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;g{{1,2},{0,3},{0,3},{1,2}};
+    queue&lt;int&gt;q;
+    q.push(0);
+    vector&lt;bool&gt;seen(4);
+    seen[0]=true;
+    while(!q.empty()){int u=q.front();
+    q.pop();
+    cout&lt;&lt;u&lt;&lt;"\n";
+    for(int v:g[u])if(!seen[v]){seen[v]=true;
+    q.push(v);
+    }}
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0
+1
+2
+3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="074. 재귀 DFS 방문 표시 후 미방문 이웃에 재귀 호출한다." id="e74"><h3>074. 재귀 DFS</h3><p><b>핵심 원리와 실행 과정</b> — 방문 표시 후 미방문 이웃에 재귀 호출한다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;functional&gt;
+using namespace std;
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;g{{1,2},{0,3},{0,3},{1,2}};
+    vector&lt;bool&gt;seen(4);
+    function&lt;void(int)&gt;dfs=[&amp;](int u){seen[u]=true;
+    cout&lt;&lt;u&lt;&lt;"\n";
+    for(int v:g[u])if(!seen[v])dfs(v);
+    };
+    dfs(0);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0
+1
+3
+2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="075. 반복 DFS 스택에서 정점을 꺼내고 이미 방문했으면 건너뛴다." id="e75"><h3>075. 반복 DFS</h3><p><b>핵심 원리와 실행 과정</b> — 스택에서 정점을 꺼내고 이미 방문했으면 건너뛴다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;g{{1,2},{0,3},{0,3},{1,2}};
+    vector&lt;bool&gt;seen(4);
+    stack&lt;int&gt;s;
+    s.push(0);
+    while(!s.empty()){int u=s.top();
+    s.pop();
+    if(seen[u])continue;
+    seen[u]=true;
+    cout&lt;&lt;u&lt;&lt;"\n";
+    for(auto it=g[u].rbegin();it!=g[u].rend();++it)s.push(*it);
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0
+1
+3
+2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="076. BFS 최단 거리 처음 발견한 이웃의 거리는 현재 거리보다 1 크다. 무가중치 그래프에 적용한다." id="e76"><h3>076. BFS 최단 거리</h3><p><b>핵심 원리와 실행 과정</b> — 처음 발견한 이웃의 거리는 현재 거리보다 1 크다. 무가중치 그래프에 적용한다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;g{{1,2},{0,3},{0,3},{1,2}};
+    vector&lt;int&gt;d(4,-1);
+    d[0]=0;
+    queue&lt;int&gt;q;
+    q.push(0);
+    while(!q.empty()){int u=q.front();
+    q.pop();
+    for(int v:g[u])if(d[v]&lt;0){d[v]=d[u]+1;
+    q.push(v);
+    }}show(d);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 1 1 2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="077. 연결 요소 미방문 정점마다 탐색을 시작하면 연결 요소 수를 구할 수 있다." id="e77"><h3>077. 연결 요소</h3><p><b>핵심 원리와 실행 과정</b> — 미방문 정점마다 탐색을 시작하면 연결 요소 수를 구할 수 있다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;g{{1},{0},{}};
+    vector&lt;bool&gt;seen(3);
+    int count=0;
+    for(int u=0;u&lt;3;++u){if(seen[u])continue;
+    ++count;
+    stack&lt;int&gt;s;
+    s.push(u);
+    while(!s.empty()){int v=s.top();
+    s.pop();
+    if(seen[v])continue;
+    seen[v]=true;
+    for(int w:g[v])s.push(w);
+    }}cout&lt;&lt;count;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="078. 위상 정렬 진입 차수가 0인 정점을 제거하고 이웃의 진입 차수를 감소시킨다. 모든 정점을 처리하지 못하면 순환이 있다." id="e78"><h3>078. 위상 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 진입 차수가 0인 정점을 제거하고 이웃의 진입 차수를 감소시킨다. 모든 정점을 처리하지 못하면 순환이 있다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt;g{{1,2},{3},{3},{}};
+    vector&lt;int&gt;d(4),out;
+    for(auto row:g)for(int v:row)++d[v];
+    queue&lt;int&gt;q;
+    for(int i=0;i&lt;4;++i)if(!d[i])q.push(i);
+    while(!q.empty()){int u=q.front();
+    q.pop();
+    out.push_back(u);
+    for(int v:g[u])if(--d[v]==0)q.push(v);
+    }if(out.size()==4)show(out);
+    else cout&lt;&lt;"순환";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 1 2 3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="079. 다익스트라 음이 아닌 가중치에서 최소 거리 후보를 힙으로 선택하고 더 짧은 경로를 갱신한다." id="e79"><h3>079. 다익스트라</h3><p><b>핵심 원리와 실행 과정</b> — 음이 아닌 가중치에서 최소 거리 후보를 힙으로 선택하고 더 짧은 경로를 갱신한다.</p><p><b>복잡도:</b> 힙 사용 O((V+E) log V), 단순 그래프</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;functional&gt;
+#include &lt;utility&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt;g{{{1,4},{2,1}},{},{{1,2}}};
+    vector&lt;int&gt;d{0,1000000000,1000000000};
+    priority_queue&lt;pair&lt;int,int&gt;,vector&lt;pair&lt;int,int&gt;&gt;,greater&lt;pair&lt;int,int&gt;&gt;&gt;h;
+    h.push({0,0});
+    while(!h.empty()){auto [cost,u]=h.top();
+    h.pop();
+    if(cost!=d[u])continue;
+    for(auto [v,w]:g[u])if(cost+w&lt;d[v]){d[v]=cost+w;
+    h.push({d[v],v});
+    }}show(d);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 3 1
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="080. 플로이드 워셜 중간 정점 k를 경유하는 거리와 기존 거리를 비교한다." id="e80"><h3>080. 플로이드 워셜</h3><p><b>핵심 원리와 실행 과정</b> — 중간 정점 k를 경유하는 거리와 기존 거리를 비교한다.</p><p><b>복잡도:</b> O(V³)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    const int I=1000000000;
+    int d[3][3]={{0,4,1},{I,0,I},{I,2,0}};
+    for(int k=0;k&lt;3;++k)for(int i=0;i&lt;3;++i)for(int j=0;j&lt;3;++j)if(d[i][k]!=I&amp;&amp;d[k][j]!=I)d[i][j]=min(d[i][j],d[i][k]+d[k][j]);
+    for(auto &amp;row:d){for(int x:row)if(x==I)cout&lt;&lt;"INF ";
+    else cout&lt;&lt;x&lt;&lt;" ";
+    cout&lt;&lt;"\n";
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">0 3 1 
+INF 0 INF 
+INF 2 0
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s8">9. 정렬과 탐색</h2><article data-search="081. 선택 정렬 미정렬 부분의 최솟값 위치를 찾아 현재 위치와 교환한다." id="e81"><h3>081. 선택 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 미정렬 부분의 최솟값 위치를 찾아 현재 위치와 교환한다.</p><p><b>복잡도:</b> O(n²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;utility&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt;a{5,2,4,1};
+    for(int i=0;i&lt;(int)a.size();++i){int j=i;
+    for(int k=i+1;k&lt;(int)a.size();++k)if(a[k]&lt;a[j])j=k;
+    swap(a[i],a[j]);
+    }show(a);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 4 5
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="082. 삽입 정렬 현재 값을 보관하고 큰 원소를 오른쪽으로 이동한 후 빈 위치에 삽입한다." id="e82"><h3>082. 삽입 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 현재 값을 보관하고 큰 원소를 오른쪽으로 이동한 후 빈 위치에 삽입한다.</p><p><b>복잡도:</b> 최선 O(n), 최악 O(n²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt;a{5,2,4,1};
+    for(int i=1;i&lt;(int)a.size();++i){int x=a[i],j=i-1;
+    while(j&gt;=0&amp;&amp;a[j]&gt;x){a[j+1]=a[j];
+    --j;
+    }a[j+1]=x;
+    }show(a);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 4 5
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="083. 버블 정렬 이웃한 원소를 비교하여 큰 값을 뒤로 보낸다. 교환이 없으면 종료한다." id="e83"><h3>083. 버블 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 이웃한 원소를 비교하여 큰 값을 뒤로 보낸다. 교환이 없으면 종료한다.</p><p><b>복잡도:</b> 최악 O(n²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;utility&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt;a{5,2,4,1};
+    for(int e=a.size()-1;e&gt;0;--e){bool changed=false;
+    for(int j=0;j&lt;e;++j)if(a[j]&gt;a[j+1]){swap(a[j],a[j+1]);
+    changed=true;
+    }if(!changed)break;
+    }show(a);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 4 5
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="084. 병합 정렬 재귀적으로 벡터를 반으로 나눈 뒤 std::merge로 정렬된 두 부분을 병합한다." id="e84"><h3>084. 병합 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 재귀적으로 벡터를 반으로 나눈 뒤 std::merge로 정렬된 두 부분을 병합한다.</p><p><b>복잡도:</b> O(n log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;functional&gt;
+#include &lt;iterator&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    function&lt;vector&lt;int&gt;(vector&lt;int&gt;)&gt;ms=[&amp;](vector&lt;int&gt;a){if(a.size()&lt;2)return a;
+    auto m=a.begin()+a.size()/2;
+    auto l=ms(vector&lt;int&gt;(a.begin(),m)),r=ms(vector&lt;int&gt;(m,a.end()));
+    vector&lt;int&gt;out;
+    merge(l.begin(),l.end(),r.begin(),r.end(),back_inserter(out));
+    return out;
+    };
+    show(ms({5,2,4,1}));
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 4 5
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="085. 퀵 정렬 기준값보다 작은 값, 같은 값, 큰 값으로 나누어 재귀적으로 정렬한다." id="e85"><h3>085. 퀵 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 기준값보다 작은 값, 같은 값, 큰 값으로 나누어 재귀적으로 정렬한다.</p><p><b>복잡도:</b> 평균 O(n log n), 최악 O(n²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;functional&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    function&lt;vector&lt;int&gt;(vector&lt;int&gt;)&gt;qs=[&amp;](vector&lt;int&gt;a){if(a.size()&lt;2)return a;
+    int p=a[a.size()/2];
+    vector&lt;int&gt;l,e,r;
+    for(int x:a)(x&lt;p?l:x==p?e:r).push_back(x);
+    l=qs(l);
+    r=qs(r);
+    l.insert(l.end(),e.begin(),e.end());
+    l.insert(l.end(),r.begin(),r.end());
+    return l;
+    };
+    show(qs({5,2,4,1,2}));
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 2 4 5
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="086. 힙 정렬 make_heap으로 최대 힙을 만들고 sort_heap으로 오름차순 정렬한다." id="e86"><h3>086. 힙 정렬</h3><p><b>핵심 원리와 실행 과정</b> — make_heap으로 최대 힙을 만들고 sort_heap으로 오름차순 정렬한다.</p><p><b>복잡도:</b> O(n log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+template&lt;class R&gt; void show(const R&amp; a) {
+    for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt;a{5,2,4,1};
+    make_heap(a.begin(),a.end());
+    sort_heap(a.begin(),a.end());
+    show(a);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 2 4 5
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="087. 계수 정렬 작은 범위의 음이 아닌 정수에 대해 값별 빈도를 집계하고 복원한다." id="e87"><h3>087. 계수 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 작은 범위의 음이 아닌 정수에 대해 값별 빈도를 집계하고 복원한다.</p><p><b>복잡도:</b> O(n+k)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt;a{3,1,2,1},c(*max_element(a.begin(),a.end())+1);
+    for(int x:a)++c[x];
+    for(int i=0;i&lt;(int)c.size();++i)for(int j=0;j&lt;c[i];++j)cout&lt;&lt;i&lt;&lt;" ";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 1 2 3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="088. 선형 탐색 처음부터 비교하고 일치하면 인덱스를 반환한다. 없으면 -1이다." id="e88"><h3>088. 선형 탐색</h3><p><b>핵심 원리와 실행 과정</b> — 처음부터 비교하고 일치하면 인덱스를 반환한다. 없으면 -1이다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt;a{5,2,4,1};
+    int pos=-1;
+    for(int i=0;i&lt;(int)a.size();++i)if(a[i]==4){pos=i;
+    break;
+    }cout&lt;&lt;pos;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="089. 이진 탐색 정렬된 배열에서 가운데 값과 비교하여 후보 구간을 절반으로 줄인다." id="e89"><h3>089. 이진 탐색</h3><p><b>핵심 원리와 실행 과정</b> — 정렬된 배열에서 가운데 값과 비교하여 후보 구간을 절반으로 줄인다.</p><p><b>복잡도:</b> O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt;a{1,2,4,5};
+    int l=0,r=a.size()-1,pos=-1;
+    while(l&lt;=r){int m=l+(r-l)/2;
+    if(a[m]==4){pos=m;
+    break;
+    }if(a[m]&lt;4)l=m+1;
+    else r=m-1;
+    }cout&lt;&lt;pos;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="090. 하한과 상한 lower_bound는 첫 번째 이상 위치, upper_bound는 첫 번째 초과 위치를 반환한다." id="e90"><h3>090. 하한과 상한</h3><p><b>핵심 원리와 실행 과정</b> — lower_bound는 첫 번째 이상 위치, upper_bound는 첫 번째 초과 위치를 반환한다.</p><p><b>복잡도:</b> O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt;a{1,2,2,2,5};
+    auto l=lower_bound(a.begin(),a.end(),2),r=upper_bound(a.begin(),a.end(),2);
+    cout&lt;&lt;l-a.begin()&lt;&lt;" "&lt;&lt;r-a.begin()&lt;&lt;" "&lt;&lt;r-l;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">1 4 3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><h2 id="s9">10. 심화 자료구조</h2><article data-search="091. 유니온 파인드 경로 압축과 크기 기준 합치기로 집합 대표를 관리한다." id="e91"><h3>091. 유니온 파인드</h3><p><b>핵심 원리와 실행 과정</b> — 경로 압축과 크기 기준 합치기로 집합 대표를 관리한다.</p><p><b>복잡도:</b> 분할상환 O(α(n))</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+#include &lt;functional&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt;p(5),sz(5,1);
+    iota(p.begin(),p.end(),0);
+    function&lt;int(int)&gt;f=[&amp;](int x){return p[x]==x?x:p[x]=f(p[x]);
+    };
+    auto unite=[&amp;](int a,int b){a=f(a);
+    b=f(b);
+    if(a==b)return;
+    if(sz[a]&lt;sz[b])swap(a,b);
+    p[b]=a;
+    sz[a]+=sz[b];
+    };
+    unite(0,1);
+    unite(1,2);
+    cout&lt;&lt;boolalpha&lt;&lt;(f(0)==f(2));
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">true
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="092. 트라이 각 노드는 문자별 자식 포인터와 단어 종료 표시를 갖는다. unique_ptr로 자식의 수명을 관리한다." id="e92"><h3>092. 트라이</h3><p><b>핵심 원리와 실행 과정</b> — 각 노드는 문자별 자식 포인터와 단어 종료 표시를 갖는다. unique_ptr로 자식의 수명을 관리한다.</p><p><b>복잡도:</b> 문자 수 L, 분기 수 σ: O(L log σ)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;memory&gt;
+#include &lt;string&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    struct Trie{map&lt;char,unique_ptr&lt;Trie&gt;&gt;next;
+    bool end=false;
+    };
+    Trie root;
+    for(string w:{"cat","car","dog"}){auto n=&amp;root;
+    for(char c:w){if(!n-&gt;next[c])n-&gt;next[c]=make_unique&lt;Trie&gt;();
+    n=n-&gt;next[c].get();
+    }n-&gt;end=true;
+    }auto search=[&amp;](string w){auto n=&amp;root;
+    for(char c:w){if(!n-&gt;next.count(c))return false;
+    n=n-&gt;next.at(c).get();
+    }return n-&gt;end;
+    };
+    cout&lt;&lt;boolalpha&lt;&lt;search("car")&lt;&lt;" "&lt;&lt;search("ca");
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">true false
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="093. 펜윅 트리 인덱스의 최하위 1비트를 이용해 부분합 구간을 갱신하고 누적합을 계산한다." id="e93"><h3>093. 펜윅 트리</h3><p><b>핵심 원리와 실행 과정</b> — 인덱스의 최하위 1비트를 이용해 부분합 구간을 갱신하고 누적합을 계산한다.</p><p><b>복잡도:</b> 갱신·질의 O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n=5;
+    vector&lt;int&gt;bit(n+1);
+    auto add=[&amp;](int i,int x){for(;i&lt;=n;i+=i&amp;-i)bit[i]+=x;
+    };
+    auto prefix=[&amp;](int i){int s=0;
+    for(;i;i-=i&amp;-i)s+=bit[i];
+    return s;
+    };
+    for(int i=1;i&lt;=n;++i)add(i,i);
+    cout&lt;&lt;prefix(4)-prefix(1);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">9
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="094. 세그먼트 트리 잎에 원소를 저장하고 부모에 자식 합을 저장한다. 반열린 구간 질의에서 경계 노드만 합산한다." id="e94"><h3>094. 세그먼트 트리</h3><p><b>핵심 원리와 실행 과정</b> — 잎에 원소를 저장하고 부모에 자식 합을 저장한다. 반열린 구간 질의에서 경계 노드만 합산한다.</p><p><b>복잡도:</b> 구축 O(n), 질의 O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n=4;
+    vector&lt;int&gt;t{0,0,0,0,1,2,3,4};
+    for(int i=n-1;i&gt;0;--i)t[i]=t[2*i]+t[2*i+1];
+    auto query=[&amp;](int l,int r){int s=0;
+    for(l+=n,r+=n;l&lt;r;l/=2,r/=2){if(l%2)s+=t[l++];
+    if(r%2)s+=t[--r];
+    }return s;
+    };
+    cout&lt;&lt;query(1,4);
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">9
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="095. 세그먼트 트리 갱신 잎을 수정한 뒤 루트까지 부모 합을 다시 계산한다." id="e95"><h3>095. 세그먼트 트리 갱신</h3><p><b>핵심 원리와 실행 과정</b> — 잎을 수정한 뒤 루트까지 부모 합을 다시 계산한다.</p><p><b>복잡도:</b> O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n=4;
+    vector&lt;int&gt;t{0,10,3,7,1,2,3,4};
+    int i=n+1;
+    t[i]=10;
+    while(i&gt;1){i/=2;
+    t[i]=t[2*i]+t[2*i+1];
+    }cout&lt;&lt;t[1];
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">18
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="096. 메모이제이션 map에 이미 계산한 피보나치 값을 저장하여 중복 재귀를 피한다. misses는 처음 계산한 서로 다른 입력의 수이다." id="e96"><h3>096. 메모이제이션</h3><p><b>핵심 원리와 실행 과정</b> — map에 이미 계산한 피보나치 값을 저장하여 중복 재귀를 피한다. misses는 처음 계산한 서로 다른 입력의 수이다.</p><p><b>복잡도:</b> 시간 O(n log n), 공간 O(n) (map 사용)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;functional&gt;
+using namespace std;
+
+int main() {
+    map&lt;int,long long&gt;memo;
+    int misses=0;
+    function&lt;long long(int)&gt;fib=[&amp;](int n)-&gt;long long{if(memo.count(n))return memo[n];
+    ++misses;
+    return memo[n]=n&lt;2?n:fib(n-1)+fib(n-2);
+    };
+    cout&lt;&lt;fib(30)&lt;&lt;" ";
+    cout&lt;&lt;misses;
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">832040 31
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="097. 비트 집합 정수의 각 비트를 원소 포함 여부로 사용한다. AND는 교집합을 표현한다." id="e97"><h3>097. 비트 집합</h3><p><b>핵심 원리와 실행 과정</b> — 정수의 각 비트를 원소 포함 여부로 사용한다. AND는 교집합을 표현한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    unsigned a=(1u&lt;&lt;1)|(1u&lt;&lt;3),b=(1u&lt;&lt;3)|(1u&lt;&lt;4);
+    for(int i=0;i&lt;5;++i)if((a&amp;b)&amp;(1u&lt;&lt;i))cout&lt;&lt;i&lt;&lt;" ";
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="098. 미로 최단 경로 격자의 이동 가능 칸을 정점으로 보고 BFS로 거리와 방문 여부를 관리한다." id="e98"><h3>098. 미로 최단 경로</h3><p><b>핵심 원리와 실행 과정</b> — 격자의 이동 가능 칸을 정점으로 보고 BFS로 거리와 방문 여부를 관리한다.</p><p><b>복잡도:</b> O(rc)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    int a[3][3]={{0,1,0},{0,0,0},{1,0,0}};
+    queue&lt;tuple&lt;int,int,int&gt;&gt;q;
+    q.push({0,0,0});
+    bool seen[3][3]={};
+    seen[0][0]=true;
+    while(!q.empty()){auto [r,c,d]=q.front();
+    q.pop();
+    if(r==2&amp;&amp;c==2){cout&lt;&lt;d;
+    break;
+    }for(auto [dr,dc]:vector&lt;pair&lt;int,int&gt;&gt;{{1,0},{-1,0},{0,1},{0,-1}}){int x=r+dr,y=c+dc;
+    if(x&gt;=0&amp;&amp;x&lt;3&amp;&amp;y&gt;=0&amp;&amp;y&lt;3&amp;&amp;!a[x][y]&amp;&amp;!seen[x][y]){seen[x][y]=true;
+    q.push({x,y,d+1});
+    }}}
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">4
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="099. 탐색 연산 횟수 비교 동일한 정렬 자료의 마지막 값을 찾는 비교 횟수를 측정한다. 실행 시간 대신 연산 횟수를 비교한다." id="e99"><h3>099. 탐색 연산 횟수 비교</h3><p><b>핵심 원리와 실행 과정</b> — 동일한 정렬 자료의 마지막 값을 찾는 비교 횟수를 측정한다. 실행 시간 대신 연산 횟수를 비교한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    for(int n:{16,64,256,1024}){vector&lt;int&gt;a(n);
+    iota(a.begin(),a.end(),0);
+    int x=n-1,l=0,r=n-1,b=0;
+    while(l&lt;=r){int m=l+(r-l)/2;
+    ++b;
+    if(a[m]==x)break;
+    if(a[m]&lt;x)l=m+1;
+    else r=m-1;
+    }cout&lt;&lt;n&lt;&lt;" "&lt;&lt;n&lt;&lt;" "&lt;&lt;b&lt;&lt;"\n";
+    }
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">16 16 5
+64 64 7
+256 256 9
+1024 1024 11
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><article data-search="100. 융합 프로젝트: 작업 관리 우선순위 힙과 사전을 함께 사용한다. 사전에서 취소된 작업은 힙에서 꺼낼 때 건너뛴다." id="e100"><h3>100. 융합 프로젝트: 작업 관리</h3><p><b>핵심 원리와 실행 과정</b> — 우선순위 힙과 사전을 함께 사용한다. 사전에서 취소된 작업은 힙에서 꺼낼 때 건너뛴다.</p><p><b>복잡도:</b> 삽입·삭제 O(log n), 취소 평균 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;map&gt;
+#include &lt;functional&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    priority_queue&lt;pair&lt;int,int&gt;,vector&lt;pair&lt;int,int&gt;&gt;,greater&lt;pair&lt;int,int&gt;&gt;&gt;h;
+    map&lt;int,string&gt;active;
+    vector&lt;pair&lt;int,string&gt;&gt;a{{3,"보고서"},{1,"실험"},{2,"발표"}};
+    for(int i=0;i&lt;(int)a.size();++i){active[i]=a[i].second;
+    h.push({a[i].first,i});
+    }active.erase(1);
+    while(!h.empty()){auto [p,i]=h.top();
+    h.pop();
+    if(active.count(i)){cout&lt;&lt;p&lt;&lt;" "&lt;&lt;active[i]&lt;&lt;"\n";
+    active.erase(i);
+    }}
+    return 0;
+}
+</code></pre><details open=""><summary>실제 실행 결과</summary><pre class="out">2 발표
+3 보고서
+</pre></details><p class="task">탐구 활동: 코드의 초기 데이터와 조건을 바꾸어 실행 결과를 예측하고, 실제 출력과 비교하세요. 반복 횟수와 추가 저장 공간이 어떻게 달라지는지 설명하세요.</p><label><input onchange="progress()" type="checkbox"/> 학습 완료</label></article><script>function filter(q){document.querySelectorAll('article').forEach(a=>a.hidden=!a.dataset.search.toLowerCase().includes(q.toLowerCase())&&!a.id.includes(q))}function progress(){document.getElementById('progress').textContent='학습 완료 '+document.querySelectorAll('input[type=checkbox]:checked').length+' / 100'}function copyCode(b){
+ const code=b.closest('article').querySelector('pre code');
+ const text=code.textContent;
+ function done(){b.textContent='✓ 복사 완료';setTimeout(()=>b.textContent='코드 복사',2000);}
+ function selectCode(){const r=document.createRange();r.selectNodeContents(code);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Ctrl+C로 복사';}
+ function fallback(){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;width:2px;height:2px;opacity:0.01;font-size:16px;';document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();if(ok)done();else selectCode();return ok;}
+ // 로컬 파일에서도 사용자 클릭 직후 복사를 시도한다.
+ if(document.queryCommandSupported && document.queryCommandSupported('copy')){if(fallback())return;}
+ if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(selectCode);}else selectCode();
+}
+</script></main></html>
