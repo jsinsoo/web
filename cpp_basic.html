@@ -1,0 +1,786 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C++ 프로그래밍 기초 100선</title><style>body{font-family:Malgun Gothic,system-ui,sans-serif;background:#f1f5f9;color:#172b42;margin:0;line-height:1.75}main{max-width:1050px;margin:auto;padding:24px}header{background:#153650;color:white;padding:32px;border-radius:16px}h1{line-height:1.3}nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}nav a,button{background:#e0edf5;color:#173b55;padding:8px 12px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}article{background:white;border:1px solid #d7e0e8;border-radius:12px;padding:22px;margin:16px 0}h2{border-bottom:3px solid #347e92;padding-top:20px}pre{background:#132637;color:#e9f4ff;padding:18px;border-radius:8px;overflow:auto;line-height:1.55;font-size:15px;tab-size:4}pre.out{background:#edf5ef;color:#183d29}input[type=search]{padding:12px;width:min(90%,480px);font-size:16px}summary{cursor:pointer}.task{color:#315e70}@media print{body{background:white}button,nav,input,.controls{display:none}article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:#eee}}</style><main><header><h1>C++ 프로그래밍 기초 예제 100선</h1><p>C++17 · 예제별 필수 헤더 · 개념 설명 · 독립 실행 코드 · 실행 결과 · 탐구 활동</p></header><p>각 예제에는 직접 사용하는 표준 기능에 필요한 헤더만 명시했습니다. 다른 헤더가 우연히 제공하는 선언에 의존하지 않도록 구성했습니다.</p><p>각 예제를 별도 .cpp 파일로 저장하고 g++ -std=c++17 example.cpp -o example.exe 로 컴파일하세요. 입력 예제가 있는 경우 표시된 입력을 사용하세요. 출력은 환경에 따라 달라질 수 있습니다.</p><nav><a href="#s0">1. 기본 문법과 입출력</a><a href="#s1">2. 변수와 자료형</a><a href="#s2">3. 연산자</a><a href="#s3">4. 조건문</a><a href="#s4">5. 반복문</a><a href="#s5">6. 배열과 문자열</a><a href="#s6">7. 함수와 재귀</a><a href="#s7">8. 포인터와 참조</a><a href="#s8">9. 구조체와 클래스</a><a href="#s9">10. STL과 종합 실습</a></nav><div class="controls"><input type="search" placeholder="예제 제목 또는 개념 검색" oninput="filter(this.value)"> <button onclick="window.print()">인쇄 / PDF</button><p id="progress">학습 완료 0 / 100</p></div><h2 id="s0">1. 기본 문법과 입출력</h2><article id="e1" data-search="첫 프로그램 main은 프로그램의 시작점이며 cout은 표준 출력 스트림이다."><h3>001. 첫 프로그램</h3><p><b>핵심 원리와 실행 과정</b> — main은 프로그램의 시작점이며 cout은 표준 출력 스트림이다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hello, C++!&quot; &lt;&lt; endl;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Hello, C++!
+</pre></details><p class="task"><b>탐구 활동:</b> 첫 프로그램 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e2" data-search="여러 줄 출력 줄바꿈 문자 \n은 출력 위치를 다음 줄로 이동한다."><h3>002. 여러 줄 출력</h3><p><b>핵심 원리와 실행 과정</b> — 줄바꿈 문자 \n은 출력 위치를 다음 줄로 이동한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;정보과학\n프로그래밍\n&quot;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">정보과학
+프로그래밍
+</pre></details><p class="task"><b>탐구 활동:</b> 여러 줄 출력 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e3" data-search="주석 // 뒤의 내용은 컴파일러가 실행하지 않는 설명이다."><h3>003. 주석</h3><p><b>핵심 원리와 실행 과정</b> — // 뒤의 내용은 컴파일러가 실행하지 않는 설명이다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // 화면에 숫자를 출력한다.
+    cout &lt;&lt; 2027 &lt;&lt; endl;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2027
+</pre></details><p class="task"><b>탐구 활동:</b> 주석 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e4" data-search="문자와 숫자 출력 문자 리터럴은 작은따옴표, 문자열은 큰따옴표로 표현한다."><h3>004. 문자와 숫자 출력</h3><p><b>핵심 원리와 실행 과정</b> — 문자 리터럴은 작은따옴표, 문자열은 큰따옴표로 표현한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &#x27;A&#x27; &lt;&lt; &quot; : &quot; &lt;&lt; 65 &lt;&lt; endl;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">A : 65
+</pre></details><p class="task"><b>탐구 활동:</b> 문자와 숫자 출력 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e5" data-search="정수 입력 cin의 추출 연산자는 입력을 정수 변수에 저장한다."><h3>005. 정수 입력</h3><p><b>핵심 원리와 실행 과정</b> — cin의 추출 연산자는 입력을 정수 변수에 저장한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n; cin &gt;&gt; n; cout &lt;&lt; n*2 &lt;&lt; endl;
+    return 0;
+}
+</code></pre><p><b>입력 예시:</b> 7</p><details open><summary>실제 실행 결과</summary><pre class="out">14
+</pre></details><p class="task"><b>탐구 활동:</b> 정수 입력 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e6" data-search="두 수 입력 연속된 추출 연산자로 공백으로 구분된 값을 읽는다."><h3>006. 두 수 입력</h3><p><b>핵심 원리와 실행 과정</b> — 연속된 추출 연산자로 공백으로 구분된 값을 읽는다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a,b; cin &gt;&gt; a &gt;&gt; b; cout &lt;&lt; a+b &lt;&lt; endl;
+    return 0;
+}
+</code></pre><p><b>입력 예시:</b> 3 8</p><details open><summary>실제 실행 결과</summary><pre class="out">11
+</pre></details><p class="task"><b>탐구 활동:</b> 두 수 입력 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e7" data-search="문장 입력 getline은 공백을 포함한 한 줄을 읽는다."><h3>007. 문장 입력</h3><p><b>핵심 원리와 실행 과정</b> — getline은 공백을 포함한 한 줄을 읽는다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s; getline(cin,s); cout &lt;&lt; &quot;Hello, &quot; &lt;&lt; s &lt;&lt; endl;
+    return 0;
+}
+</code></pre><p><b>입력 예시:</b> Kim Insoo</p><details open><summary>실제 실행 결과</summary><pre class="out">Hello, Kim Insoo
+</pre></details><p class="task"><b>탐구 활동:</b> 문장 입력 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e8" data-search="소수 출력 fixed와 setprecision은 소수점 이하 자릿수를 지정한다."><h3>008. 소수 출력</h3><p><b>핵심 원리와 실행 과정</b> — fixed와 setprecision은 소수점 이하 자릿수를 지정한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; 3.141592 &lt;&lt; endl;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3.14
+</pre></details><p class="task"><b>탐구 활동:</b> 소수 출력 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e9" data-search="출력 폭 setw는 바로 다음 출력 항목의 최소 폭을 지정한다."><h3>009. 출력 폭</h3><p><b>핵심 원리와 실행 과정</b> — setw는 바로 다음 출력 항목의 최소 폭을 지정한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; setw(6) &lt;&lt; 12 &lt;&lt; setw(6) &lt;&lt; 345 &lt;&lt; endl;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">    12   345
+</pre></details><p class="task"><b>탐구 활동:</b> 출력 폭 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e10" data-search="입력 검증 스트림 상태를 검사하면 숫자가 아닌 입력을 처리할 수 있다."><h3>010. 입력 검증</h3><p><b>핵심 원리와 실행 과정</b> — 스트림 상태를 검사하면 숫자가 아닌 입력을 처리할 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n; if(cin &gt;&gt; n) cout &lt;&lt; n; else cout &lt;&lt; &quot;Invalid input&quot;;
+    return 0;
+}
+</code></pre><p><b>입력 예시:</b> abc</p><details open><summary>실제 실행 결과</summary><pre class="out">Invalid input</pre></details><p class="task"><b>탐구 활동:</b> 입력 검증 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s1">2. 변수와 자료형</h2><article id="e11" data-search="정수 변수 int는 정수를 저장하며 대입으로 값을 변경한다."><h3>011. 정수 변수</h3><p><b>핵심 원리와 실행 과정</b> — int는 정수를 저장하며 대입으로 값을 변경한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n=10; n=20; cout &lt;&lt; n;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">20</pre></details><p class="task"><b>탐구 활동:</b> 정수 변수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e12" data-search="실수 변수 double은 실수를 근사적으로 표현한다."><h3>012. 실수 변수</h3><p><b>핵심 원리와 실행 과정</b> — double은 실수를 근사적으로 표현한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double r=2.5; cout &lt;&lt; 3.14159*r*r;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">19.6349</pre></details><p class="task"><b>탐구 활동:</b> 실수 변수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e13" data-search="문자 자료형 char는 한 문자 코드 단위를 저장한다."><h3>013. 문자 자료형</h3><p><b>핵심 원리와 실행 과정</b> — char는 한 문자 코드 단위를 저장한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char c=&#x27;A&#x27;; cout &lt;&lt; c &lt;&lt; &#x27; &#x27; &lt;&lt; int(c);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">A 65</pre></details><p class="task"><b>탐구 활동:</b> 문자 자료형 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e14" data-search="논리 자료형 bool은 참과 거짓을 표현하며 boolalpha는 이름으로 출력한다."><h3>014. 논리 자료형</h3><p><b>핵심 원리와 실행 과정</b> — bool은 참과 거짓을 표현하며 boolalpha는 이름으로 출력한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    bool ok=7&gt;3; cout &lt;&lt; boolalpha &lt;&lt; ok;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">true</pre></details><p class="task"><b>탐구 활동:</b> 논리 자료형 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e15" data-search="상수 const 변수는 초기화 후 값을 변경할 수 없다."><h3>015. 상수</h3><p><b>핵심 원리와 실행 과정</b> — const 변수는 초기화 후 값을 변경할 수 없다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const double PI=3.14159; cout &lt;&lt; 2*PI*3;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">18.8495</pre></details><p class="task"><b>탐구 활동:</b> 상수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e16" data-search="자동 자료형 auto는 초기화 식으로부터 자료형을 추론한다."><h3>016. 자동 자료형</h3><p><b>핵심 원리와 실행 과정</b> — auto는 초기화 식으로부터 자료형을 추론한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    auto x=3.5; auto y=2; cout &lt;&lt; x+y;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">5.5</pre></details><p class="task"><b>탐구 활동:</b> 자동 자료형 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e17" data-search="자료형 크기 sizeof는 객체의 바이트 크기를 반환하며 환경에 따라 달라질 수 있다."><h3>017. 자료형 크기</h3><p><b>핵심 원리와 실행 과정</b> — sizeof는 객체의 바이트 크기를 반환하며 환경에 따라 달라질 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; sizeof(int) &lt;&lt; &#x27; &#x27; &lt;&lt; sizeof(double);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">4 8</pre></details><p class="task"><b>탐구 활동:</b> 자료형 크기 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e18" data-search="명시적 형 변환 static_cast로 정수 나눗셈 전에 실수로 변환한다."><h3>018. 명시적 형 변환</h3><p><b>핵심 원리와 실행 과정</b> — static_cast로 정수 나눗셈 전에 실수로 변환한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a=7,b=2; cout &lt;&lt; static_cast&lt;double&gt;(a)/b;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3.5</pre></details><p class="task"><b>탐구 활동:</b> 명시적 형 변환 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e19" data-search="큰 정수 long long은 최소 64비트 정수형이다. LL 접미사는 리터럴의 형을 지정한다."><h3>019. 큰 정수</h3><p><b>핵심 원리와 실행 과정</b> — long long은 최소 64비트 정수형이다. LL 접미사는 리터럴의 형을 지정한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    long long n=1000000000LL; cout &lt;&lt; n*n;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1000000000000000000</pre></details><p class="task"><b>탐구 활동:</b> 큰 정수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e20" data-search="변수 교환 swap은 두 변수의 값을 서로 교환한다."><h3>020. 변수 교환</h3><p><b>핵심 원리와 실행 과정</b> — swap은 두 변수의 값을 서로 교환한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    int a=3,b=8; swap(a,b); cout &lt;&lt; a &lt;&lt; &#x27; &#x27; &lt;&lt; b;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">8 3</pre></details><p class="task"><b>탐구 활동:</b> 변수 교환 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s2">3. 연산자</h2><article id="e21" data-search="산술 연산 덧셈 뺄셈 곱셈을 각각 계산한다."><h3>021. 산술 연산</h3><p><b>핵심 원리와 실행 과정</b> — 덧셈 뺄셈 곱셈을 각각 계산한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a=9,b=4; cout &lt;&lt; a+b &lt;&lt; &#x27; &#x27; &lt;&lt; a-b &lt;&lt; &#x27; &#x27; &lt;&lt; a*b;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">13 5 36</pre></details><p class="task"><b>탐구 활동:</b> 산술 연산 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e22" data-search="몫과 나머지 정수 나눗셈은 소수 부분을 버리고 %는 나머지를 구한다."><h3>022. 몫과 나머지</h3><p><b>핵심 원리와 실행 과정</b> — 정수 나눗셈은 소수 부분을 버리고 %는 나머지를 구한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; 17/5 &lt;&lt; &#x27; &#x27; &lt;&lt; 17%5;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3 2</pre></details><p class="task"><b>탐구 활동:</b> 몫과 나머지 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e23" data-search="복합 대입 +=는 기존 값에 오른쪽 값을 더해 다시 저장한다."><h3>023. 복합 대입</h3><p><b>핵심 원리와 실행 과정</b> — +=는 기존 값에 오른쪽 값을 더해 다시 저장한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x=10; x+=5; x*=2; cout &lt;&lt; x;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">30</pre></details><p class="task"><b>탐구 활동:</b> 복합 대입 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e24" data-search="증감 연산 후위 증가는 이전 값을 반환하고 전위 증가는 증가된 값을 반환한다."><h3>024. 증감 연산</h3><p><b>핵심 원리와 실행 과정</b> — 후위 증가는 이전 값을 반환하고 전위 증가는 증가된 값을 반환한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x=3; cout &lt;&lt; x++ &lt;&lt; &#x27; &#x27;; cout &lt;&lt; ++x;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3 5</pre></details><p class="task"><b>탐구 활동:</b> 증감 연산 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e25" data-search="비교 연산 비교 결과는 bool이며 기본 출력은 0 또는 1이다."><h3>025. 비교 연산</h3><p><b>핵심 원리와 실행 과정</b> — 비교 결과는 bool이며 기본 출력은 0 또는 1이다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; (3&lt;5) &lt;&lt; &#x27; &#x27; &lt;&lt; (3==5) &lt;&lt; &#x27; &#x27; &lt;&lt; (3!=5);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 0 1</pre></details><p class="task"><b>탐구 활동:</b> 비교 연산 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e26" data-search="논리 AND 두 조건이 모두 참일 때 참이다."><h3>026. 논리 AND</h3><p><b>핵심 원리와 실행 과정</b> — 두 조건이 모두 참일 때 참이다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n=15; cout &lt;&lt; boolalpha &lt;&lt; (n&gt;=10 &amp;&amp; n&lt;=20);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">true</pre></details><p class="task"><b>탐구 활동:</b> 논리 AND 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e27" data-search="논리 OR와 NOT OR는 하나 이상 참이면 참이고 NOT은 논리값을 반전한다."><h3>027. 논리 OR와 NOT</h3><p><b>핵심 원리와 실행 과정</b> — OR는 하나 이상 참이면 참이고 NOT은 논리값을 반전한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    bool a=true,b=false; cout &lt;&lt; boolalpha &lt;&lt; (a || b) &lt;&lt; &#x27; &#x27; &lt;&lt; !a;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">true false</pre></details><p class="task"><b>탐구 활동:</b> 논리 OR와 NOT 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e28" data-search="비트 연산 AND OR XOR는 각 비트 위치에서 논리 연산을 수행한다."><h3>028. 비트 연산</h3><p><b>핵심 원리와 실행 과정</b> — AND OR XOR는 각 비트 위치에서 논리 연산을 수행한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    unsigned a=6,b=3; cout &lt;&lt; (a&amp;b) &lt;&lt; &#x27; &#x27; &lt;&lt; (a|b) &lt;&lt; &#x27; &#x27; &lt;&lt; (a^b);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2 7 5</pre></details><p class="task"><b>탐구 활동:</b> 비트 연산 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e29" data-search="비트 이동 부호 없는 작은 정수의 왼쪽 이동은 2의 거듭제곱을 곱하는 효과가 있다."><h3>029. 비트 이동</h3><p><b>핵심 원리와 실행 과정</b> — 부호 없는 작은 정수의 왼쪽 이동은 2의 거듭제곱을 곱하는 효과가 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    unsigned n=5; cout &lt;&lt; (n&lt;&lt;2) &lt;&lt; &#x27; &#x27; &lt;&lt; (n&gt;&gt;1);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">20 2</pre></details><p class="task"><b>탐구 활동:</b> 비트 이동 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e30" data-search="연산 우선순위 괄호를 사용하면 계산 순서를 명확히 지정할 수 있다."><h3>030. 연산 우선순위</h3><p><b>핵심 원리와 실행 과정</b> — 괄호를 사용하면 계산 순서를 명확히 지정할 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; 2+3*4 &lt;&lt; &#x27; &#x27; &lt;&lt; (2+3)*4;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">14 20</pre></details><p class="task"><b>탐구 활동:</b> 연산 우선순위 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s3">4. 조건문</h2><article id="e31" data-search="양수 판정 if는 조건이 참인 경우에만 블록을 실행한다."><h3>031. 양수 판정</h3><p><b>핵심 원리와 실행 과정</b> — if는 조건이 참인 경우에만 블록을 실행한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n=7; if(n&gt;0) cout &lt;&lt; &quot;Positive&quot;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Positive</pre></details><p class="task"><b>탐구 활동:</b> 양수 판정 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e32" data-search="홀짝 판정 2로 나눈 나머지가 0이면 짝수이다."><h3>032. 홀짝 판정</h3><p><b>핵심 원리와 실행 과정</b> — 2로 나눈 나머지가 0이면 짝수이다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n=13; if(n%2==0) cout &lt;&lt; &quot;Even&quot;; else cout &lt;&lt; &quot;Odd&quot;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Odd</pre></details><p class="task"><b>탐구 활동:</b> 홀짝 판정 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e33" data-search="부호 판정 else if는 앞 조건이 거짓일 때만 다음 조건을 검사한다."><h3>033. 부호 판정</h3><p><b>핵심 원리와 실행 과정</b> — else if는 앞 조건이 거짓일 때만 다음 조건을 검사한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n=0; if(n&gt;0) cout &lt;&lt; &quot;Positive&quot;; else if(n&lt;0) cout &lt;&lt; &quot;Negative&quot;; else cout &lt;&lt; &quot;Zero&quot;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Zero</pre></details><p class="task"><b>탐구 활동:</b> 부호 판정 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e34" data-search="성취도 분류 높은 경계값부터 검사하면 점수 구간을 중복 없이 분류할 수 있다."><h3>034. 성취도 분류</h3><p><b>핵심 원리와 실행 과정</b> — 높은 경계값부터 검사하면 점수 구간을 중복 없이 분류할 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int s=85; if(s&gt;=90) cout &lt;&lt; &#x27;A&#x27;; else if(s&gt;=80) cout &lt;&lt; &#x27;B&#x27;; else if(s&gt;=70) cout &lt;&lt; &#x27;C&#x27;; else cout &lt;&lt; &#x27;D&#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">B</pre></details><p class="task"><b>탐구 활동:</b> 성취도 분류 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e35" data-search="두 수 최댓값 조건에 따라 더 큰 값을 선택한다."><h3>035. 두 수 최댓값</h3><p><b>핵심 원리와 실행 과정</b> — 조건에 따라 더 큰 값을 선택한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a=9,b=12; if(a&gt;b) cout &lt;&lt; a; else cout &lt;&lt; b;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">12</pre></details><p class="task"><b>탐구 활동:</b> 두 수 최댓값 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e36" data-search="세 수 최댓값 현재 최댓값을 다른 값과 비교하여 갱신한다."><h3>036. 세 수 최댓값</h3><p><b>핵심 원리와 실행 과정</b> — 현재 최댓값을 다른 값과 비교하여 갱신한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a=3,b=9,c=7,m=a; if(b&gt;m) m=b; if(c&gt;m) m=c; cout &lt;&lt; m;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">9</pre></details><p class="task"><b>탐구 활동:</b> 세 수 최댓값 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e37" data-search="윤년 400의 배수 또는 4의 배수이면서 100의 배수가 아닌 해이다."><h3>037. 윤년</h3><p><b>핵심 원리와 실행 과정</b> — 400의 배수 또는 4의 배수이면서 100의 배수가 아닌 해이다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int y=2028; cout &lt;&lt; boolalpha &lt;&lt; (y%400==0 || (y%4==0 &amp;&amp; y%100!=0));
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">true</pre></details><p class="task"><b>탐구 활동:</b> 윤년 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e38" data-search="switch 선택 case와 break를 사용하여 정수 선택값에 대응한다."><h3>038. switch 선택</h3><p><b>핵심 원리와 실행 과정</b> — case와 break를 사용하여 정수 선택값에 대응한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n=2; switch(n){case 1: cout &lt;&lt; &quot;Add&quot;; break; case 2: cout &lt;&lt; &quot;Subtract&quot;; break; default: cout &lt;&lt; &quot;Unknown&quot;;}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Subtract</pre></details><p class="task"><b>탐구 활동:</b> switch 선택 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e39" data-search="삼항 연산자 조건 ? 참일 때 값 : 거짓일 때 값으로 표현한다."><h3>039. 삼항 연산자</h3><p><b>핵심 원리와 실행 과정</b> — 조건 ? 참일 때 값 : 거짓일 때 값으로 표현한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n=-8; cout &lt;&lt; (n&lt;0 ? -n : n);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">8</pre></details><p class="task"><b>탐구 활동:</b> 삼항 연산자 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e40" data-search="삼각형 판정 양의 세 변에서 두 변의 합이 나머지 변보다 커야 한다."><h3>040. 삼각형 판정</h3><p><b>핵심 원리와 실행 과정</b> — 양의 세 변에서 두 변의 합이 나머지 변보다 커야 한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a=3,b=4,c=5; cout &lt;&lt; boolalpha &lt;&lt; (a&gt;0 &amp;&amp; b&gt;0 &amp;&amp; c&gt;0 &amp;&amp; a+b&gt;c &amp;&amp; b+c&gt;a &amp;&amp; c+a&gt;b);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">true</pre></details><p class="task"><b>탐구 활동:</b> 삼각형 판정 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s4">5. 반복문</h2><article id="e41" data-search="for 반복 초기화 조건 갱신을 한 줄에 작성한다."><h3>041. for 반복</h3><p><b>핵심 원리와 실행 과정</b> — 초기화 조건 갱신을 한 줄에 작성한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for(int i=1;i&lt;=5;i++) cout &lt;&lt; i &lt;&lt; &#x27; &#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2 3 4 5 </pre></details><p class="task"><b>탐구 활동:</b> for 반복 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e42" data-search="while 반복 조건이 참인 동안 반복하며 조건 변수의 갱신이 필요하다."><h3>042. while 반복</h3><p><b>핵심 원리와 실행 과정</b> — 조건이 참인 동안 반복하며 조건 변수의 갱신이 필요하다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int i=5; while(i&gt;0){cout &lt;&lt; i &lt;&lt; &#x27; &#x27;; --i;}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">5 4 3 2 1 </pre></details><p class="task"><b>탐구 활동:</b> while 반복 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e43" data-search="do while 본문을 먼저 실행하므로 최소 한 번 수행한다."><h3>043. do while</h3><p><b>핵심 원리와 실행 과정</b> — 본문을 먼저 실행하므로 최소 한 번 수행한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int i=5; do{cout &lt;&lt; i; ++i;}while(i&lt;3);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">5</pre></details><p class="task"><b>탐구 활동:</b> do while 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e44" data-search="자연수 합 누적 변수에 각 자연수를 더한다."><h3>044. 자연수 합</h3><p><b>핵심 원리와 실행 과정</b> — 누적 변수에 각 자연수를 더한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int s=0; for(int i=1;i&lt;=100;i++) s+=i; cout &lt;&lt; s;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">5050</pre></details><p class="task"><b>탐구 활동:</b> 자연수 합 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e45" data-search="계승 1부터 n까지 곱하며 큰 n에서는 정수 범위를 주의한다."><h3>045. 계승</h3><p><b>핵심 원리와 실행 과정</b> — 1부터 n까지 곱하며 큰 n에서는 정수 범위를 주의한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    long long f=1; for(int i=1;i&lt;=10;i++) f*=i; cout &lt;&lt; f;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3628800</pre></details><p class="task"><b>탐구 활동:</b> 계승 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e46" data-search="구구단 중첩 반복문에서 안쪽 반복이 바깥 반복마다 실행된다."><h3>046. 구구단</h3><p><b>핵심 원리와 실행 과정</b> — 중첩 반복문에서 안쪽 반복이 바깥 반복마다 실행된다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for(int a=2;a&lt;=4;a++){for(int b=1;b&lt;=3;b++) cout &lt;&lt; a*b &lt;&lt; &#x27; &#x27;; cout &lt;&lt; &#x27;\n&#x27;;}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2 4 6 
+3 6 9 
+4 8 12 
+</pre></details><p class="task"><b>탐구 활동:</b> 구구단 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e47" data-search="별 삼각형 행 번호에 따라 출력할 별의 개수를 증가시킨다."><h3>047. 별 삼각형</h3><p><b>핵심 원리와 실행 과정</b> — 행 번호에 따라 출력할 별의 개수를 증가시킨다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    for(int i=1;i&lt;=5;i++) cout &lt;&lt; string(i,&#x27;*&#x27;) &lt;&lt; &#x27;\n&#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">*
+**
+***
+****
+*****
+</pre></details><p class="task"><b>탐구 활동:</b> 별 삼각형 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e48" data-search="break 조건을 만족하면 가장 가까운 반복문을 종료한다."><h3>048. break</h3><p><b>핵심 원리와 실행 과정</b> — 조건을 만족하면 가장 가까운 반복문을 종료한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for(int i=1;i&lt;=10;i++){if(i==4) break; cout &lt;&lt; i &lt;&lt; &#x27; &#x27;;}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2 3 </pre></details><p class="task"><b>탐구 활동:</b> break 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e49" data-search="continue 현재 반복의 나머지를 건너뛰고 다음 반복으로 진행한다."><h3>049. continue</h3><p><b>핵심 원리와 실행 과정</b> — 현재 반복의 나머지를 건너뛰고 다음 반복으로 진행한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for(int i=1;i&lt;=10;i++){if(i%2==0) continue; cout &lt;&lt; i &lt;&lt; &#x27; &#x27;;}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 3 5 7 9 </pre></details><p class="task"><b>탐구 활동:</b> continue 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e50" data-search="소수 판정 제곱근 이하의 약수만 검사하면 충분하다."><h3>050. 소수 판정</h3><p><b>핵심 원리와 실행 과정</b> — 제곱근 이하의 약수만 검사하면 충분하다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n=29; bool prime=n&gt;=2; for(int i=2;i&lt;=n/i;i++) if(n%i==0){prime=false; break;} cout &lt;&lt; boolalpha &lt;&lt; prime;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">true</pre></details><p class="task"><b>탐구 활동:</b> 소수 판정 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s5">6. 배열과 문자열</h2><article id="e51" data-search="배열 선언 고정 길이 배열은 0부터 시작하는 인덱스로 접근한다."><h3>051. 배열 선언</h3><p><b>핵심 원리와 실행 과정</b> — 고정 길이 배열은 0부터 시작하는 인덱스로 접근한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[4]={2,4,6,8}; cout &lt;&lt; a[0] &lt;&lt; &#x27; &#x27; &lt;&lt; a[3];
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2 8</pre></details><p class="task"><b>탐구 활동:</b> 배열 선언 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e52" data-search="배열 순회 범위 기반 for는 배열의 원소를 차례대로 읽는다."><h3>052. 배열 순회</h3><p><b>핵심 원리와 실행 과정</b> — 범위 기반 for는 배열의 원소를 차례대로 읽는다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[]={3,1,4}; for(int x:a) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3 1 4 </pre></details><p class="task"><b>탐구 활동:</b> 배열 순회 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e53" data-search="배열 평균 합계를 실수로 나누어 평균을 구한다."><h3>053. 배열 평균</h3><p><b>핵심 원리와 실행 과정</b> — 합계를 실수로 나누어 평균을 구한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[]={80,90,95}; int s=0; for(int x:a) s+=x; cout &lt;&lt; double(s)/3;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">88.3333</pre></details><p class="task"><b>탐구 활동:</b> 배열 평균 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e54" data-search="배열 최솟값 첫 원소를 후보로 두고 더 작은 원소를 만나면 갱신한다."><h3>054. 배열 최솟값</h3><p><b>핵심 원리와 실행 과정</b> — 첫 원소를 후보로 두고 더 작은 원소를 만나면 갱신한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    int a[]={8,2,5}; int m=a[0]; for(int x:a) m=min(m,x); cout &lt;&lt; m;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2</pre></details><p class="task"><b>탐구 활동:</b> 배열 최솟값 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e55" data-search="배열 역순 reverse는 지정한 반열린 범위의 순서를 뒤집는다."><h3>055. 배열 역순</h3><p><b>핵심 원리와 실행 과정</b> — reverse는 지정한 반열린 범위의 순서를 뒤집는다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;iterator&gt;
+using namespace std;
+
+int main() {
+    int a[]={1,2,3,4}; reverse(begin(a),end(a)); for(int x:a) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">4 3 2 1 </pre></details><p class="task"><b>탐구 활동:</b> 배열 역순 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e56" data-search="이차원 배열 행과 열의 두 인덱스로 원소에 접근한다."><h3>056. 이차원 배열</h3><p><b>핵심 원리와 실행 과정</b> — 행과 열의 두 인덱스로 원소에 접근한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[2][3]={{1,2,3},{4,5,6}}; for(auto &amp;row:a){for(int x:row) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;; cout &lt;&lt; &#x27;\n&#x27;;}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2 3 
+4 5 6 
+</pre></details><p class="task"><b>탐구 활동:</b> 이차원 배열 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e57" data-search="행렬 덧셈 같은 위치의 두 원소를 더해 결과 행렬을 구성한다."><h3>057. 행렬 덧셈</h3><p><b>핵심 원리와 실행 과정</b> — 같은 위치의 두 원소를 더해 결과 행렬을 구성한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[2][2]={{1,2},{3,4}},b[2][2]={{4,3},{2,1}}; for(int i=0;i&lt;2;i++){for(int j=0;j&lt;2;j++) cout &lt;&lt; a[i][j]+b[i][j] &lt;&lt; &#x27; &#x27;; cout &lt;&lt; &#x27;\n&#x27;;}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">5 5 
+5 5 
+</pre></details><p class="task"><b>탐구 활동:</b> 행렬 덧셈 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e58" data-search="문자열 연결 string의 + 연산자는 두 문자열을 이어 붙인다."><h3>058. 문자열 연결</h3><p><b>핵심 원리와 실행 과정</b> — string의 + 연산자는 두 문자열을 이어 붙인다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string a=&quot;Hello&quot;,b=&quot;C++&quot;; cout &lt;&lt; a+&quot; &quot;+b;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Hello C++</pre></details><p class="task"><b>탐구 활동:</b> 문자열 연결 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e59" data-search="부분 문자열 substr은 시작 위치와 길이를 인수로 받는다."><h3>059. 부분 문자열</h3><p><b>핵심 원리와 실행 과정</b> — substr은 시작 위치와 길이를 인수로 받는다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s=&quot;Computer&quot;; cout &lt;&lt; s.substr(0,3) &lt;&lt; &#x27; &#x27; &lt;&lt; s.size();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Com 8</pre></details><p class="task"><b>탐구 활동:</b> 부분 문자열 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e60" data-search="문자열 검색 find는 발견한 위치를 반환하고 실패하면 npos를 반환한다."><h3>060. 문자열 검색</h3><p><b>핵심 원리와 실행 과정</b> — find는 발견한 위치를 반환하고 실패하면 npos를 반환한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s=&quot;information&quot;; auto p=s.find(&quot;mat&quot;); if(p!=string::npos) cout &lt;&lt; p;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">5</pre></details><p class="task"><b>탐구 활동:</b> 문자열 검색 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s6">7. 함수와 재귀</h2><article id="e61" data-search="함수 정의 반환형과 매개변수를 선언하고 return으로 결과를 전달한다."><h3>061. 함수 정의</h3><p><b>핵심 원리와 실행 과정</b> — 반환형과 매개변수를 선언하고 return으로 결과를 전달한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+int add(int a,int b){return a+b;}
+
+int main() {
+    cout &lt;&lt; add(3,5);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">8</pre></details><p class="task"><b>탐구 활동:</b> 함수 정의 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e62" data-search="void 함수 void 함수는 반환값 없이 작업을 수행한다."><h3>062. void 함수</h3><p><b>핵심 원리와 실행 과정</b> — void 함수는 반환값 없이 작업을 수행한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+void greet(){cout &lt;&lt; &quot;Hello&quot;;}
+
+int main() {
+    greet();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Hello</pre></details><p class="task"><b>탐구 활동:</b> void 함수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e63" data-search="값 전달 값 매개변수는 원본의 복사본이므로 변경해도 원본은 유지된다."><h3>063. 값 전달</h3><p><b>핵심 원리와 실행 과정</b> — 값 매개변수는 원본의 복사본이므로 변경해도 원본은 유지된다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+void change(int x){x=99;}
+
+int main() {
+    int x=5; change(x); cout &lt;&lt; x;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">5</pre></details><p class="task"><b>탐구 활동:</b> 값 전달 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e64" data-search="참조 전달 참조 매개변수는 호출자의 객체를 직접 변경한다."><h3>064. 참조 전달</h3><p><b>핵심 원리와 실행 과정</b> — 참조 매개변수는 호출자의 객체를 직접 변경한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+void change(int &amp;x){x=99;}
+
+int main() {
+    int x=5; change(x); cout &lt;&lt; x;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">99</pre></details><p class="task"><b>탐구 활동:</b> 참조 전달 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e65" data-search="기본 인수 호출 시 인수를 생략하면 선언된 기본값을 사용한다."><h3>065. 기본 인수</h3><p><b>핵심 원리와 실행 과정</b> — 호출 시 인수를 생략하면 선언된 기본값을 사용한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+int power(int x,int n=2){int r=1; while(n--) r*=x; return r;}
+
+int main() {
+    cout &lt;&lt; power(4) &lt;&lt; &#x27; &#x27; &lt;&lt; power(4,3);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">16 64</pre></details><p class="task"><b>탐구 활동:</b> 기본 인수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e66" data-search="함수 오버로딩 매개변수 형이나 개수가 다르면 같은 이름의 함수를 정의할 수 있다."><h3>066. 함수 오버로딩</h3><p><b>핵심 원리와 실행 과정</b> — 매개변수 형이나 개수가 다르면 같은 이름의 함수를 정의할 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+int area(int a){return a*a;} int area(int a,int b){return a*b;}
+
+int main() {
+    cout &lt;&lt; area(4) &lt;&lt; &#x27; &#x27; &lt;&lt; area(3,5);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">16 15</pre></details><p class="task"><b>탐구 활동:</b> 함수 오버로딩 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e67" data-search="재귀 계승 종료 조건과 더 작은 문제의 호출로 계승을 계산한다."><h3>067. 재귀 계승</h3><p><b>핵심 원리와 실행 과정</b> — 종료 조건과 더 작은 문제의 호출로 계승을 계산한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+long long fact(int n){return n&lt;=1?1:n*fact(n-1);}
+
+int main() {
+    cout &lt;&lt; fact(5);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">120</pre></details><p class="task"><b>탐구 활동:</b> 재귀 계승 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e68" data-search="재귀 피보나치 두 이전 항을 재귀 호출로 계산하며 중복 호출이 발생한다."><h3>068. 재귀 피보나치</h3><p><b>핵심 원리와 실행 과정</b> — 두 이전 항을 재귀 호출로 계산하며 중복 호출이 발생한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+int fib(int n){return n&lt;2?n:fib(n-1)+fib(n-2);}
+
+int main() {
+    cout &lt;&lt; fib(10);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">55</pre></details><p class="task"><b>탐구 활동:</b> 재귀 피보나치 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e69" data-search="최대공약수 유클리드 알고리즘은 나머지가 0이 될 때까지 문제를 줄인다."><h3>069. 최대공약수</h3><p><b>핵심 원리와 실행 과정</b> — 유클리드 알고리즘은 나머지가 0이 될 때까지 문제를 줄인다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+int gcd2(int a,int b){return b==0?a:gcd2(b,a%b);}
+
+int main() {
+    cout &lt;&lt; gcd2(48,18);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">6</pre></details><p class="task"><b>탐구 활동:</b> 최대공약수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e70" data-search="람다 함수 람다는 이름 없는 함수 객체를 정의한다."><h3>070. 람다 함수</h3><p><b>핵심 원리와 실행 과정</b> — 람다는 이름 없는 함수 객체를 정의한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    auto square=[](int x){return x*x;}; cout &lt;&lt; square(7);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">49</pre></details><p class="task"><b>탐구 활동:</b> 람다 함수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s7">8. 포인터와 참조</h2><article id="e71" data-search="주소 연산자 &amp;는 객체의 주소를 얻는다. 주소 자체는 실행마다 달라질 수 있다."><h3>071. 주소 연산자</h3><p><b>핵심 원리와 실행 과정</b> — &amp;는 객체의 주소를 얻는다. 주소 자체는 실행마다 달라질 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x=10; int *p=&amp;x; cout &lt;&lt; boolalpha &lt;&lt; (p==&amp;x);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">true</pre></details><p class="task"><b>탐구 활동:</b> 주소 연산자 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e72" data-search="역참조 *p는 포인터가 가리키는 객체에 접근한다."><h3>072. 역참조</h3><p><b>핵심 원리와 실행 과정</b> — *p는 포인터가 가리키는 객체에 접근한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x=10; int *p=&amp;x; *p=25; cout &lt;&lt; x;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">25</pre></details><p class="task"><b>탐구 활동:</b> 역참조 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e73" data-search="널 포인터 nullptr은 유효한 객체를 가리키지 않음을 나타낸다."><h3>073. 널 포인터</h3><p><b>핵심 원리와 실행 과정</b> — nullptr은 유효한 객체를 가리키지 않음을 나타낸다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int *p=nullptr; if(p==nullptr) cout &lt;&lt; &quot;Empty&quot;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Empty</pre></details><p class="task"><b>탐구 활동:</b> 널 포인터 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e74" data-search="참조 변수 참조는 기존 객체의 별명이며 초기화가 필요하다."><h3>074. 참조 변수</h3><p><b>핵심 원리와 실행 과정</b> — 참조는 기존 객체의 별명이며 초기화가 필요하다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x=7; int &amp;r=x; r+=3; cout &lt;&lt; x;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">10</pre></details><p class="task"><b>탐구 활동:</b> 참조 변수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e75" data-search="배열과 포인터 배열 이름은 많은 식에서 첫 원소의 포인터로 변환된다."><h3>075. 배열과 포인터</h3><p><b>핵심 원리와 실행 과정</b> — 배열 이름은 많은 식에서 첫 원소의 포인터로 변환된다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[]={10,20,30}; int *p=a; cout &lt;&lt; *(p+1);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">20</pre></details><p class="task"><b>탐구 활동:</b> 배열과 포인터 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e76" data-search="포인터 매개변수 주소를 전달하면 역참조로 원본을 수정할 수 있다."><h3>076. 포인터 매개변수</h3><p><b>핵심 원리와 실행 과정</b> — 주소를 전달하면 역참조로 원본을 수정할 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+void twice(int *p){if(p) *p*=2;}
+
+int main() {
+    int x=3; twice(&amp;x); cout &lt;&lt; x;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">6</pre></details><p class="task"><b>탐구 활동:</b> 포인터 매개변수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e77" data-search="상수 포인터 대상 const int*를 통해서는 대상 값을 변경할 수 없다."><h3>077. 상수 포인터 대상</h3><p><b>핵심 원리와 실행 과정</b> — const int*를 통해서는 대상 값을 변경할 수 없다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x=8; const int *p=&amp;x; cout &lt;&lt; *p;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">8</pre></details><p class="task"><b>탐구 활동:</b> 상수 포인터 대상 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e78" data-search="동적 할당 new로 만든 단일 객체는 delete로 해제한다."><h3>078. 동적 할당</h3><p><b>핵심 원리와 실행 과정</b> — new로 만든 단일 객체는 delete로 해제한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int *p=new int(42); cout &lt;&lt; *p; delete p; p=nullptr;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">42</pre></details><p class="task"><b>탐구 활동:</b> 동적 할당 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e79" data-search="동적 배열 new[]로 만든 배열은 delete[]로 해제해야 한다."><h3>079. 동적 배열</h3><p><b>핵심 원리와 실행 과정</b> — new[]로 만든 배열은 delete[]로 해제해야 한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int *a=new int[3]{1,2,3}; cout &lt;&lt; a[2]; delete[] a;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3</pre></details><p class="task"><b>탐구 활동:</b> 동적 배열 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e80" data-search="스마트 포인터 unique_ptr은 단독 소유 객체를 범위 종료 시 자동 해제한다."><h3>080. 스마트 포인터</h3><p><b>핵심 원리와 실행 과정</b> — unique_ptr은 단독 소유 객체를 범위 종료 시 자동 해제한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+using namespace std;
+
+int main() {
+    auto p=make_unique&lt;int&gt;(77); cout &lt;&lt; *p;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">77</pre></details><p class="task"><b>탐구 활동:</b> 스마트 포인터 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s8">9. 구조체와 클래스</h2><article id="e81" data-search="구조체 struct는 관련 데이터를 하나의 사용자 정의 형으로 묶는다."><h3>081. 구조체</h3><p><b>핵심 원리와 실행 과정</b> — struct는 관련 데이터를 하나의 사용자 정의 형으로 묶는다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+struct Student{string name; int score;};
+
+int main() {
+    Student s{&quot;Kim&quot;,95}; cout &lt;&lt; s.name &lt;&lt; &#x27; &#x27; &lt;&lt; s.score;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Kim 95</pre></details><p class="task"><b>탐구 활동:</b> 구조체 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e82" data-search="구조체 배열 여러 구조체 객체를 배열에 저장하고 순회할 수 있다."><h3>082. 구조체 배열</h3><p><b>핵심 원리와 실행 과정</b> — 여러 구조체 객체를 배열에 저장하고 순회할 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+struct Student{string name; int score;};
+
+int main() {
+    Student a[]={{&quot;Kim&quot;,90},{&quot;Lee&quot;,95}}; for(auto &amp;s:a) cout &lt;&lt; s.name &lt;&lt; &#x27; &#x27; &lt;&lt; s.score &lt;&lt; &#x27;\n&#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Kim 90
+Lee 95
+</pre></details><p class="task"><b>탐구 활동:</b> 구조체 배열 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e83" data-search="클래스 private 데이터는 공개 멤버 함수를 통해 접근하도록 설계한다."><h3>083. 클래스</h3><p><b>핵심 원리와 실행 과정</b> — private 데이터는 공개 멤버 함수를 통해 접근하도록 설계한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Counter{int n=0; public: void inc(){++n;} int get() const{return n;}};
+
+int main() {
+    Counter c; c.inc(); cout &lt;&lt; c.get();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1</pre></details><p class="task"><b>탐구 활동:</b> 클래스 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e84" data-search="생성자 생성자는 객체 생성 시 초기 상태를 설정한다."><h3>084. 생성자</h3><p><b>핵심 원리와 실행 과정</b> — 생성자는 객체 생성 시 초기 상태를 설정한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Rectangle{int w,h; public: Rectangle(int a,int b):w(a),h(b){} int area() const{return w*h;}};
+
+int main() {
+    Rectangle r(3,4); cout &lt;&lt; r.area();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">12</pre></details><p class="task"><b>탐구 활동:</b> 생성자 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e85" data-search="소멸자 소멸자는 객체의 수명이 끝날 때 호출된다."><h3>085. 소멸자</h3><p><b>핵심 원리와 실행 과정</b> — 소멸자는 객체의 수명이 끝날 때 호출된다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Trace{Trace(){cout &lt;&lt; &quot;Start\n&quot;;} ~Trace(){cout &lt;&lt; &quot;End\n&quot;;}};
+
+int main() {
+    {Trace t; cout &lt;&lt; &quot;Working\n&quot;;}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Start
+Working
+End
+</pre></details><p class="task"><b>탐구 활동:</b> 소멸자 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e86" data-search="캡슐화 공개 메서드에서 조건을 검사하여 내부 상태를 보호한다."><h3>086. 캡슐화</h3><p><b>핵심 원리와 실행 과정</b> — 공개 메서드에서 조건을 검사하여 내부 상태를 보호한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Account{int balance=0; public: void deposit(int n){if(n&gt;0) balance+=n;} int get() const{return balance;}};
+
+int main() {
+    Account a; a.deposit(100); a.deposit(-20); cout &lt;&lt; a.get();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">100</pre></details><p class="task"><b>탐구 활동:</b> 캡슐화 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e87" data-search="상속 파생 클래스는 기반 클래스의 공개 기능을 사용할 수 있다."><h3>087. 상속</h3><p><b>핵심 원리와 실행 과정</b> — 파생 클래스는 기반 클래스의 공개 기능을 사용할 수 있다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Animal{void eat(){cout &lt;&lt; &quot;Eat\n&quot;;}}; struct Dog:Animal{void bark(){cout &lt;&lt; &quot;Bark\n&quot;;}};
+
+int main() {
+    Dog d; d.eat(); d.bark();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Eat
+Bark
+</pre></details><p class="task"><b>탐구 활동:</b> 상속 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e88" data-search="가상 함수 virtual 함수는 기반 참조를 통해 실제 객체의 재정의 함수를 호출한다."><h3>088. 가상 함수</h3><p><b>핵심 원리와 실행 과정</b> — virtual 함수는 기반 참조를 통해 실제 객체의 재정의 함수를 호출한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Animal{virtual void sound(){cout &lt;&lt; &quot;Animal&quot;;} virtual ~Animal()=default;}; struct Dog:Animal{void sound() override{cout &lt;&lt; &quot;Bark&quot;;}};
+
+int main() {
+    Dog d; Animal &amp;a=d; a.sound();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Bark</pre></details><p class="task"><b>탐구 활동:</b> 가상 함수 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e89" data-search="추상 클래스 순수 가상 함수가 있는 클래스는 직접 인스턴스화할 수 없다."><h3>089. 추상 클래스</h3><p><b>핵심 원리와 실행 과정</b> — 순수 가상 함수가 있는 클래스는 직접 인스턴스화할 수 없다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Shape{virtual double area() const=0; virtual ~Shape()=default;}; struct Circle:Shape{double area() const override{return 3.14159*4;}};
+
+int main() {
+    Circle c; Shape &amp;s=c; cout &lt;&lt; s.area();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">12.5664</pre></details><p class="task"><b>탐구 활동:</b> 추상 클래스 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e90" data-search="함수 템플릿 템플릿은 여러 자료형에 같은 함수 정의를 적용한다."><h3>090. 함수 템플릿</h3><p><b>핵심 원리와 실행 과정</b> — 템플릿은 여러 자료형에 같은 함수 정의를 적용한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+template&lt;class T&gt; T larger(T a,T b){return a&gt;b?a:b;}
+
+int main() {
+    cout &lt;&lt; larger(3,7) &lt;&lt; &#x27; &#x27; &lt;&lt; larger(2.5,1.2);
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">7 2.5</pre></details><p class="task"><b>탐구 활동:</b> 함수 템플릿 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s9">10. STL과 종합 실습</h2><article id="e91" data-search="vector vector는 크기가 변하는 연속 저장 컨테이너이다."><h3>091. vector</h3><p><b>핵심 원리와 실행 과정</b> — vector는 크기가 변하는 연속 저장 컨테이너이다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v={1,2}; v.push_back(3); for(int x:v) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2 3 </pre></details><p class="task"><b>탐구 활동:</b> vector 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e92" data-search="정렬 sort는 반복자 범위의 원소를 오름차순으로 정렬한다."><h3>092. 정렬</h3><p><b>핵심 원리와 실행 과정</b> — sort는 반복자 범위의 원소를 오름차순으로 정렬한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v={4,1,3,2}; sort(v.begin(),v.end()); for(int x:v) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2 3 4 </pre></details><p class="task"><b>탐구 활동:</b> 정렬 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e93" data-search="set set은 중복 없는 원소를 정렬된 순서로 관리한다."><h3>093. set</h3><p><b>핵심 원리와 실행 과정</b> — set은 중복 없는 원소를 정렬된 순서로 관리한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;set&gt;
+using namespace std;
+
+int main() {
+    set&lt;int&gt; s={3,1,3,2}; for(int x:s) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2 3 </pre></details><p class="task"><b>탐구 활동:</b> set 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e94" data-search="map map은 키와 값을 연결하고 키 순서로 순회한다."><h3>094. map</h3><p><b>핵심 원리와 실행 과정</b> — map은 키와 값을 연결하고 키 순서로 순회한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    map&lt;char,int&gt; m; for(char c:string(&quot;banana&quot;)) ++m[c]; for(auto [k,v]:m) cout &lt;&lt; k &lt;&lt; &#x27;:&#x27; &lt;&lt; v &lt;&lt; &#x27; &#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">a:3 b:1 n:2 </pre></details><p class="task"><b>탐구 활동:</b> map 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e95" data-search="stack stack은 마지막에 넣은 원소부터 제거한다."><h3>095. stack</h3><p><b>핵심 원리와 실행 과정</b> — stack은 마지막에 넣은 원소부터 제거한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    stack&lt;int&gt; s; for(int x:{1,2,3}) s.push(x); while(!s.empty()){cout &lt;&lt; s.top() &lt;&lt; &#x27; &#x27;; s.pop();}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3 2 1 </pre></details><p class="task"><b>탐구 활동:</b> stack 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e96" data-search="queue queue는 먼저 넣은 원소부터 제거한다."><h3>096. queue</h3><p><b>핵심 원리와 실행 과정</b> — queue는 먼저 넣은 원소부터 제거한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;initializer_list&gt;
+using namespace std;
+
+int main() {
+    queue&lt;int&gt; q; for(int x:{1,2,3}) q.push(x); while(!q.empty()){cout &lt;&lt; q.front() &lt;&lt; &#x27; &#x27;; q.pop();}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2 3 </pre></details><p class="task"><b>탐구 활동:</b> queue 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e97" data-search="예외 처리 throw로 오류를 전달하고 catch에서 처리한다."><h3>097. 예외 처리</h3><p><b>핵심 원리와 실행 과정</b> — throw로 오류를 전달하고 catch에서 처리한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;exception&gt;
+using namespace std;
+
+int main() {
+    try{int b=0; if(b==0) throw runtime_error(&quot;Division by zero&quot;);}catch(const exception &amp;e){cout &lt;&lt; e.what();}
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Division by zero</pre></details><p class="task"><b>탐구 활동:</b> 예외 처리 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e98" data-search="파일 입출력 ofstream으로 저장하고 ifstream으로 읽으며 스트림 상태를 검사한다."><h3>098. 파일 입출력</h3><p><b>핵심 원리와 실행 과정</b> — ofstream으로 저장하고 ifstream으로 읽으며 스트림 상태를 검사한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    {ofstream f(&quot;sample.txt&quot;); if(!f) return 1; f &lt;&lt; 2027;} ifstream f(&quot;sample.txt&quot;); int n; if(f&gt;&gt;n) cout &lt;&lt; n;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2027</pre></details><p class="task"><b>탐구 활동:</b> 파일 입출력 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e99" data-search="난수 생성 고정 시드의 난수 엔진은 같은 환경에서 실험 재현에 유용하다."><h3>099. 난수 생성</h3><p><b>핵심 원리와 실행 과정</b> — 고정 시드의 난수 엔진은 같은 환경에서 실험 재현에 유용하다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;random&gt;
+using namespace std;
+
+int main() {
+    mt19937 gen(42); uniform_int_distribution&lt;int&gt; d(1,6); for(int i=0;i&lt;5;i++) cout &lt;&lt; d(gen) &lt;&lt; &#x27; &#x27;;
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3 5 6 2 5 </pre></details><p class="task"><b>탐구 활동:</b> 난수 생성 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e100" data-search="성적 관리 프로젝트 구조체와 vector로 학생 자료를 저장하고 정렬 및 평균 계산을 결합한다."><h3>100. 성적 관리 프로젝트</h3><p><b>핵심 원리와 실행 과정</b> — 구조체와 vector로 학생 자료를 저장하고 정렬 및 평균 계산을 결합한다.</p><p><b>코드 읽기:</b> main에서 초기값을 설정하고 해당 연산을 수행한 후 cout으로 결과를 확인합니다. 필요한 함수나 자료형은 main 앞에 정의합니다.</p><button onclick="copyCode(this)">코드 복사</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+struct Student{string name; int score;};
+
+int main() {
+    vector&lt;Student&gt; v={{&quot;Kim&quot;,90},{&quot;Lee&quot;,95},{&quot;Park&quot;,80}}; sort(v.begin(),v.end(),[](const Student&amp;a,const Student&amp;b){return a.score&gt;b.score;}); double sum=0; for(auto &amp;s:v){cout &lt;&lt; s.name &lt;&lt; &#x27; &#x27; &lt;&lt; s.score &lt;&lt; &#x27;\n&#x27;; sum+=s.score;} cout &lt;&lt; &quot;Average: &quot; &lt;&lt; sum/v.size();
+    return 0;
+}
+</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">Lee 95
+Kim 90
+Park 80
+Average: 88.3333</pre></details><p class="task"><b>탐구 활동:</b> 성적 관리 프로젝트 예제의 초기값 또는 조건을 변경하고 결과를 예측한 뒤 실행하여 비교하세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article></main><script>function filter(v){document.querySelectorAll('article').forEach(a=>a.hidden=!a.dataset.search.toLowerCase().includes(v.toLowerCase()));} function progress(){document.getElementById('progress').textContent='학습 완료 '+document.querySelectorAll('article input:checked').length+' / 100';} async function copyCode(b){const c=b.closest('article').querySelector('code');const t=c.textContent;let ok=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(t);ok=true;}}catch(e){}if(!ok){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch(e){}a.remove();}if(!ok){const r=document.createRange();r.selectNodeContents(c);const s=window.getSelection();s.removeAllRanges();s.addRange(r);}b.textContent=ok?'✓ 복사 완료':'Ctrl+C로 복사';setTimeout(()=>b.textContent='코드 복사',2500);}</script></html>
