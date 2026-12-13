@@ -1,0 +1,589 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>자료구조 Python 예제 100선</title><style>body{font-family:Malgun Gothic,system-ui,sans-serif;background:#f1f5f9;color:#172b42;margin:0;line-height:1.75}main{max-width:1050px;margin:auto;padding:24px}header{background:#153650;color:white;padding:32px;border-radius:16px}h1{line-height:1.3}nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}nav a,button{background:#e0edf5;color:#173b55;padding:8px 12px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}article{background:white;border:1px solid #d7e0e8;border-radius:12px;padding:22px;margin:16px 0}h2{border-bottom:3px solid #347e92;padding-top:20px}pre{background:#132637;color:#e9f4ff;padding:18px;border-radius:8px;overflow:auto;line-height:1.55;font-size:15px;tab-size:4}pre.out{background:#edf5ef;color:#183d29}input[type=search]{padding:12px;width:min(90%,480px);font-size:16px}summary{cursor:pointer}.task{color:#315e70}@media print{body{background:white}button,nav,input,.controls{display:none}article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:#eee}}</style><main><header><h1>자료구조 기초부터 심화까지</h1><p>Python 학습 예제 100선 · 핵심 원리 · 실행 코드 · 실제 출력 · 탐구 활동</p></header><p>Python 3 표준 라이브러리만 사용합니다. 각 코드는 독립 실행 예제입니다. V는 정점 수, E는 간선 수, h는 트리 높이입니다. 복잡도는 일반적인 구현 및 연산 비용 모델을 기준으로 합니다.</p><nav><a href="#s0">1. 자료구조 기초</a><a href="#s1">2. 배열</a><a href="#s2">3. 연결 리스트</a><a href="#s3">4. 스택</a><a href="#s4">5. 큐와 덱</a><a href="#s5">6. 트리</a><a href="#s6">7. 힙과 해시</a><a href="#s7">8. 그래프</a><a href="#s8">9. 정렬과 탐색</a><a href="#s9">10. 심화 자료구조</a></nav><div class="controls"><input type="search" placeholder="예제 제목 또는 개념 검색" oninput="filter(this.value)"> <button onclick="window.print()">인쇄 / PDF</button><p id="progress">학습 완료 0 / 100</p></div><h2 id="s0">1. 자료구조 기초</h2><article id="e1" data-search="리스트 생성 순서가 있는 가변 자료형이다. 인덱스는 0부터 시작한다."><h3>001. 리스트 생성</h3><p><b>핵심 원리와 실행 과정</b> — 순서가 있는 가변 자료형이다. 인덱스는 0부터 시작한다.</p><p><b>복잡도:</b> 접근 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>x=[10,20,30]
+print(x[0],x[-1])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">10 30
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e2" data-search="리스트 삽입 삭제 append는 끝에 추가하고 insert는 지정 위치 이후 원소를 이동한다."><h3>002. 리스트 삽입 삭제</h3><p><b>핵심 원리와 실행 과정</b> — append는 끝에 추가하고 insert는 지정 위치 이후 원소를 이동한다.</p><p><b>복잡도:</b> 중간 삽입 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>x=[1,3]
+x.insert(1,2)
+x.append(4)
+print(x.pop(),x)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">4 [1, 2, 3]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e3" data-search="슬라이싱 끝 인덱스는 포함하지 않으며 새로운 리스트를 생성한다."><h3>003. 슬라이싱</h3><p><b>핵심 원리와 실행 과정</b> — 끝 인덱스는 포함하지 않으며 새로운 리스트를 생성한다.</p><p><b>복잡도:</b> 복사 길이 k: O(k)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>x=list(range(10))
+print(x[2:7:2],x[::-1])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[2, 4, 6] [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e4" data-search="튜플 튜플 자체의 원소 참조는 변경할 수 없다. 좌표 표현에 적합하다."><h3>004. 튜플</h3><p><b>핵심 원리와 실행 과정</b> — 튜플 자체의 원소 참조는 변경할 수 없다. 좌표 표현에 적합하다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>p=(3,4)
+x,y=p
+print(x*x+y*y)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">25
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e5" data-search="집합 중복을 제거하며 원소의 포함 여부를 평균적으로 빠르게 확인한다."><h3>005. 집합</h3><p><b>핵심 원리와 실행 과정</b> — 중복을 제거하며 원소의 포함 여부를 평균적으로 빠르게 확인한다.</p><p><b>복잡도:</b> 평균 포함 검사 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>s=set([1,2,2,3])
+print(sorted(s),2 in s)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 3] True
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e6" data-search="집합 연산 교집합은 공통 원소, 합집합은 전체 원소, 차집합은 한쪽에만 있는 원소이다."><h3>006. 집합 연산</h3><p><b>핵심 원리와 실행 과정</b> — 교집합은 공통 원소, 합집합은 전체 원소, 차집합은 한쪽에만 있는 원소이다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a={1,2,3}; b={2,3,4}
+print(sorted(a&amp;b),sorted(a|b),sorted(a-b))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[2, 3] [1, 2, 3, 4] [1]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e7" data-search="사전 키와 값을 연결한다. get의 기본값은 없는 키를 처리한다."><h3>007. 사전</h3><p><b>핵심 원리와 실행 과정</b> — 키와 값을 연결한다. get의 기본값은 없는 키를 처리한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>d={&quot;국어&quot;:90,&quot;정보&quot;:100}
+print(d.get(&quot;수학&quot;,0),d[&quot;정보&quot;])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">0 100
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e8" data-search="빈도 집계 각 원소를 키로 삼아 기존 빈도에 1을 더한다."><h3>008. 빈도 집계</h3><p><b>핵심 원리와 실행 과정</b> — 각 원소를 키로 삼아 기존 빈도에 1을 더한다.</p><p><b>복잡도:</b> 평균 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>d={}
+for x in &quot;banana&quot;:
+    d[x]=d.get(x,0)+1
+print(d)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">{&#x27;b&#x27;: 1, &#x27;a&#x27;: 3, &#x27;n&#x27;: 2}
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e9" data-search="정렬 키 key 함수는 비교 기준을 제공하며 원본을 변경하지 않는다."><h3>009. 정렬 키</h3><p><b>핵심 원리와 실행 과정</b> — key 함수는 비교 기준을 제공하며 원본을 변경하지 않는다.</p><p><b>복잡도:</b> O(n log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>x=[(&quot;가&quot;,80),(&quot;나&quot;,95),(&quot;다&quot;,90)]
+print(sorted(x,key=lambda p:p[1],reverse=True))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[(&#x27;나&#x27;, 95), (&#x27;다&#x27;, 90), (&#x27;가&#x27;, 80)]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e10" data-search="얕은 복사와 깊은 복사 중첩 리스트의 얕은 복사는 내부 객체를 공유한다. deepcopy는 내부까지 복제한다."><h3>010. 얕은 복사와 깊은 복사</h3><p><b>핵심 원리와 실행 과정</b> — 중첩 리스트의 얕은 복사는 내부 객체를 공유한다. deepcopy는 내부까지 복제한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from copy import deepcopy
+a=[[1],[2]]; b=a.copy(); c=deepcopy(a)
+a[0].append(9)
+print(b,c)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[[1, 9], [2]] [[1], [2]]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s1">2. 배열</h2><article id="e11" data-search="고정형 정수 배열 array 모듈은 동일한 타입의 원소를 저장한다. 리스트와 달리 타입 코드가 필요하다."><h3>011. 고정형 정수 배열</h3><p><b>핵심 원리와 실행 과정</b> — array 모듈은 동일한 타입의 원소를 저장한다. 리스트와 달리 타입 코드가 필요하다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from array import array
+a=array(&quot;i&quot;,[2,4,6])
+print(a[1],a.itemsize)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">4 4
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e12" data-search="배열 순회 enumerate로 인덱스와 값을 함께 읽는다."><h3>012. 배열 순회</h3><p><b>핵심 원리와 실행 과정</b> — enumerate로 인덱스와 값을 함께 읽는다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[3,1,4]
+for i,v in enumerate(a):
+    print(i,v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">0 3
+1 1
+2 4
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e13" data-search="최댓값 위치 현재 최댓값의 위치를 저장하고 더 큰 값을 만날 때 갱신한다."><h3>013. 최댓값 위치</h3><p><b>핵심 원리와 실행 과정</b> — 현재 최댓값의 위치를 저장하고 더 큰 값을 만날 때 갱신한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[3,8,2,9,1]
+best=0
+for i in range(1,len(a)):
+    if a[i]&gt;a[best]: best=i
+print(best,a[best])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3 9
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e14" data-search="배열 뒤집기 양쪽 인덱스의 값을 교환하여 추가 배열 없이 뒤집는다."><h3>014. 배열 뒤집기</h3><p><b>핵심 원리와 실행 과정</b> — 양쪽 인덱스의 값을 교환하여 추가 배열 없이 뒤집는다.</p><p><b>복잡도:</b> 시간 O(n), 추가 공간 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[1,2,3,4,5]
+l,r=0,len(a)-1
+while l&lt;r:
+    a[l],a[r]=a[r],a[l]
+    l+=1; r-=1
+print(a)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[5, 4, 3, 2, 1]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e15" data-search="이차원 배열 행마다 독립적인 리스트를 생성해야 행 간 참조 공유를 방지한다."><h3>015. 이차원 배열</h3><p><b>핵심 원리와 실행 과정</b> — 행마다 독립적인 리스트를 생성해야 행 간 참조 공유를 방지한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[[0]*3 for _ in range(2)]
+a[0][1]=7
+print(a)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[[0, 7, 0], [0, 0, 0]]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e16" data-search="행렬 전치 행과 열의 인덱스를 서로 바꾼다."><h3>016. 행렬 전치</h3><p><b>핵심 원리와 실행 과정</b> — 행과 열의 인덱스를 서로 바꾼다.</p><p><b>복잡도:</b> O(rc)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[[1,2,3],[4,5,6]]
+b=[[a[i][j] for i in range(len(a))] for j in range(len(a[0]))]
+print(b)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[[1, 4], [2, 5], [3, 6]]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e17" data-search="행렬 곱 왼쪽 행과 오른쪽 열의 내적을 계산한다."><h3>017. 행렬 곱</h3><p><b>핵심 원리와 실행 과정</b> — 왼쪽 행과 오른쪽 열의 내적을 계산한다.</p><p><b>복잡도:</b> 정사각 n차 O(n³)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[[1,2],[3,4]]; b=[[2,0],[1,2]]
+c=[[sum(a[i][k]*b[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+print(c)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[[4, 4], [10, 8]]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e18" data-search="누적합 p[i]는 앞 i개 원소의 합이다. 구간 [l,r)의 합은 p[r]-p[l]이다."><h3>018. 누적합</h3><p><b>핵심 원리와 실행 과정</b> — p[i]는 앞 i개 원소의 합이다. 구간 [l,r)의 합은 p[r]-p[l]이다.</p><p><b>복잡도:</b> 전처리 O(n), 질의 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[2,4,6,8]; p=[0]
+for x in a: p.append(p[-1]+x)
+print(p,p[3]-p[1])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[0, 2, 6, 12, 20] 10
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e19" data-search="슬라이딩 윈도 고정 길이 구간을 옮길 때 빠지는 값과 들어오는 값만 반영한다."><h3>019. 슬라이딩 윈도</h3><p><b>핵심 원리와 실행 과정</b> — 고정 길이 구간을 옮길 때 빠지는 값과 들어오는 값만 반영한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[2,1,5,3,4]; k=3
+s=sum(a[:k]); best=s
+for i in range(k,len(a)):
+    s+=a[i]-a[i-k]; best=max(best,s)
+print(best)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">12
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e20" data-search="희소 행렬 0이 아닌 좌표만 사전에 저장하여 희소 자료의 공간을 절약한다."><h3>020. 희소 행렬</h3><p><b>핵심 원리와 실행 과정</b> — 0이 아닌 좌표만 사전에 저장하여 희소 자료의 공간을 절약한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[[0,3,0],[0,0,7]]
+d={(i,j):v for i,row in enumerate(a) for j,v in enumerate(row) if v}
+print(d,d.get((0,0),0))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">{(0, 1): 3, (1, 2): 7} 0
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s2">3. 연결 리스트</h2><article id="e21" data-search="노드 생성 노드는 값과 다음 노드 참조를 가진다."><h3>021. 노드 생성</h3><p><b>핵심 원리와 실행 과정</b> — 노드는 값과 다음 노드 참조를 가진다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+p=Node(7)
+print(p.v,p.next)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">7 None
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e22" data-search="노드 연결 next를 다른 노드로 지정하면 연결이 만들어진다."><h3>022. 노드 연결</h3><p><b>핵심 원리와 실행 과정</b> — next를 다른 노드로 지정하면 연결이 만들어진다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+p=Node(1,Node(2))
+print(p.next.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e23" data-search="단일 리스트 순회 None을 만날 때까지 다음 참조를 따라간다."><h3>023. 단일 리스트 순회</h3><p><b>핵심 원리와 실행 과정</b> — None을 만날 때까지 다음 참조를 따라간다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+p=Node(1,Node(2,Node(3)))
+while p:
+    print(p.v); p=p.next</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1
+2
+3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e24" data-search="머리 삽입 새 노드가 기존 머리를 가리키도록 한 뒤 머리를 갱신한다."><h3>024. 머리 삽입</h3><p><b>핵심 원리와 실행 과정</b> — 새 노드가 기존 머리를 가리키도록 한 뒤 머리를 갱신한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+head=Node(2)
+head=Node(1,head)
+print(head.v,head.next.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e25" data-search="꼬리 삽입 꼬리 참조가 없으면 마지막 노드까지 순회해야 한다."><h3>025. 꼬리 삽입</h3><p><b>핵심 원리와 실행 과정</b> — 꼬리 참조가 없으면 마지막 노드까지 순회해야 한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+head=Node(1,Node(2)); p=head
+while p.next: p=p.next
+p.next=Node(3)
+print(p.next.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e26" data-search="중간 삽입 삽입할 이전 노드를 알고 있다면 두 연결만 변경한다."><h3>026. 중간 삽입</h3><p><b>핵심 원리와 실행 과정</b> — 삽입할 이전 노드를 알고 있다면 두 연결만 변경한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+p=Node(1,Node(3))
+p.next=Node(2,p.next)
+print(p.next.v,p.next.next.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2 3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e27" data-search="노드 삭제 이전 노드가 삭제 대상의 다음 노드를 가리키게 한다."><h3>027. 노드 삭제</h3><p><b>핵심 원리와 실행 과정</b> — 이전 노드가 삭제 대상의 다음 노드를 가리키게 한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+p=Node(1,Node(2,Node(3)))
+p.next=p.next.next
+print(p.next.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e28" data-search="리스트 역전 현재 노드의 다음 참조를 저장한 후 이전 노드 방향으로 바꾼다."><h3>028. 리스트 역전</h3><p><b>핵심 원리와 실행 과정</b> — 현재 노드의 다음 참조를 저장한 후 이전 노드 방향으로 바꾼다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+p=Node(1,Node(2,Node(3))); prev=None
+while p:
+    nxt=p.next; p.next=prev; prev=p; p=nxt
+print(prev.v,prev.next.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3 2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e29" data-search="이중 연결 리스트 이전과 다음 참조를 모두 유지하면 양방향 이동이 가능하다."><h3>029. 이중 연결 리스트</h3><p><b>핵심 원리와 실행 과정</b> — 이전과 다음 참조를 모두 유지하면 양방향 이동이 가능하다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v):
+        self.v=v; self.prev=self.next=None
+a=Node(1); b=Node(2)
+a.next=b; b.prev=a
+print(b.prev.v,a.next.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e30" data-search="원형 연결 리스트 마지막 노드가 머리를 가리킨다. 시작점으로 돌아오면 순회를 끝낸다."><h3>030. 원형 연결 리스트</h3><p><b>핵심 원리와 실행 과정</b> — 마지막 노드가 머리를 가리킨다. 시작점으로 돌아오면 순회를 끝낸다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,n=None):
+        self.v=v; self.next=n
+head=Node(1,Node(2)); head.next.next=head
+p=head
+while True:
+    print(p.v); p=p.next
+    if p is head: break</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1
+2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s3">4. 스택</h2><article id="e31" data-search="스택 기본 리스트 끝에서 추가와 삭제를 하면 후입선출을 구현한다."><h3>031. 스택 기본</h3><p><b>핵심 원리와 실행 과정</b> — 리스트 끝에서 추가와 삭제를 하면 후입선출을 구현한다.</p><p><b>복잡도:</b> 끝 연산 분할상환 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>s=[]
+for x in [1,2,3]: s.append(x)
+while s: print(s.pop())</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3
+2
+1
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e32" data-search="스택 peek 빈 스택인지 먼저 확인하고 맨 위 값을 삭제하지 않고 읽는다."><h3>032. 스택 peek</h3><p><b>핵심 원리와 실행 과정</b> — 빈 스택인지 먼저 확인하고 맨 위 값을 삭제하지 않고 읽는다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>s=[10,20]
+print(s[-1] if s else None,s)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">20 [10, 20]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e33" data-search="괄호 검사 닫는 괄호가 등장하면 가장 최근의 열린 괄호와 짝을 비교한다."><h3>033. 괄호 검사</h3><p><b>핵심 원리와 실행 과정</b> — 닫는 괄호가 등장하면 가장 최근의 열린 괄호와 짝을 비교한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>def valid(text):
+    s=[]; pairs={&quot;)&quot;:&quot;(&quot;,&quot;]&quot;:&quot;[&quot;,&quot;}&quot;:&quot;{&quot;}
+    for c in text:
+        if c in pairs.values(): s.append(c)
+        elif c in pairs:
+            if not s or s.pop()!=pairs[c]: return False
+    return not s
+print(valid(&quot;([])&quot;),valid(&quot;([)]&quot;))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">True False
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e34" data-search="문자열 역순 문자를 스택에 넣은 후 역순으로 꺼낸다."><h3>034. 문자열 역순</h3><p><b>핵심 원리와 실행 과정</b> — 문자를 스택에 넣은 후 역순으로 꺼낸다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>s=list(&quot;Python&quot;); out=[]
+while s: out.append(s.pop())
+print(&quot;&quot;.join(out))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">nohtyP
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e35" data-search="후위 수식 연산자를 만나면 오른쪽 피연산자를 먼저 꺼낸다."><h3>035. 후위 수식</h3><p><b>핵심 원리와 실행 과정</b> — 연산자를 만나면 오른쪽 피연산자를 먼저 꺼낸다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>s=[]
+for t in &quot;8 3 - 2 *&quot;.split():
+    if t.isdigit(): s.append(int(t))
+    else:
+        b=s.pop(); a=s.pop()
+        s.append(a-b if t==&quot;-&quot; else a*b)
+print(s.pop())</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">10
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e36" data-search="실행 취소 작업 이전 상태를 스택에 저장하면 최근 상태로 복원할 수 있다."><h3>036. 실행 취소</h3><p><b>핵심 원리와 실행 과정</b> — 작업 이전 상태를 스택에 저장하면 최근 상태로 복원할 수 있다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>history=[]; text=&quot;&quot;
+for word in [&quot;안녕&quot;,&quot;하세요&quot;]:
+    history.append(text); text+=word
+print(text); text=history.pop(); print(text)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">안녕하세요
+안녕
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e37" data-search="십진수 이진수 변환 2로 나눈 나머지를 역순으로 읽으면 이진 표현이 된다."><h3>037. 십진수 이진수 변환</h3><p><b>핵심 원리와 실행 과정</b> — 2로 나눈 나머지를 역순으로 읽으면 이진 표현이 된다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>n=13; s=[]
+while n: s.append(str(n%2)); n//=2
+print(&quot;&quot;.join(reversed(s)) or &quot;0&quot;)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1101
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e38" data-search="재귀 호출 종료 조건에 도달하면 호출 스택이 역순으로 복귀한다."><h3>038. 재귀 호출</h3><p><b>핵심 원리와 실행 과정</b> — 종료 조건에 도달하면 호출 스택이 역순으로 복귀한다.</p><p><b>복잡도:</b> 시간·호출 공간 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>def fact(n):
+    if n&lt;=1: return 1
+    return n*fact(n-1)
+print(fact(5))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">120
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e39" data-search="명시적 스택 재귀 대신 처리할 상태를 직접 스택에 저장할 수 있다."><h3>039. 명시적 스택</h3><p><b>핵심 원리와 실행 과정</b> — 재귀 대신 처리할 상태를 직접 스택에 저장할 수 있다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>s=[5]; result=1
+while s:
+    n=s.pop()
+    if n&gt;1: result*=n; s.append(n-1)
+print(result)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">120
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e40" data-search="단조 스택 작은 값을 제거하며 다음으로 큰 원소를 찾는다. 각 인덱스는 최대 한 번 삽입·삭제된다."><h3>040. 단조 스택</h3><p><b>핵심 원리와 실행 과정</b> — 작은 값을 제거하며 다음으로 큰 원소를 찾는다. 각 인덱스는 최대 한 번 삽입·삭제된다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[2,1,4,3]; s=[]; ans=[-1]*len(a)
+for i,x in enumerate(a):
+    while s and a[s[-1]]&lt;x: ans[s.pop()]=x
+    s.append(i)
+print(ans)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[4, 4, -1, -1]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s4">5. 큐와 덱</h2><article id="e41" data-search="큐 기본 deque의 append와 popleft로 선입선출을 구현한다."><h3>041. 큐 기본</h3><p><b>핵심 원리와 실행 과정</b> — deque의 append와 popleft로 선입선출을 구현한다.</p><p><b>복잡도:</b> 양끝 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+q=deque([1,2,3])
+while q: print(q.popleft())</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1
+2
+3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e42" data-search="대기 번호 요청을 도착 순서대로 저장하고 처리한다."><h3>042. 대기 번호</h3><p><b>핵심 원리와 실행 과정</b> — 요청을 도착 순서대로 저장하고 처리한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+q=deque()
+for n in range(101,104): q.append(n)
+print(&quot;호출&quot;,q.popleft(),&quot;대기&quot;,list(q))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">호출 101 대기 [102, 103]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e43" data-search="리스트 큐의 한계 pop(0)은 뒤 원소를 이동시킨다. deque는 이 이동을 피한다."><h3>043. 리스트 큐의 한계</h3><p><b>핵심 원리와 실행 과정</b> — pop(0)은 뒤 원소를 이동시킨다. deque는 이 이동을 피한다.</p><p><b>복잡도:</b> 리스트 앞 삭제 O(n), deque O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+a=[1,2,3]; q=deque(a)
+print(a.pop(0),q.popleft())</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 1
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e44" data-search="원형 큐 머리와 원소 수로 빈 상태와 가득 찬 상태를 구분하고 나머지 연산으로 순환한다."><h3>044. 원형 큐</h3><p><b>핵심 원리와 실행 과정</b> — 머리와 원소 수로 빈 상태와 가득 찬 상태를 구분하고 나머지 연산으로 순환한다.</p><p><b>복잡도:</b> O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Queue:
+    def __init__(self,n): self.a=[None]*n; self.h=self.size=0
+    def put(self,x):
+        if self.size==len(self.a): raise OverflowError
+        self.a[(self.h+self.size)%len(self.a)]=x; self.size+=1
+    def get(self):
+        if not self.size: raise IndexError
+        x=self.a[self.h]; self.a[self.h]=None
+        self.h=(self.h+1)%len(self.a); self.size-=1; return x
+q=Queue(2); q.put(1); q.put(2); print(q.get()); q.put(3); print(q.get(),q.get())</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1
+2 3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e45" data-search="덱 양방향 연산 앞뒤 모두 삽입과 삭제가 가능하다."><h3>045. 덱 양방향 연산</h3><p><b>핵심 원리와 실행 과정</b> — 앞뒤 모두 삽입과 삭제가 가능하다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+d=deque([2]); d.appendleft(1); d.append(3)
+print(d.pop(),d.popleft(),list(d))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3 1 [2]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e46" data-search="회문 검사 양끝 문자가 같은지 비교하며 범위를 줄인다."><h3>046. 회문 검사</h3><p><b>핵심 원리와 실행 과정</b> — 양끝 문자가 같은지 비교하며 범위를 줄인다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+d=deque(&quot;level&quot;); ok=True
+while len(d)&gt;1:
+    if d.popleft()!=d.pop(): ok=False; break
+print(ok)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">True
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e47" data-search="라운드 로빈 한 번에 일정량의 작업을 처리하고 남은 작업은 뒤로 보낸다."><h3>047. 라운드 로빈</h3><p><b>핵심 원리와 실행 과정</b> — 한 번에 일정량의 작업을 처리하고 남은 작업은 뒤로 보낸다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+q=deque([(&quot;A&quot;,3),(&quot;B&quot;,2)])
+while q:
+    name,t=q.popleft(); print(name)
+    if t&gt;1: q.append((name,t-1))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">A
+B
+A
+B
+A
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e48" data-search="요세푸스 문제 앞의 사람을 뒤로 보내는 순환을 반복하고 k번째 사람을 제거한다."><h3>048. 요세푸스 문제</h3><p><b>핵심 원리와 실행 과정</b> — 앞의 사람을 뒤로 보내는 순환을 반복하고 k번째 사람을 제거한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+q=deque(range(1,8)); out=[]
+while q:
+    q.rotate(-2); out.append(q.popleft())
+print(out)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[3, 6, 2, 7, 5, 1, 4]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e49" data-search="최근 기록 보관 maxlen을 지정하면 용량을 초과할 때 반대쪽 원소가 자동 제거된다."><h3>049. 최근 기록 보관</h3><p><b>핵심 원리와 실행 과정</b> — maxlen을 지정하면 용량을 초과할 때 반대쪽 원소가 자동 제거된다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+q=deque(maxlen=3)
+for x in range(5): q.append(x)
+print(list(q))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[2, 3, 4]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e50" data-search="단조 덱 구간 최댓값 범위를 벗어난 인덱스를 앞에서 제거하고 작은 후보를 뒤에서 제거한다."><h3>050. 단조 덱 구간 최댓값</h3><p><b>핵심 원리와 실행 과정</b> — 범위를 벗어난 인덱스를 앞에서 제거하고 작은 후보를 뒤에서 제거한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+a=[1,3,2,5,4]; k=3; q=deque(); out=[]
+for i,x in enumerate(a):
+    while q and q[0]&lt;=i-k: q.popleft()
+    while q and a[q[-1]]&lt;=x: q.pop()
+    q.append(i)
+    if i&gt;=k-1: out.append(a[q[0]])
+print(out)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[3, 5, 5]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s5">6. 트리</h2><article id="e51" data-search="이진 트리 표현 각 노드에 왼쪽과 오른쪽 자식 참조를 저장한다."><h3>051. 이진 트리 표현</h3><p><b>핵심 원리와 실행 과정</b> — 각 노드에 왼쪽과 오른쪽 자식 참조를 저장한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+print(t.v,t.l.v,t.r.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">4 2 6
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e52" data-search="전위 순회 재귀 종료 조건은 빈 노드이다. 실행 순서: print(n.v) → walk(n.l) → walk(n.r)."><h3>052. 전위 순회</h3><p><b>핵심 원리와 실행 과정</b> — 재귀 종료 조건은 빈 노드이다. 실행 순서: print(n.v) → walk(n.l) → walk(n.r).</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+def walk(n):
+    if n is None: return
+    print(n.v)
+    walk(n.l)
+    walk(n.r)
+walk(t)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">4
+2
+1
+3
+6
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e53" data-search="중위 순회 재귀 종료 조건은 빈 노드이다. 실행 순서: walk(n.l) → print(n.v) → walk(n.r)."><h3>053. 중위 순회</h3><p><b>핵심 원리와 실행 과정</b> — 재귀 종료 조건은 빈 노드이다. 실행 순서: walk(n.l) → print(n.v) → walk(n.r).</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+def walk(n):
+    if n is None: return
+    walk(n.l)
+    print(n.v)
+    walk(n.r)
+walk(t)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1
+2
+3
+4
+6
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e54" data-search="후위 순회 재귀 종료 조건은 빈 노드이다. 실행 순서: walk(n.l) → walk(n.r) → print(n.v)."><h3>054. 후위 순회</h3><p><b>핵심 원리와 실행 과정</b> — 재귀 종료 조건은 빈 노드이다. 실행 순서: walk(n.l) → walk(n.r) → print(n.v).</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+def walk(n):
+    if n is None: return
+    walk(n.l)
+    walk(n.r)
+    print(n.v)
+walk(t)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1
+3
+2
+6
+4
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e55" data-search="층별 순회 큐에 자식을 넣어 깊이가 작은 노드부터 방문한다."><h3>055. 층별 순회</h3><p><b>핵심 원리와 실행 과정</b> — 큐에 자식을 넣어 깊이가 작은 노드부터 방문한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+from collections import deque
+q=deque([t])
+while q:
+    n=q.popleft(); print(n.v)
+    for c in (n.l,n.r):
+        if c: q.append(c)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">4
+2
+6
+1
+3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e56" data-search="트리 높이 빈 트리 높이를 0으로 정의하고 자식 높이의 최댓값에 1을 더한다."><h3>056. 트리 높이</h3><p><b>핵심 원리와 실행 과정</b> — 빈 트리 높이를 0으로 정의하고 자식 높이의 최댓값에 1을 더한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+def height(n):
+    return 0 if n is None else 1+max(height(n.l),height(n.r))
+print(height(t))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e57" data-search="잎 노드 개수 자식이 없는 노드는 1을 반환하고 나머지는 자식의 결과를 합한다."><h3>057. 잎 노드 개수</h3><p><b>핵심 원리와 실행 과정</b> — 자식이 없는 노드는 1을 반환하고 나머지는 자식의 결과를 합한다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+def leaves(n):
+    if not n: return 0
+    if not n.l and not n.r: return 1
+    return leaves(n.l)+leaves(n.r)
+print(leaves(t))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e58" data-search="이진 탐색 트리 검색 현재 노드보다 작으면 왼쪽, 크면 오른쪽으로 이동한다."><h3>058. 이진 탐색 트리 검색</h3><p><b>핵심 원리와 실행 과정</b> — 현재 노드보다 작으면 왼쪽, 크면 오른쪽으로 이동한다.</p><p><b>복잡도:</b> O(h)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+x=3; n=t
+while n and n.v!=x: n=n.l if x&lt;n.v else n.r
+print(n is not None)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">True
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e59" data-search="이진 탐색 트리 삽입 빈 자리에 노드를 생성하고 재귀 반환값을 자식 참조에 연결한다."><h3>059. 이진 탐색 트리 삽입</h3><p><b>핵심 원리와 실행 과정</b> — 빈 자리에 노드를 생성하고 재귀 반환값을 자식 참조에 연결한다.</p><p><b>복잡도:</b> O(h)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+def insert(n,x):
+    if not n: return Node(x)
+    if x&lt;n.v: n.l=insert(n.l,x)
+    elif x&gt;n.v: n.r=insert(n.r,x)
+    return n
+t=insert(t,7)
+print(t.r.r.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">7
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e60" data-search="이진 탐색 트리 삭제 자식이 둘이면 오른쪽 서브트리의 최솟값으로 대체하고 그 노드를 삭제한다."><h3>060. 이진 탐색 트리 삭제</h3><p><b>핵심 원리와 실행 과정</b> — 자식이 둘이면 오른쪽 서브트리의 최솟값으로 대체하고 그 노드를 삭제한다.</p><p><b>복잡도:</b> O(h)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>class Node:
+    def __init__(self,v,l=None,r=None): self.v=v; self.l=l; self.r=r
+t=Node(4,Node(2,Node(1),Node(3)),Node(6))
+def delete(n,x):
+    if not n: return None
+    if x&lt;n.v: n.l=delete(n.l,x)
+    elif x&gt;n.v: n.r=delete(n.r,x)
+    else:
+        if not n.l: return n.r
+        if not n.r: return n.l
+        p=n.r
+        while p.l: p=p.l
+        n.v=p.v; n.r=delete(n.r,p.v)
+    return n
+t=delete(t,4); print(t.v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">6
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s6">7. 힙과 해시</h2><article id="e61" data-search="최소 힙 heapify는 리스트를 최소 힙으로 변환한다. 전체 배열이 정렬되는 것은 아니다."><h3>061. 최소 힙</h3><p><b>핵심 원리와 실행 과정</b> — heapify는 리스트를 최소 힙으로 변환한다. 전체 배열이 정렬되는 것은 아니다.</p><p><b>복잡도:</b> heapify O(n), 삭제 O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>import heapq
+a=[5,2,8,1]; heapq.heapify(a)
+print(a,heapq.heappop(a))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[2, 5, 8] 1
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e62" data-search="최대 힙 부호를 반전하여 최소 힙으로 최대값을 먼저 꺼낸다."><h3>062. 최대 힙</h3><p><b>핵심 원리와 실행 과정</b> — 부호를 반전하여 최소 힙으로 최대값을 먼저 꺼낸다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>import heapq
+h=[-x for x in [3,9,1]]; heapq.heapify(h)
+print(-heapq.heappop(h))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">9
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e63" data-search="우선순위 큐 튜플은 첫 원소부터 비교한다. 작은 우선순위 숫자가 먼저 처리된다."><h3>063. 우선순위 큐</h3><p><b>핵심 원리와 실행 과정</b> — 튜플은 첫 원소부터 비교한다. 작은 우선순위 숫자가 먼저 처리된다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>import heapq
+h=[]
+for item in [(3,&quot;일반&quot;),(1,&quot;긴급&quot;),(2,&quot;중요&quot;)]: heapq.heappush(h,item)
+while h: print(heapq.heappop(h))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">(1, &#x27;긴급&#x27;)
+(2, &#x27;중요&#x27;)
+(3, &#x27;일반&#x27;)
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e64" data-search="상위 K개 nlargest는 큰 값 k개를 반환한다. k가 작을 때 전체 정렬보다 유리할 수 있다."><h3>064. 상위 K개</h3><p><b>핵심 원리와 실행 과정</b> — nlargest는 큰 값 k개를 반환한다. k가 작을 때 전체 정렬보다 유리할 수 있다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>import heapq
+print(heapq.nlargest(3,[5,2,9,7,1,8]))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[9, 8, 7]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e65" data-search="두 정렬 목록 병합 merge는 각 입력이 정렬되어 있다고 가정하고 다음 최솟값을 순차 생성한다."><h3>065. 두 정렬 목록 병합</h3><p><b>핵심 원리와 실행 과정</b> — merge는 각 입력이 정렬되어 있다고 가정하고 다음 최솟값을 순차 생성한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>import heapq
+print(list(heapq.merge([1,4,7],[2,3,9])))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 3, 4, 7, 9]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e66" data-search="힙 삽입 직접 구현 새 값을 끝에 추가한 뒤 부모보다 작으면 교환한다."><h3>066. 힙 삽입 직접 구현</h3><p><b>핵심 원리와 실행 과정</b> — 새 값을 끝에 추가한 뒤 부모보다 작으면 교환한다.</p><p><b>복잡도:</b> O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>h=[1,4,3,8]; h.append(2); i=len(h)-1
+while i&gt;0:
+    p=(i-1)//2
+    if h[p]&lt;=h[i]: break
+    h[p],h[i]=h[i],h[p]; i=p
+print(h)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 3, 8, 4]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e67" data-search="해시 인덱스 정수 키를 배열 크기로 나눈 나머지를 위치로 사용한다."><h3>067. 해시 인덱스</h3><p><b>핵심 원리와 실행 과정</b> — 정수 키를 배열 크기로 나눈 나머지를 위치로 사용한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>m=5
+for x in [12,17,9]: print(x,x%m)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">12 2
+17 2
+9 4
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e68" data-search="체이닝 같은 위치에 대응된 키를 버킷 리스트에 함께 보관한다."><h3>068. 체이닝</h3><p><b>핵심 원리와 실행 과정</b> — 같은 위치에 대응된 키를 버킷 리스트에 함께 보관한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>b=[[] for _ in range(5)]
+for x in [12,17,9]: b[x%5].append(x)
+print(b,17 in b[17%5])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[[], [], [12, 17], [], [9]] True
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e69" data-search="선형 조사 충돌하면 다음 빈 칸을 순환하며 찾는다. 이 예제는 삭제를 지원하지 않는다."><h3>069. 선형 조사</h3><p><b>핵심 원리와 실행 과정</b> — 충돌하면 다음 빈 칸을 순환하며 찾는다. 이 예제는 삭제를 지원하지 않는다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[None]*5
+for x in [12,17,22]:
+    i=x%len(a)
+    while a[i] is not None: i=(i+1)%len(a)
+    a[i]=x
+print(a)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[None, None, 12, 17, 22]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e70" data-search="LRU 캐시 OrderedDict의 순서를 최근 사용 순서로 갱신하고 가장 오래된 항목을 제거한다."><h3>070. LRU 캐시</h3><p><b>핵심 원리와 실행 과정</b> — OrderedDict의 순서를 최근 사용 순서로 갱신하고 가장 오래된 항목을 제거한다.</p><p><b>복잡도:</b> 평균 O(1) per access</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import OrderedDict
+c=OrderedDict()
+for x in [1,2,1,3]:
+    c[x]=x*x; c.move_to_end(x)
+    if len(c)&gt;2: c.popitem(last=False)
+print(c)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">OrderedDict({1: 1, 3: 9})
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s7">8. 그래프</h2><article id="e71" data-search="인접행렬 정점 쌍의 연결을 0과 1로 표현한다."><h3>071. 인접행렬</h3><p><b>핵심 원리와 실행 과정</b> — 정점 쌍의 연결을 0과 1로 표현한다.</p><p><b>복잡도:</b> 공간 O(V²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[[0]*4 for _ in range(4)]
+for u,v in [(0,1),(0,2),(1,3)]: a[u][v]=a[v][u]=1
+print(a)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[[0, 1, 1, 0], [1, 0, 0, 1], [1, 0, 0, 0], [0, 1, 0, 0]]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e72" data-search="인접리스트 각 정점의 이웃만 저장한다."><h3>072. 인접리스트</h3><p><b>핵심 원리와 실행 과정</b> — 각 정점의 이웃만 저장한다.</p><p><b>복잡도:</b> 공간 O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>g={0:[1,2],1:[0,3],2:[0,3],3:[1,2]}
+print(g[0])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e73" data-search="BFS 큐에 넣는 순간 방문 표시를 하여 중복 삽입을 막는다."><h3>073. BFS</h3><p><b>핵심 원리와 실행 과정</b> — 큐에 넣는 순간 방문 표시를 하여 중복 삽입을 막는다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>g={0:[1,2],1:[0,3],2:[0,3],3:[1,2]}
+from collections import deque
+q=deque([0]); seen={0}
+while q:
+    u=q.popleft(); print(u)
+    for v in g[u]:
+        if v not in seen: seen.add(v); q.append(v)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">0
+1
+2
+3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e74" data-search="재귀 DFS 방문 표시 후 미방문 이웃에 재귀 호출한다."><h3>074. 재귀 DFS</h3><p><b>핵심 원리와 실행 과정</b> — 방문 표시 후 미방문 이웃에 재귀 호출한다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>g={0:[1,2],1:[0,3],2:[0,3],3:[1,2]}
+seen=set()
+def dfs(u):
+    seen.add(u); print(u)
+    for v in g[u]:
+        if v not in seen: dfs(v)
+dfs(0)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">0
+1
+3
+2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e75" data-search="반복 DFS 스택에서 정점을 꺼내고 이미 방문했으면 건너뛴다."><h3>075. 반복 DFS</h3><p><b>핵심 원리와 실행 과정</b> — 스택에서 정점을 꺼내고 이미 방문했으면 건너뛴다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>g={0:[1,2],1:[0,3],2:[0,3],3:[1,2]}
+s=[0]; seen=set()
+while s:
+    u=s.pop()
+    if u in seen: continue
+    seen.add(u); print(u); s.extend(reversed(g[u]))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">0
+1
+3
+2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e76" data-search="BFS 최단 거리 처음 발견한 이웃의 거리는 현재 거리보다 1 크다. 무가중치 그래프에 적용한다."><h3>076. BFS 최단 거리</h3><p><b>핵심 원리와 실행 과정</b> — 처음 발견한 이웃의 거리는 현재 거리보다 1 크다. 무가중치 그래프에 적용한다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>g={0:[1,2],1:[0,3],2:[0,3],3:[1,2]}
+from collections import deque
+d={0:0}; q=deque([0])
+while q:
+    u=q.popleft()
+    for v in g[u]:
+        if v not in d: d[v]=d[u]+1; q.append(v)
+print(d)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">{0: 0, 1: 1, 2: 1, 3: 2}
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e77" data-search="연결 요소 미방문 정점마다 탐색을 시작하면 연결 요소 수를 구할 수 있다."><h3>077. 연결 요소</h3><p><b>핵심 원리와 실행 과정</b> — 미방문 정점마다 탐색을 시작하면 연결 요소 수를 구할 수 있다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>g={0:[1],1:[0],2:[]}; seen=set(); count=0
+for u in g:
+    if u in seen: continue
+    count+=1; s=[u]
+    while s:
+        v=s.pop()
+        if v not in seen: seen.add(v); s.extend(g[v])
+print(count)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e78" data-search="위상 정렬 진입 차수가 0인 정점을 제거하고 이웃의 진입 차수를 감소시킨다. 모든 정점을 처리하지 못하면 순환이 있다."><h3>078. 위상 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 진입 차수가 0인 정점을 제거하고 이웃의 진입 차수를 감소시킨다. 모든 정점을 처리하지 못하면 순환이 있다.</p><p><b>복잡도:</b> O(V+E)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+g=[[1,2],[3],[3],[]]; d=[0]*4
+for row in g:
+    for v in row: d[v]+=1
+q=deque(i for i in range(4) if d[i]==0); out=[]
+while q:
+    u=q.popleft(); out.append(u)
+    for v in g[u]:
+        d[v]-=1
+        if d[v]==0: q.append(v)
+print(out if len(out)==4 else &quot;순환&quot;)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[0, 1, 2, 3]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e79" data-search="다익스트라 음이 아닌 가중치에서 최소 거리 후보를 힙으로 선택하고 더 짧은 경로를 갱신한다."><h3>079. 다익스트라</h3><p><b>핵심 원리와 실행 과정</b> — 음이 아닌 가중치에서 최소 거리 후보를 힙으로 선택하고 더 짧은 경로를 갱신한다.</p><p><b>복잡도:</b> 힙 사용 O((V+E) log V), 단순 그래프</p><button onclick="copyCode(this)">코드 복사</button><pre><code>import heapq
+g=[[(1,4),(2,1)],[],[(1,2)]]; d=[0,float(&quot;inf&quot;),float(&quot;inf&quot;)]; h=[(0,0)]
+while h:
+    cost,u=heapq.heappop(h)
+    if cost!=d[u]: continue
+    for v,w in g[u]:
+        if cost+w&lt;d[v]:
+            d[v]=cost+w; heapq.heappush(h,(d[v],v))
+print(d)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[0, 3, 1]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e80" data-search="플로이드 워셜 중간 정점 k를 경유하는 거리와 기존 거리를 비교한다."><h3>080. 플로이드 워셜</h3><p><b>핵심 원리와 실행 과정</b> — 중간 정점 k를 경유하는 거리와 기존 거리를 비교한다.</p><p><b>복잡도:</b> O(V³)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>I=float(&quot;inf&quot;); d=[[0,4,1],[I,0,I],[I,2,0]]
+for k in range(3):
+    for i in range(3):
+        for j in range(3): d[i][j]=min(d[i][j],d[i][k]+d[k][j])
+print(d)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[[0, 3, 1], [inf, 0, inf], [inf, 2, 0]]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s8">9. 정렬과 탐색</h2><article id="e81" data-search="선택 정렬 미정렬 부분의 최솟값 위치를 찾아 현재 위치와 교환한다."><h3>081. 선택 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 미정렬 부분의 최솟값 위치를 찾아 현재 위치와 교환한다.</p><p><b>복잡도:</b> O(n²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[5,2,4,1]
+for i in range(len(a)):
+    j=min(range(i,len(a)),key=lambda j:a[j]); a[i],a[j]=a[j],a[i]
+print(a)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 4, 5]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e82" data-search="삽입 정렬 현재 값을 보관하고 큰 원소를 오른쪽으로 이동한 후 빈 위치에 삽입한다."><h3>082. 삽입 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 현재 값을 보관하고 큰 원소를 오른쪽으로 이동한 후 빈 위치에 삽입한다.</p><p><b>복잡도:</b> 최선 O(n), 최악 O(n²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[5,2,4,1]
+for i in range(1,len(a)):
+    x=a[i]; j=i-1
+    while j&gt;=0 and a[j]&gt;x: a[j+1]=a[j]; j-=1
+    a[j+1]=x
+print(a)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 4, 5]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e83" data-search="버블 정렬 이웃한 원소를 비교하여 큰 값을 뒤로 보낸다. 교환이 없으면 종료한다."><h3>083. 버블 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 이웃한 원소를 비교하여 큰 값을 뒤로 보낸다. 교환이 없으면 종료한다.</p><p><b>복잡도:</b> 최악 O(n²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[5,2,4,1]
+for end in range(len(a)-1,0,-1):
+    changed=False
+    for j in range(end):
+        if a[j]&gt;a[j+1]: a[j],a[j+1]=a[j+1],a[j]; changed=True
+    if not changed: break
+print(a)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 4, 5]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e84" data-search="병합 정렬 반으로 나누어 정렬하고 두 정렬 결과의 앞 원소를 비교하며 합친다."><h3>084. 병합 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 반으로 나누어 정렬하고 두 정렬 결과의 앞 원소를 비교하며 합친다.</p><p><b>복잡도:</b> O(n log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>def sort(a):
+    if len(a)&lt;2: return a
+    m=len(a)//2; l=sort(a[:m]); r=sort(a[m:]); i=j=0; out=[]
+    while i&lt;len(l) and j&lt;len(r):
+        if l[i]&lt;=r[j]: out.append(l[i]); i+=1
+        else: out.append(r[j]); j+=1
+    return out+l[i:]+r[j:]
+print(sort([5,2,4,1]))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 4, 5]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e85" data-search="퀵 정렬 기준값보다 작은 값, 같은 값, 큰 값으로 나누어 재귀적으로 정렬한다."><h3>085. 퀵 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 기준값보다 작은 값, 같은 값, 큰 값으로 나누어 재귀적으로 정렬한다.</p><p><b>복잡도:</b> 평균 O(n log n), 최악 O(n²)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>def sort(a):
+    if len(a)&lt;2: return a
+    p=a[len(a)//2]
+    return sort([x for x in a if x&lt;p])+[x for x in a if x==p]+sort([x for x in a if x&gt;p])
+print(sort([5,2,4,1,2]))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 2, 4, 5]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e86" data-search="힙 정렬 최소 힙에서 반복 삭제하면 오름차순 결과를 얻는다. 이 구현은 별도 결과 리스트를 사용한다."><h3>086. 힙 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 최소 힙에서 반복 삭제하면 오름차순 결과를 얻는다. 이 구현은 별도 결과 리스트를 사용한다.</p><p><b>복잡도:</b> O(n log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>import heapq
+a=[5,2,4,1]; heapq.heapify(a)
+print([heapq.heappop(a) for _ in range(len(a))])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 2, 4, 5]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e87" data-search="계수 정렬 작은 범위의 음이 아닌 정수에 대해 값별 빈도를 집계하고 복원한다."><h3>087. 계수 정렬</h3><p><b>핵심 원리와 실행 과정</b> — 작은 범위의 음이 아닌 정수에 대해 값별 빈도를 집계하고 복원한다.</p><p><b>복잡도:</b> O(n+k)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[3,1,2,1]; c=[0]*(max(a)+1)
+for x in a: c[x]+=1
+print([i for i,n in enumerate(c) for _ in range(n)])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[1, 1, 2, 3]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e88" data-search="선형 탐색 처음부터 비교하고 일치하면 인덱스를 반환한다. 없으면 -1이다."><h3>088. 선형 탐색</h3><p><b>핵심 원리와 실행 과정</b> — 처음부터 비교하고 일치하면 인덱스를 반환한다. 없으면 -1이다.</p><p><b>복잡도:</b> O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>def find(a,x):
+    for i,v in enumerate(a):
+        if v==x: return i
+    return -1
+print(find([5,2,4,1],4))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e89" data-search="이진 탐색 정렬된 배열에서 가운데 값과 비교하여 후보 구간을 절반으로 줄인다."><h3>089. 이진 탐색</h3><p><b>핵심 원리와 실행 과정</b> — 정렬된 배열에서 가운데 값과 비교하여 후보 구간을 절반으로 줄인다.</p><p><b>복잡도:</b> O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>def find(a,x):
+    l,r=0,len(a)-1
+    while l&lt;=r:
+        m=(l+r)//2
+        if a[m]==x: return m
+        if a[m]&lt;x: l=m+1
+        else: r=m-1
+    return -1
+print(find([1,2,4,5],4))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e90" data-search="하한과 상한 bisect_left는 x 이상 첫 위치, bisect_right는 x 초과 첫 위치를 반환한다. 차이는 중복 개수이다."><h3>090. 하한과 상한</h3><p><b>핵심 원리와 실행 과정</b> — bisect_left는 x 이상 첫 위치, bisect_right는 x 초과 첫 위치를 반환한다. 차이는 중복 개수이다.</p><p><b>복잡도:</b> O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from bisect import bisect_left,bisect_right
+a=[1,2,2,2,5]
+l=bisect_left(a,2); r=bisect_right(a,2)
+print(l,r,r-l)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">1 4 3
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><h2 id="s9">10. 심화 자료구조</h2><article id="e91" data-search="유니온 파인드 경로 압축과 크기 기준 합치기로 집합 대표를 관리한다."><h3>091. 유니온 파인드</h3><p><b>핵심 원리와 실행 과정</b> — 경로 압축과 크기 기준 합치기로 집합 대표를 관리한다.</p><p><b>복잡도:</b> 분할상환 O(α(n))</p><button onclick="copyCode(this)">코드 복사</button><pre><code>p=list(range(5)); size=[1]*5
+def find(x):
+    if p[x]!=x: p[x]=find(p[x])
+    return p[x]
+def union(a,b):
+    a,b=find(a),find(b)
+    if a==b: return
+    if size[a]&lt;size[b]: a,b=b,a
+    p[b]=a; size[a]+=size[b]
+union(0,1); union(1,2); print(find(0)==find(2))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">True
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e92" data-search="트라이 문자마다 사전 노드를 만들고 끝 표시로 완전한 단어를 구분한다."><h3>092. 트라이</h3><p><b>핵심 원리와 실행 과정</b> — 문자마다 사전 노드를 만들고 끝 표시로 완전한 단어를 구분한다.</p><p><b>복잡도:</b> 단어 길이 L: O(L)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>root={}
+for word in [&quot;cat&quot;,&quot;car&quot;,&quot;dog&quot;]:
+    n=root
+    for c in word: n=n.setdefault(c,{})
+    n[None]=True
+def search(word):
+    n=root
+    for c in word:
+        if c not in n: return False
+        n=n[c]
+    return None in n
+print(search(&quot;car&quot;),search(&quot;ca&quot;))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">True False
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e93" data-search="펜윅 트리 인덱스의 최하위 1비트를 이용해 부분합 구간을 갱신하고 누적합을 계산한다."><h3>093. 펜윅 트리</h3><p><b>핵심 원리와 실행 과정</b> — 인덱스의 최하위 1비트를 이용해 부분합 구간을 갱신하고 누적합을 계산한다.</p><p><b>복잡도:</b> 갱신·질의 O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>n=5; bit=[0]*(n+1)
+def add(i,x):
+    while i&lt;=n: bit[i]+=x; i+=i&amp;-i
+def prefix(i):
+    s=0
+    while i: s+=bit[i]; i-=i&amp;-i
+    return s
+for i,x in enumerate([1,2,3,4,5],1): add(i,x)
+print(prefix(4)-prefix(1))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">9
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e94" data-search="세그먼트 트리 잎에 원소를 저장하고 부모에 자식 합을 저장한다. 반열린 구간 질의에서 경계 노드만 합산한다."><h3>094. 세그먼트 트리</h3><p><b>핵심 원리와 실행 과정</b> — 잎에 원소를 저장하고 부모에 자식 합을 저장한다. 반열린 구간 질의에서 경계 노드만 합산한다.</p><p><b>복잡도:</b> 구축 O(n), 질의 O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=[1,2,3,4]; n=len(a); t=[0]*n+a
+for i in range(n-1,0,-1): t[i]=t[2*i]+t[2*i+1]
+def query(l,r):
+    l+=n; r+=n; s=0
+    while l&lt;r:
+        if l%2: s+=t[l]; l+=1
+        if r%2: r-=1; s+=t[r]
+        l//=2; r//=2
+    return s
+print(query(1,4))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">9
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e95" data-search="세그먼트 트리 갱신 잎을 수정한 뒤 루트까지 부모 합을 다시 계산한다."><h3>095. 세그먼트 트리 갱신</h3><p><b>핵심 원리와 실행 과정</b> — 잎을 수정한 뒤 루트까지 부모 합을 다시 계산한다.</p><p><b>복잡도:</b> O(log n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>n=4; t=[0,10,3,7,1,2,3,4]
+i=n+1; t[i]=10
+while i&gt;1:
+    i//=2; t[i]=t[2*i]+t[2*i+1]
+print(t[1])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">18
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e96" data-search="메모이제이션 같은 입력의 함수 결과를 캐시에 저장하여 중복 재귀 계산을 줄인다."><h3>096. 메모이제이션</h3><p><b>핵심 원리와 실행 과정</b> — 같은 입력의 함수 결과를 캐시에 저장하여 중복 재귀 계산을 줄인다.</p><p><b>복잡도:</b> 시간·공간 O(n)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from functools import lru_cache
+@lru_cache(None)
+def fib(n):
+    return n if n&lt;2 else fib(n-1)+fib(n-2)
+print(fib(30),fib.cache_info().misses)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">832040 31
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e97" data-search="비트 집합 정수의 각 비트를 원소 포함 여부로 사용한다. AND는 교집합을 표현한다."><h3>097. 비트 집합</h3><p><b>핵심 원리와 실행 과정</b> — 정수의 각 비트를 원소 포함 여부로 사용한다. AND는 교집합을 표현한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>a=(1&lt;&lt;1)|(1&lt;&lt;3); b=(1&lt;&lt;3)|(1&lt;&lt;4)
+print([i for i in range(5) if (a&amp;b)&amp;(1&lt;&lt;i)])</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">[3]
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e98" data-search="미로 최단 경로 격자의 이동 가능 칸을 정점으로 보고 BFS로 거리와 방문 여부를 관리한다."><h3>098. 미로 최단 경로</h3><p><b>핵심 원리와 실행 과정</b> — 격자의 이동 가능 칸을 정점으로 보고 BFS로 거리와 방문 여부를 관리한다.</p><p><b>복잡도:</b> O(rc)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>from collections import deque
+a=[[0,1,0],[0,0,0],[1,0,0]]; q=deque([(0,0,0)]); seen={(0,0)}
+while q:
+    r,c,d=q.popleft()
+    if (r,c)==(2,2): print(d); break
+    for dr,dc in [(1,0),(-1,0),(0,1),(0,-1)]:
+        x,y=r+dr,c+dc
+        if 0&lt;=x&lt;3 and 0&lt;=y&lt;3 and a[x][y]==0 and (x,y) not in seen:
+            seen.add((x,y)); q.append((x,y,d+1))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">4
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e99" data-search="탐색 연산 횟수 비교 동일한 정렬 자료의 마지막 값을 찾는 비교 횟수를 측정한다. 실행 시간 대신 연산 횟수를 비교한다."><h3>099. 탐색 연산 횟수 비교</h3><p><b>핵심 원리와 실행 과정</b> — 동일한 정렬 자료의 마지막 값을 찾는 비교 횟수를 측정한다. 실행 시간 대신 연산 횟수를 비교한다.</p><p><b>복잡도:</b> 입력 크기와 구현 방식에 따라 달라짐</p><button onclick="copyCode(this)">코드 복사</button><pre><code>for n in [16,64,256,1024]:
+    a=list(range(n)); x=n-1; linear=n; l=0; r=n-1; binary=0
+    while l&lt;=r:
+        m=(l+r)//2; binary+=1
+        if a[m]==x: break
+        if a[m]&lt;x: l=m+1
+        else: r=m-1
+    print(n,linear,binary)</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">16 16 5
+64 64 7
+256 256 9
+1024 1024 11
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><article id="e100" data-search="융합 프로젝트: 작업 관리 우선순위 힙과 사전을 함께 사용한다. 사전에서 취소된 작업은 힙에서 꺼낼 때 건너뛴다."><h3>100. 융합 프로젝트: 작업 관리</h3><p><b>핵심 원리와 실행 과정</b> — 우선순위 힙과 사전을 함께 사용한다. 사전에서 취소된 작업은 힙에서 꺼낼 때 건너뛴다.</p><p><b>복잡도:</b> 삽입·삭제 O(log n), 취소 평균 O(1)</p><button onclick="copyCode(this)">코드 복사</button><pre><code>import heapq
+h=[]; active={}
+for i,(p,name) in enumerate([(3,&quot;보고서&quot;),(1,&quot;실험&quot;),(2,&quot;발표&quot;)]):
+    active[i]=name; heapq.heappush(h,(p,i))
+del active[1]
+while h:
+    p,i=heapq.heappop(h)
+    if i in active: print(p,active.pop(i))</code></pre><details open><summary>실제 실행 결과</summary><pre class="out">2 발표
+3 보고서
+</pre></details><p class="task"><b>탐구 활동:</b> 예제의 입력값 또는 자료의 크기를 변경하여 결과를 예측한 뒤 실행하고, 기존 결과와 비교하여 이유를 설명해 보세요.</p><label><input type="checkbox" onchange="progress()"> 학습 완료</label></article><script>function filter(q){document.querySelectorAll('article').forEach(a=>a.hidden=!a.dataset.search.toLowerCase().includes(q.toLowerCase())&&!a.id.includes(q))}function progress(){document.getElementById('progress').textContent='학습 완료 '+document.querySelectorAll('input[type=checkbox]:checked').length+' / 100'}async function copyCode(b){let s=b.nextElementSibling.innerText;try{await navigator.clipboard.writeText(s);b.textContent='복사 완료'}catch(e){let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();b.textContent=ok?'복사 완료':'코드를 직접 선택해 복사하세요'}}}</script></main></html>
