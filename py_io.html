@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>파이썬 표준 입출력</title><style>*{box-sizing:border-box}body{margin:auto;max-width:850px;padding:5%;font:17px/1.75 system-ui;color:#18304a;background:#f4f7fa;word-break:keep-all}header{border-bottom:3px solid #097669}small,h2{color:#097669}section{background:white;padding:5%;margin:24px 0;border-radius:16px}h1,h2{margin:8px 0}pre{overflow:auto;background:#132c44;color:#eefaff;padding:18px;border-radius:10px;font:15px/1.7 monospace}code{color:#00685d;overflow-wrap:anywhere}input,button{padding:10px;font:inherit;border:1px solid #abc;border-radius:8px}input{width:100px}button{background:#08685d;color:white;cursor:pointer}dt{font-weight:bold}dd{margin:0 0 12px}@media print{section,pre{break-inside:avoid}pre{white-space:pre-wrap;color:black}}</style><header><small>PYTHON　/　기초 문법</small><h1>파이썬 표준 입출력</h1><p>키보드로 값을 입력받고, 계산 결과를 화면에 출력해 봅시다.</p></header><section><h2>01　입력받기 · input()</h2><p><code>input()</code>은 한 줄을 읽어 문자열로 반환합니다. 숫자로 계산하려면 자료형을 변환하세요.</p><pre>name = input('이름: ')
+age = int(input('나이: '))
+height = float(input('키(cm): '))
+print(f'{name}의 내년 나이는 {age + 1}세입니다.')</pre><b>실행 예시</b><pre>이름: 홍길동
+나이: 17
+키(cm): 175.5
+홍길동의 내년 나이는 18세입니다.</pre><h3>한 줄에 여러 값 입력받기</h3><pre>a, b = map(int, input().split())
+print(a + b)</pre><p><code>10 20</code>을 입력하면 <code>split()</code>이 공백을 기준으로 문자열을 나누고, <code>map(int, …)</code>가 각 값을 정수로 변환합니다. 출력은 <b>30</b>입니다.</p><p>입력할 정수의 개수가 정해지지 않았다면 리스트에 담으세요.</p><pre>numbers = list(map(int, input().split()))
+print(numbers)  # 예: [10, 20, 30]</pre></section><section><h2>02　출력하기 · print()</h2><pre>print('Hello, Python!')
+print(10, 20)
+print(2026, 12, 17, sep='-')
+print('Hello', end=' ')
+print('Python')</pre><b>출력</b><pre>Hello, Python!
+10 20
+2026-12-17
+Hello Python</pre><dl><dt>sep · 값 사이</dt><dd>기본값은 공백 한 칸입니다. 빈 문자열을 지정하면 붙여 씁니다.</dd><dt>end · 출력 끝</dt><dd>기본값은 줄 바꿈 문자 <code>\n</code>입니다. 공백을 지정하면 다음 출력이 같은 줄에 이어집니다.</dd></dl><h3>f-string으로 서식 지정하기</h3><pre>pi = 3.141592
+print(f'원주율은 약 {pi:.2f}입니다.')</pre><p>출력: 원주율은 약 3.14입니다. <code>:.2f</code>는 소수점 아래 두 자리까지 표시합니다.</p></section><section><h2>03　실습 · 두 정수의 사칙연산</h2><pre>a, b = map(int, input().split())
+print(f'덧셈: {a + b}')
+print(f'뺄셈: {a - b}')
+print(f'곱셈: {a * b}')
+if b != 0:
+    print(f'나눗셈: {a / b:.2f}')
+else:
+    print('0으로 나눌 수 없습니다.')</pre><p>두 값을 바꾸고 예제의 예상 출력을 확인하세요.</p><form id="calc"><label>a <input type="number" required min="-9999" max="9999" value="10" id="a"></label> <label>b <input type="number" required min="-9999" max="9999" value="3" id="b"></label> <button>결과 확인</button></form><pre id="result" aria-live="polite"></pre></section><script>const $=id=>document.getElementById(id);function run(){let a=+$('a').value,b=+$('b').value;$('result').textContent=`덧셈: ${a+b}\n뺄셈: ${a-b}\n곱셈: ${a*b}\n`+(b?'나눗셈: '+(a===0&&b<0?'-0.00':(a/b).toLocaleString('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2,roundingMode:'halfEven'})):'0으로 나눌 수 없습니다.')} $('calc').onsubmit=e=>{e.preventDefault();run()};run()</script></html>
