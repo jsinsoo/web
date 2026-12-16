@@ -1,0 +1,83 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>파이썬 표준 입출력과 파일 입출력</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;font:17px/1.75 "Malgun Gothic",system-ui,sans-serif;color:#18304a;background:#f4f7fa;word-break:keep-all}header{background:#124b55;color:#fff;padding:36px 24px}header .inner{max-width:1000px;margin:auto}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.04em;line-height:1.3;margin:8px 0}header p{color:#e0f3f0;margin:8px 0}nav{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #d3e3e6;box-shadow:0 2px 8px #10394b15}nav .inner{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px}nav a,.quick a{color:#08685d;text-decoration:none;font-weight:600;padding:6px 10px;border:1px solid #c4dfdc;border-radius:7px;font-size:14px}nav a:hover,.quick a:hover{background:#e2f3ef}nav button{margin-left:auto;font-size:14px}main{max-width:1000px;margin:auto;padding:20px 22px 60px}.chapter{margin:22px 0 50px}.chapter-head{border-left:5px solid #097669;padding:12px 20px;margin-bottom:20px;background:#e4f2f0;border-radius:0 12px 12px 0}.chapter-head h2{font-size:25px;margin:0;color:#075e57}.chapter-head p{margin:4px 0;color:#325d65}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}section{background:#fff;padding:clamp(16px,4vw,36px);margin:16px 0;border-radius:14px;border:1px solid #dce6eb;box-shadow:0 3px 10px #19395008;scroll-margin-top:86px}h2,h3{line-height:1.4;color:#097669;margin:8px 0 12px}h2{font-size:21px}h3{font-size:18px}p{margin:8px 0 14px}small,code{color:#096f64}code{overflow-wrap:anywhere}pre{overflow:auto;background:#132c44;color:#eefaff;padding:18px;border-radius:10px;font:15px/1.7 Consolas,monospace;white-space:pre;tab-size:4;margin:8px 0 18px}pre[id]{white-space:pre-wrap;overflow-wrap:anywhere}aside{background:#fff1d6;padding:15px;border-radius:8px}input,button,textarea,select{padding:9px 12px;font:inherit;border:1px solid #a6bbc5;border-radius:8px;max-width:100%}input[type=number]{width:105px}textarea{width:100%;display:block;resize:vertical}button{background:#08685d;color:white;cursor:pointer;margin:3px;font-weight:600;font-size:15px}button:hover{background:#07594f}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e0aa31;outline-offset:2px}td,th{padding:8px;border-bottom:1px solid #dde6ed;text-align:left}th{background:#edf6f4}table{border-collapse:collapse;width:100%;font-size:15px}dt{font-weight:bold}dd{margin:0 0 12px}details{margin:12px 0;padding:12px 14px;border:1px solid #dce6eb;border-radius:8px;background:#f7fafb}summary{cursor:pointer;font-weight:600;color:#075e57}.copybar{display:flex;justify-content:flex-end;margin:6px 0 -6px}.copybar button{font-size:12px;padding:4px 9px;background:#e6f2f0;color:#08685d;border:1px solid #c2ddd7}.toast{position:fixed;right:16px;bottom:16px;z-index:5;background:#132c44;color:white;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}.toast.show{opacity:1}footer{color:#536d80;border-top:1px solid #c7d6dd;padding-top:16px;font-size:14px}@media(max-width:540px){main{padding:12px}header{padding:22px 16px}nav .inner{gap:4px;padding:6px 10px}nav a{font-size:12px;padding:4px 6px}nav button{font-size:12px;padding:4px 8px}section{padding:15px}pre{font-size:13px;padding:12px}td,th{padding:5px;font-size:13px}}@media print{nav,.copybar,button,.toast{display:none!important}header{background:white;color:#18304a;padding:0}header p{color:#18304a}main{padding:0;max-width:none}section{box-shadow:none;break-inside:avoid}pre{white-space:pre-wrap;color:black;background:#f1f3f5;overflow:visible}body{background:white;font-size:12pt}.chapter{margin:16px 0}.chapter-head{break-after:avoid}}</style></head><body><header><div class="inner"><h1>파이썬 표준 입출력과 파일 입출력</h1><p>표준 입출력부터 텍스트 파일, CSV, JSON, 엑셀, 바이너리 파일까지</p></div></header><nav aria-label="학습 목차"><div class="inner"><a href="#standard">1. 표준 입출력</a><a href="#file">2. 파일 입출력</a><a href="#formats">3. 여러 가지 파일 입출력</a><button type="button" id="print">인쇄</button></div></nav><main><article class="chapter" id="standard"><div class="chapter-head"><h2>1. 표준 입출력</h2><p>키보드로 값을 입력받고, 계산 결과를 화면에 출력해 봅시다.</p></div><section id="standard-1"><h2>01　입력받기 · input()</h2><p><code>input()</code>은 한 줄을 읽어 문자열로 반환합니다. 숫자로 계산하려면 자료형을 변환하세요.</p><pre>name = input('이름: ')
+age = int(input('나이: '))
+height = float(input('키(cm): '))
+print(f'{name}의 내년 나이는 {age + 1}세입니다.')</pre><b>실행 예시</b><pre>이름: 홍길동
+나이: 17
+키(cm): 175.5
+홍길동의 내년 나이는 18세입니다.</pre><h3>한 줄에 여러 값 입력받기</h3><pre>a, b = map(int, input().split())
+print(a + b)</pre><p><code>10 20</code>을 입력하면 <code>split()</code>이 공백을 기준으로 문자열을 나누고, <code>map(int, …)</code>가 각 값을 정수로 변환합니다. 출력은 <b>30</b>입니다.</p><p>입력할 정수의 개수가 정해지지 않았다면 리스트에 담으세요.</p><pre>numbers = list(map(int, input().split()))
+print(numbers)  # 예: [10, 20, 30]</pre></section><section id="standard-2"><h2>02　출력하기 · print()</h2><pre>print('Hello, Python!')
+print(10, 20)
+print(2026, 12, 17, sep='-')
+print('Hello', end=' ')
+print('Python')</pre><b>출력</b><pre>Hello, Python!
+10 20
+2026-12-17
+Hello Python</pre><dl><dt>sep · 값 사이</dt><dd>기본값은 공백 한 칸입니다. 빈 문자열을 지정하면 붙여 씁니다.</dd><dt>end · 출력 끝</dt><dd>기본값은 줄 바꿈 문자 <code>\n</code>입니다. 공백을 지정하면 다음 출력이 같은 줄에 이어집니다.</dd></dl><h3>f-string으로 서식 지정하기</h3><pre>pi = 3.141592
+print(f'원주율은 약 {pi:.2f}입니다.')</pre><p>출력: 원주율은 약 3.14입니다. <code>:.2f</code>는 소수점 아래 두 자리까지 표시합니다.</p></section><section id="standard-3"><h2>03　실습 · 두 정수의 사칙연산</h2><pre>a, b = map(int, input().split())
+print(f'덧셈: {a + b}')
+print(f'뺄셈: {a - b}')
+print(f'곱셈: {a * b}')
+if b != 0:
+    print(f'나눗셈: {a / b:.2f}')
+else:
+    print('0으로 나눌 수 없습니다.')</pre><p>두 값을 바꾸고 예제의 예상 출력을 확인하세요.</p><form id="calc"><label>a <input type="number" required min="-9999" max="9999" value="10" id="a"></label> <label>b <input type="number" required min="-9999" max="9999" value="3" id="b"></label> <button>결과 확인</button></form><pre id="result" aria-live="polite"></pre></section></article><article class="chapter" id="file"><div class="chapter-head"><h2>2. 파일 입출력</h2><p>오늘 쓴 일기를 텍스트 파일에 저장하고, 한 줄을 추가한 뒤 다시 읽어 봅시다.</p></div><section id="file-1"><h2>01　파일 열기 · open()</h2><pre>with open('diary.txt', 'r', encoding='utf-8') as f:
+    text = f.read()</pre><p><code>diary.txt</code>는 현재 작업 폴더에서 찾을 파일 이름입니다. <code>encoding='utf-8'</code>은 글자를 읽고 쓰는 방식을 지정합니다. <code>with</code> 블록을 벗어나면 파일이 자동으로 닫힙니다.</p><table><tr><th>모드</th><th>파일이 있으면</th><th>없으면</th></tr><tr><td>r</td><td>읽기</td><td>오류 발생</td></tr><tr><td>w</td><td>내용을 지우고 쓰기</td><td>새로 생성</td></tr><tr><td>a</td><td>끝에 이어 쓰기</td><td>새로 생성</td></tr><tr><td>x</td><td>오류 발생</td><td>새로 생성</td></tr></table><aside>처음 실습한다면 빈 폴더에서 02부터 실행하세요. <b>w 모드는 파일을 여는 순간 기존 내용을 지웁니다.</b></aside></section><section id="file-2"><h2>02　새로 쓰기 · write()</h2><pre>with open('diary.txt', 'w', encoding='utf-8') as f:
+    f.write('오늘은 맑음.\n')
+    f.write('공원에서 산책했다.\n')</pre><p><code>write()</code>는 줄을 자동으로 바꾸지 않습니다. 다음 문장을 새 줄에서 시작하려면 <code>\n</code>을 넣습니다.</p><h2>03　이어서 쓰기 · a</h2><pre>with open('diary.txt', 'a', encoding='utf-8') as f:
+    f.write('저녁에는 책을 읽었다.\n')</pre><p>이 코드만 한 번 더 실행하면 마지막 문장이 한 번 더 추가됩니다.</p></section><section id="file-3"><h2>04　파일 읽기 · read()</h2><pre>with open('diary.txt', 'r', encoding='utf-8') as f:
+    print(f.read(), end='')</pre><b>02와 03을 한 번씩 실행한 뒤의 출력</b><pre>오늘은 맑음.
+공원에서 산책했다.
+저녁에는 책을 읽었다.</pre><p><code>read()</code>는 현재 위치부터 끝까지 문자열로, <code>readline()</code>은 한 줄만, <code>readlines()</code>는 남은 줄들을 리스트로 읽습니다.</p><h3>한 줄씩 읽으며 번호 붙이기</h3><pre>with open('diary.txt', 'r', encoding='utf-8') as f:
+    for i, line in enumerate(f, start=1):
+        print(i, line.rstrip('\n'))</pre><p>파일을 반복문으로 직접 읽으면 전체 내용을 한꺼번에 메모리에 올릴 필요가 없습니다.</p></section><section id="file-4"><h2>05　실습 · 쓰기 모드 비교</h2><p>먼저 <b>이어 쓰기</b>를 누르고, 다음에는 <b>덮어쓰기</b>를 눌러 첫 줄이 어떻게 달라지는지 확인하세요.</p><label>추가할 내용<textarea id="text" rows="2">공원에서 산책했다.</textarea></label><button id="diary-append">이어 쓰기 (a)</button><button id="diary-overwrite">덮어쓰기 (w)</button><button id="diary-reset">초기화</button><p>diary.txt · 현재 내용</p><pre id="out" aria-live="polite"></pre><button id="diary-download">현재 내용 TXT 다운로드</button><p><small>브라우저에서 모의 실습합니다. 컴퓨터의 기존 파일은 변경하지 않으며 새로고침하면 초기화됩니다.</small></p></section><section id="file-5"><h2>06　파일이 없다면?</h2><p>읽기 모드에서 파일을 찾지 못하면 <code>FileNotFoundError</code>가 발생합니다. 파일 이름과 현재 작업 폴더를 확인하세요.</p><pre>try:
+    with open('diary.txt', 'r', encoding='utf-8') as f:
+        print(f.read())
+except FileNotFoundError:
+    print('일기 파일을 먼저 만들어 주세요.')</pre><details><summary>확인 문제 · 기존 일기를 보존하며 한 줄만 추가하려면?</summary><p><b>a 모드</b>를 사용합니다. 기존 파일의 마지막에 줄 바꿈이 없다면 먼저 줄을 바꿔야 새 줄에서 시작합니다.</p></details></section></article><article class="chapter" id="formats"><div class="chapter-head"><h2>3. 여러 가지 파일 입출력</h2><p>같은 성적 데이터를 세 가지 형식으로 저장해 보고, 엑셀과 바이너리 파일까지 다뤄 봅니다.</p><div class="quick"><a href="#txt">TXT</a><a href="#csv">CSV</a><a href="#json">JSON</a><a href="#xlsx">XLSX</a><a href="#bin">바이너리</a><a href="#lab">변환 실습</a></div></div><section id="formats-1"><h2>준비　공통 데이터</h2><p>새 폴더에서 아래 코드를 먼저 실행하고, 같은 파이썬 파일에 원하는 예제를 이어 붙이세요. 같은 이름의 결과 파일은 덮어씁니다.</p><pre>students = [
+    {'이름': '지민', '점수': 90},
+    {'이름': '서준', '점수': 85}
+]</pre><p>텍스트는 <code>w</code>로 쓰고 <code>r</code>로 읽습니다. <code>with</code> 블록이 끝나면 파일이 자동으로 닫힙니다.</p></section><section id=txt><h2>01　TXT · 사람이 읽는 기록</h2><p>읽기 좋은 문장으로 성적표를 만듭니다. 줄 바꿈은 직접 넣어 줍니다.</p><pre>with open('score.txt', 'w', encoding='utf-8') as f:
+    for s in students:
+        f.write(f"{s['이름']}: {s['점수']}점\n")
+
+with open('score.txt', 'r', encoding='utf-8') as f:
+    print(f.read(), end='')</pre><b>출력</b><pre>지민: 90점
+서준: 85점</pre></section><section id=csv><h2>02　CSV · 행과 열로 된 표</h2><p>첫 줄에 열 이름을 기록합니다. <code>newline=''</code>을 지정하면 csv 모듈이 줄 바꿈을 처리합니다.</p><pre>import csv
+
+with open('score.csv', 'w', newline='', encoding='utf-8-sig') as f:
+    writer = csv.DictWriter(f, fieldnames=['이름', '점수'])
+    writer.writeheader()
+    writer.writerows(students)
+
+with open('score.csv', newline='', encoding='utf-8-sig') as f:
+    scores = [int(row['점수']) for row in csv.DictReader(f)]
+    print(sum(scores) / len(scores))  # 87.5</pre><p>CSV에서 읽은 점수는 문자열이므로 평균을 계산하기 전에 정수로 바꿉니다.</p></section><section id=json><h2>03　JSON · 리스트와 딕셔너리</h2><p>학생별로 여러 과목의 점수를 묶는 등 중첩된 구조를 저장할 때 편리합니다.</p><pre>import json
+
+with open('score.json', 'w', encoding='utf-8') as f:
+    json.dump(students, f, ensure_ascii=False, indent=2)
+
+with open('score.json', encoding='utf-8') as f:
+    data = json.load(f)
+    print(data[0]['점수'] + 5)  # 95</pre><p><code>ensure_ascii=False</code>는 한글이 그대로 보이게 합니다. JSON 숫자는 읽을 때도 숫자이므로 바로 계산할 수 있습니다.</p></section><section id=xlsx><h2>04　XLSX · 엑셀 통합 문서</h2><p>시트와 셀을 지정하려면 외부 라이브러리 openpyxl을 사용합니다. 먼저 터미널에서 설치하세요.</p><pre>python -m pip install openpyxl</pre><pre>from openpyxl import Workbook, load_workbook
+
+wb = Workbook()
+ws = wb.active
+ws.title = '성적'
+ws.append(['이름', '점수'])
+for s in students:
+    ws.append([s['이름'], s['점수']])
+wb.save('score.xlsx')
+
+book = load_workbook('score.xlsx')
+print(book['성적']['B2'].value)  # 90
+book.close()</pre><p>1행은 제목입니다. 따라서 B2는 첫 번째 학생의 점수입니다.</p></section><section id=bin><h2>05　바이너리 · 이미지 복사</h2><p>같은 폴더에 <code>photo.png</code>를 준비하세요. 이미지나 오디오 파일은 문자열이 아닌 바이트로 읽고 쓰므로 인코딩을 지정하지 않습니다.</p><pre>with open('photo.png', 'rb') as src:
+    content = src.read()
+
+with open('copy.png', 'wb') as dst:
+    dst.write(content)
+
+print(len(content), '바이트')</pre><p><code>rb</code>는 바이너리 읽기, <code>wb</code>는 바이너리 쓰기입니다. 이 예제는 이미지 형식을 바꾸지 않고 복사합니다.</p></section><section id=lab><h2>실습　같은 데이터, 다른 파일</h2><p>한 줄에 이름과 점수를 공백으로 구분해 입력하세요. 형식을 바꾸면 저장될 내용이 보입니다.</p><textarea id=rows rows=4 style='width:100%;font:inherit' aria-label='성적 입력'>지민 90
+서준 85</textarea><select id=fmt aria-label='파일 형식'><option>TXT</option><option>CSV</option><option>JSON</option></select> <button id=save>파일 다운로드</button><pre id=preview aria-live=polite></pre><small>브라우저에서 변환합니다. 위 파이썬 코드를 실행하는 기능은 아닙니다.</small></section><section id="formats-2"><h2>확인 문제</h2><details><summary>CSV에서 읽은 '90'과 '85'를 그대로 더하면?</summary>문자열끼리 연결되어 '9085'가 됩니다. 각각 int()로 변환하면 합은 175입니다.</details><details><summary>학생마다 길이가 다른 취미 목록을 함께 보관하려면?</summary>JSON이 편리합니다. 각 학생의 딕셔너리에 취미 리스트를 넣을 수 있습니다.</details><details><summary>PNG 파일을 텍스트 모드로 읽으면 왜 문제가 될까요?</summary>이미지 바이트를 문자로 해석하려다 디코딩 오류가 날 수 있습니다. rb로 읽으세요.</details></section></article><footer>실습은 브라우저에서 모의 실행됩니다. 파이썬 예제는 복사하여 IDLE 또는 파이썬 실행 환경에서 실행하세요. XLSX 실습은 별도의 openpyxl 설치가 필요합니다.</footer></main><div class="toast" id="copy-toast" role="status"></div><script>(()=>{const $=id=>document.getElementById(id);function run(){let a=+$('a').value,b=+$('b').value;$('result').textContent=`덧셈: ${a+b}\n뺄셈: ${a-b}\n곱셈: ${a*b}\n`+(b?'나눗셈: '+(a===0&&b<0?'-0.00':(a/b).toLocaleString('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2,roundingMode:'halfEven'})):'0으로 나눌 수 없습니다.')} $('calc').onsubmit=e=>{e.preventDefault();run()};run()})();(()=>{const out=document.getElementById('out');function resetDemo(){out.textContent='오늘은 맑음.\n';document.getElementById('text').value='공원에서 산책했다.'}function save(append){out.textContent=(append?out.textContent:'')+document.getElementById('text').value+'\n'}function downloadTxt(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.textContent],{type:'text/plain;charset=utf-8'}));a.download='diary.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}resetDemo();document.getElementById("diary-append").onclick=()=>save(true);document.getElementById("diary-overwrite").onclick=()=>save(false);document.getElementById("diary-reset").onclick=resetDemo;document.getElementById("diary-download").onclick=downloadTxt;})();(()=>{const el=id=>document.getElementById(id),r=el('rows'),f=el('fmt'),p=el('preview'),b=el('save');function render(){let d=[];for(let l of r.value.trim().split('\n')){let m=l.trim().match(/^([가-힣A-Za-z]+)\s+(\d{1,3})$/);if(!m||+m[2]>100){b.disabled=true;p.textContent='각 줄에 한글 또는 영문 이름과 0~100 사이 정수를 입력하세요.';return}d.push({이름:m[1],점수:+m[2]})}b.disabled=false;p.textContent=f.value==='JSON'?JSON.stringify(d,null,2):f.value==='TXT'?d.map(s=>`${s.이름}: ${s.점수}점\n`).join(''):'이름,점수\r\n'+d.map(s=>`${s.이름},${s.점수}\r\n`).join('')}r.oninput=f.onchange=render;render();b.onclick=()=>{let a=document.createElement('a');a.download='score.'+f.value.toLowerCase();a.href=URL.createObjectURL(new Blob([f.value==='CSV'?'\ufeff':'',p.textContent],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}})();(()=>{let timer;const toast=document.getElementById('copy-toast');function show(t){toast.textContent=t;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1800)}
+for(const pre of document.querySelectorAll('pre:not([id])')){const bar=document.createElement('div');bar.className='copybar';const b=document.createElement('button');b.type='button';b.textContent='복사';bar.appendChild(b);pre.before(bar);b.onclick=async()=>{let text=pre.textContent;try{await navigator.clipboard.writeText(text);show('복사했습니다.')}catch{const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();if(ok)show('복사했습니다.');else{let r=document.createRange();r.selectNodeContents(pre);let s=window.getSelection();s.removeAllRanges();s.addRange(r);show('내용을 선택했습니다. Ctrl+C를 누르세요.')}}}}
+document.getElementById('print').onclick=()=>window.print();})();</script></body></html>
