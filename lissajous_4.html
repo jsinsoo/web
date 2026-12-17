@@ -1,0 +1,71 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리사주 곡선 4가지 코드</title><style>body{font:17px/1.7 system-ui,sans-serif;background:#eef3f8;color:#172b40;max-width:1000px;margin:auto;padding:24px}section{background:white;border-radius:12px;padding:22px;margin:20px 0}pre{background:#142438;color:#e5efff;padding:18px;overflow:auto;border-radius:8px}button{padding:9px 18px;cursor:pointer}canvas{width:min(100%,500px);height:auto;display:block;margin:auto;background:#fff}label{display:inline-block;margin:8px}input{width:90px}</style><h1>리사주 곡선 그리기 — 4가지 언어</h1><section><h2>수학적 원리와 실시간 실험</h2><p>x = A sin(at + δ), y = B sin(bt). 기본값 A = B = 200, a = 3, b = 2, δ = 90°입니다. 정수 주파수에서는 t를 0부터 2π까지 변화시키면 닫힌 곡선을 얻습니다.</p><label>a <input id="a" type="number" min="1" max="20" value="3"></label><label>b <input id="b" type="number" min="1" max="20" value="2"></label><label>위상차(도) <input id="d" type="range" min="0" max="360" value="90"><output id="dv">90</output></label><canvas id="plot" width="500" height="500"></canvas><p id="ratio"></p></section><section><h2>1. Python</h2><p>표준 라이브러리 turtle로 화면에 직접 그립니다. python lissajous.py로 실행합니다.</p><button onclick="copyCode(0,this)">코드 복사</button><pre id="code0">import math
+import turtle
+
+a, b = 3, 2
+delta = math.pi / 2
+p = turtle.Turtle()
+p.speed(0)
+p.hideturtle()
+p.pencolor(&quot;blue&quot;)
+for i in range(2001):
+    t = 2 * math.pi * i / 2000
+    x = 200 * math.sin(a*t + delta)
+    y = 200 * math.sin(b*t)
+    if i == 0:
+        p.penup()
+        p.goto(x, y)
+        p.pendown()
+    else:
+        p.goto(x, y)
+turtle.done()</pre><p>2000개의 구간으로 매개변수를 나누고 연속된 좌표를 연결합니다. SVG와 Canvas에서는 아래쪽이 양의 y 방향이므로 수학 좌표의 y 부호를 반대로 적용합니다.</p></section><section><h2>2. C</h2><p>표준 라이브러리만 사용하여 SVG 파일을 생성합니다. gcc lissajous.c -o lissajous -lm 으로 컴파일한 뒤 실행하고 생성된 SVG를 브라우저에서 엽니다.</p><button onclick="copyCode(1,this)">코드 복사</button><pre id="code1">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    const double pi = acos(-1.0);
+    FILE *f = fopen(&quot;lissajous.svg&quot;, &quot;w&quot;);
+    if (!f) return 1;
+    fprintf(f, &quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 500 500&#x27;&gt;&lt;polyline fill=&#x27;none&#x27; stroke=&#x27;blue&#x27; stroke-width=&#x27;2&#x27; points=&#x27;&quot;);
+    for (int i = 0; i &lt;= 2000; i++) {
+        double t = 2*pi*i/2000;
+        double x = 250 + 200*sin(3*t + pi/2);
+        double y = 250 - 200*sin(2*t);
+        fprintf(f, &quot;%f,%f &quot;, x, y);
+    }
+    fprintf(f, &quot;&#x27;/&gt;&lt;/svg&gt;&quot;);
+    fclose(f);
+    return 0;
+}</pre><p>2000개의 구간으로 매개변수를 나누고 연속된 좌표를 연결합니다. SVG와 Canvas에서는 아래쪽이 양의 y 방향이므로 수학 좌표의 y 부호를 반대로 적용합니다.</p></section><section><h2>3. C++</h2><p>파일 출력 스트림과 수학 함수로 SVG를 생성합니다. g++ lissajous.cpp -o lissajous 로 컴파일한 뒤 실행합니다.</p><button onclick="copyCode(2,this)">코드 복사</button><pre id="code2">#include &lt;fstream&gt;
+#include &lt;cmath&gt;
+
+int main() {
+    const double pi = std::acos(-1.0);
+    std::ofstream f(&quot;lissajous.svg&quot;);
+    if (!f) return 1;
+    f &lt;&lt; &quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 500 500&#x27;&gt;&lt;polyline fill=&#x27;none&#x27; stroke=&#x27;blue&#x27; stroke-width=&#x27;2&#x27; points=&#x27;&quot;;
+    for (int i = 0; i &lt;= 2000; ++i) {
+        double t = 2*pi*i/2000;
+        double x = 250 + 200*std::sin(3*t + pi/2);
+        double y = 250 - 200*std::sin(2*t);
+        f &lt;&lt; x &lt;&lt; &#x27;,&#x27; &lt;&lt; y &lt;&lt; &#x27; &#x27;;
+    }
+    f &lt;&lt; &quot;&#x27;/&gt;&lt;/svg&gt;&quot;;
+}</pre><p>2000개의 구간으로 매개변수를 나누고 연속된 좌표를 연결합니다. SVG와 Canvas에서는 아래쪽이 양의 y 방향이므로 수학 좌표의 y 부호를 반대로 적용합니다.</p></section><section><h2>4. HTML + JavaScript</h2><p>HTML 파일로 저장하고 브라우저에서 열면 Canvas에 곡선을 그립니다.</p><button onclick="copyCode(3,this)">코드 복사</button><pre id="code3">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;리사주 곡선&lt;/title&gt;
+&lt;canvas id=&quot;curve&quot; width=&quot;500&quot; height=&quot;500&quot;&gt;&lt;/canvas&gt;
+&lt;script&gt;
+const ctx = document.getElementById(&#x27;curve&#x27;).getContext(&#x27;2d&#x27;);
+ctx.beginPath();
+for (let i = 0; i &lt;= 2000; i++) {
+    const t = 2*Math.PI*i/2000;
+    const x = 250 + 200*Math.sin(3*t + Math.PI/2);
+    const y = 250 - 200*Math.sin(2*t);
+    if (i === 0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+}
+ctx.strokeStyle = &#x27;blue&#x27;;
+ctx.lineWidth = 2;
+ctx.stroke();
+&lt;/script&gt;
+&lt;/html&gt;</pre><p>2000개의 구간으로 매개변수를 나누고 연속된 좌표를 연결합니다. SVG와 Canvas에서는 아래쪽이 양의 y 방향이므로 수학 좌표의 y 부호를 반대로 적용합니다.</p></section><script>function draw(){const a=Number(document.getElementById('a').value),b=Number(document.getElementById('b').value),d=Number(document.getElementById('d').value);document.getElementById('dv').value=d;const c=document.getElementById('plot').getContext('2d');c.clearRect(0,0,500,500);c.strokeStyle='#ccd5df';c.lineWidth=1;c.beginPath();c.moveTo(0,250);c.lineTo(500,250);c.moveTo(250,0);c.lineTo(250,500);c.stroke();if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<1||a>20||b>20){document.getElementById('ratio').textContent='주파수는 1~20의 정수로 입력하세요.';return;}c.beginPath();for(let i=0;i<=4000;i++){let t=2*Math.PI*i/4000,x=250+200*Math.sin(a*t+d*Math.PI/180),y=250-200*Math.sin(b*t);if(i===0)c.moveTo(x,y);else c.lineTo(x,y);}c.strokeStyle='#1769aa';c.lineWidth=2;c.stroke();document.getElementById('ratio').textContent=`주파수 비 ${a}:${b}, 위상차 ${d}°`;}for(const id of ['a','b','d'])document.getElementById(id).addEventListener('input',draw);draw();async function copyCode(i,btn){const el=document.getElementById('code'+i);try{await navigator.clipboard.writeText(el.textContent);btn.textContent='복사 완료';}catch(e){const t=document.createElement('textarea');t.value=el.textContent;document.body.appendChild(t);t.select();let ok=document.execCommand('copy');t.remove();btn.textContent=ok?'복사 완료':'직접 선택하여 복사하세요';}}</script></html>
