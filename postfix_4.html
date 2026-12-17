@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>후위 표기식 계산 4가지 언어</title><style>body{font:17px/1.65 system-ui,sans-serif;background:#eef3f8;color:#172b40;margin:0}main{max-width:1000px;margin:auto;padding:24px}section{background:white;border:1px solid #d4deea;border-radius:12px;padding:22px;margin:20px 0}pre{background:#142538;color:#eaf2ff;padding:18px;border-radius:8px;overflow:auto;font-size:15px}button,input{font:inherit;padding:9px 14px;border-radius:7px;border:1px solid #aabbd0}button{background:#1956a0;color:white;cursor:pointer}input{max-width:90%}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}h1,h2{line-height:1.3}output{font-size:24px;font-weight:bold}</style><main><h1>후위 표기식 계산 – 4가지 언어</h1><p>스택의 후입선출 원리를 이용하여 음이 아닌 정수와 덧셈(+), 곱셈(*)을 처리합니다.</p><section><h2>알고리즘</h2><ol><li>숫자는 스택에 저장한다.</li><li>연산자를 만나면 b, a 순서로 꺼낸다.</li><li>a와 b를 연산하여 결과를 저장한다.</li><li>모든 토큰을 처리하면 최종 결과를 반환한다.</li></ol><p>예: 2 3 + 4 * → (2 + 3) × 4 = 20</p><p>시간 복잡도 O(n), 추가 공간 복잡도 O(n): n은 토큰 수.</p></section><section><h2>직접 실행 및 스택 추적</h2><input id="expr" value="2 3 + 4 *" aria-label="후위 표기식"> <button onclick="run()">계산</button><p>결과: <output id="out"></output></p><table><thead><tr><th>토큰</th><th>스택 (오른쪽이 꼭대기)</th><th>처리</th></tr></thead><tbody id="trace"></tbody></table></section><section><h2>1. Python</h2><p>리스트의 append와 pop을 사용합니다.</p><button onclick="copyCode(1,this)">코드 복사</button><pre id="code1">def postfix(tokens):
+    stack = []
+    for token in tokens:
+        if token.isdigit():
+            stack.append(int(token))
+        else:
+            b = stack.pop()
+            a = stack.pop()
+            if token == &quot;+&quot;:
+                stack.append(a + b)
+            elif token == &quot;*&quot;:
+                stack.append(a * b)
+    return stack.pop()
+
+print(postfix([&quot;2&quot;, &quot;3&quot;, &quot;+&quot;, &quot;4&quot;, &quot;*&quot;]))</pre><p>실행 결과: <strong>20</strong></p></section><section><h2>2. C</h2><p>정수 배열과 top 변수로 스택을 구현합니다. 예제는 최대 100개 스택 원소를 가정합니다.</p><button onclick="copyCode(2,this)">코드 복사</button><pre id="code2">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;ctype.h&gt;
+
+int postfix(const char *tokens[], int n) {
+    int stack[100], top = 0;
+    for (int i = 0; i &lt; n; i++) {
+        const char *token = tokens[i];
+        if (isdigit((unsigned char)token[0])) {
+            stack[top++] = atoi(token);
+        } else {
+            int b = stack[--top];
+            int a = stack[--top];
+            if (token[0] == &#x27;+&#x27;) stack[top++] = a + b;
+            else if (token[0] == &#x27;*&#x27;) stack[top++] = a * b;
+        }
+    }
+    return stack[--top];
+}
+
+int main(void) {
+    const char *tokens[] = {&quot;2&quot;, &quot;3&quot;, &quot;+&quot;, &quot;4&quot;, &quot;*&quot;};
+    printf(&quot;%d\n&quot;, postfix(tokens, 5));
+    return 0;
+}</pre><p>실행 결과: <strong>20</strong></p></section><section><h2>3. C++</h2><p>표준 라이브러리 stack의 push, top, pop을 사용합니다.</p><button onclick="copyCode(3,this)">코드 복사</button><pre id="code3">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int postfix(const vector&lt;string&gt;&amp; tokens) {
+    stack&lt;int&gt; s;
+    for (const string&amp; token : tokens) {
+        if (isdigit(static_cast&lt;unsigned char&gt;(token[0]))) {
+            s.push(stoi(token));
+        } else {
+            int b = s.top(); s.pop();
+            int a = s.top(); s.pop();
+            if (token == &quot;+&quot;) s.push(a + b);
+            else if (token == &quot;*&quot;) s.push(a * b);
+        }
+    }
+    return s.top();
+}
+
+int main() {
+    cout &lt;&lt; postfix({&quot;2&quot;, &quot;3&quot;, &quot;+&quot;, &quot;4&quot;, &quot;*&quot;}) &lt;&lt; endl;
+    return 0;
+}</pre><p>실행 결과: <strong>20</strong></p></section><section><h2>4. HTML + JavaScript</h2><p>배열을 스택으로 사용하고 결과를 웹 화면에 표시합니다.</p><button onclick="copyCode(4,this)">코드 복사</button><pre id="code4">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;후위 표기식 계산&lt;/title&gt;
+&lt;body&gt;
+&lt;pre id=&quot;result&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+function postfix(tokens) {
+    const stack = [];
+    for (const token of tokens) {
+        if (/^\d+$/.test(token)) {
+            stack.push(Number(token));
+        } else {
+            const b = stack.pop();
+            const a = stack.pop();
+            if (token === &quot;+&quot;) stack.push(a + b);
+            else if (token === &quot;*&quot;) stack.push(a * b);
+        }
+    }
+    return stack.pop();
+}
+document.getElementById(&quot;result&quot;).textContent =
+    postfix([&quot;2&quot;, &quot;3&quot;, &quot;+&quot;, &quot;4&quot;, &quot;*&quot;]);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>실행 결과: <strong>20</strong></p></section><section><h2>실행 안내</h2><p>OneCompiler에서 Python, C, C++ 또는 HTML을 선택하여 해당 코드를 실행합니다. 기본 코드는 올바른 후위 표기식과 자료형 범위 내의 정수를 가정합니다. 위의 직접 실행 기능은 잘못된 입력과 안전한 정수 범위 초과를 검사합니다.</p></section></main><script>
+async function copyCode(i,b){const t=document.getElementById('code'+i).textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){b.textContent='직접 복사해 주세요';return}}b.textContent='복사 완료';setTimeout(()=>b.textContent='코드 복사',1200)}
+function run(){const out=document.getElementById('out'),trace=document.getElementById('trace');trace.replaceChildren();const s=[];try{const v=document.getElementById('expr').value.trim();if(!v)throw Error('식 입력 필요');for(const t of v.split(/\s+/)){let msg;if(/^\d+$/.test(t)){s.push(Number(t));msg='저장'}else{if(!['+','*'].includes(t)||s.length<2)throw Error('잘못된 후위 표기식');const b=s.pop(),a=s.pop();s.push(t==='+'?a+b:a*b);msg=`${a} ${t} ${b} = ${s.at(-1)}`}if(!Number.isSafeInteger(s.at(-1)))throw Error('안전한 정수 범위 초과');const tr=trace.insertRow();for(const x of [t,s.join(' → '),msg])tr.insertCell().textContent=x;}if(s.length!==1)throw Error('피연산자가 남았습니다');out.textContent=s[0]}catch(e){out.textContent=e.message}}run();</script></html>
