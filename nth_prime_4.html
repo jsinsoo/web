@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>n번째 소수 구하기</title><style>body{font-family:system-ui,sans-serif;background:#eef3f8;color:#17283d;max-width:1000px;margin:auto;padding:24px}section{background:white;border-radius:12px;padding:22px;margin:20px 0}pre{background:#142337;color:#e6edf5;padding:18px;border-radius:8px;overflow:auto;line-height:1.6;tab-size:4}#out{white-space:pre-wrap;overflow-wrap:anywhere}button{background:#245b9b;color:white;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}input{padding:10px;width:120px}h1{font-size:2rem}code{font-family:Consolas,monospace}</style></head><body><h1>n번째 소수 구하기</h1><p>파이썬 · C · C++ · HTML(JavaScript)</p><section><h2>실행 예시</h2><pre>입력: 10
+2 3 5 7 11 13 17 19 23 29
+10번째 소수: 29</pre><h2>알고리즘</h2><p>2부터 차례대로 정수를 검사한다. 소수이면 출력하고 개수를 증가시킨다. 개수가 n에 도달하면 줄을 바꾸고 마지막 소수를 출력한다. 합성수에는 제곱근 이하의 약수가 있으므로 그 범위까지만 검사한다. C와 C++에서는 곱셈 넘침을 피하기 위해 d &lt;= x / d를 사용한다.</p></section><section><h2>브라우저에서 직접 실행</h2><label for="n">양의 정수 n:</label> <input id="n" type="number" min="1" max="100000" value="10"> <button onclick="run()">실행</button><pre id="out" aria-live="polite"></pre></section><section><h2>1. 파이썬 (Python)</h2><button onclick="copyCode(this,'code1')">코드 복사</button><pre><code id="code1">def is_prime(x):
+    if x &lt; 2:
+        return False
+    d = 2
+    while d * d &lt;= x:
+        if x % d == 0:
+            return False
+        d += 1
+    return True
+
+n = int(input(&quot;입력: &quot;))
+if n &lt;= 0:
+    print(&quot;양의 정수를 입력하세요.&quot;)
+else:
+    count, x = 0, 1
+    while count &lt; n:
+        x += 1
+        if is_prime(x):
+            count += 1
+            print(x, end=&quot; &quot; if count &lt; n else &quot;\n&quot;)
+    print(f&quot;{n}번째 소수: {x}&quot;)</code></pre></section><section><h2>2. C</h2><button onclick="copyCode(this,'code2')">코드 복사</button><pre><code id="code2">#include &lt;stdio.h&gt;
+
+int is_prime(long long x) {
+    if (x &lt; 2) return 0;
+    for (long long d = 2; d &lt;= x / d; d++) {
+        if (x % d == 0) return 0;
+    }
+    return 1;
+}
+
+int main(void) {
+    int n, count = 0;
+    long long x = 1;
+    printf(&quot;입력: &quot;);
+    if (scanf(&quot;%d&quot;, &amp;n) != 1 || n &lt;= 0) {
+        puts(&quot;양의 정수를 입력하세요.&quot;);
+        return 1;
+    }
+    while (count &lt; n) {
+        x++;
+        if (is_prime(x)) {
+            count++;
+            printf(&quot;%lld%s&quot;, x, count &lt; n ? &quot; &quot; : &quot;\n&quot;);
+        }
+    }
+    printf(&quot;%d번째 소수: %lld\n&quot;, n, x);
+    return 0;
+}</code></pre></section><section><h2>3. C++</h2><button onclick="copyCode(this,'code3')">코드 복사</button><pre><code id="code3">#include &lt;iostream&gt;
+using namespace std;
+
+bool is_prime(long long x) {
+    if (x &lt; 2) return false;
+    for (long long d = 2; d &lt;= x / d; d++) {
+        if (x % d == 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    int n, count = 0;
+    long long x = 1;
+    cout &lt;&lt; &quot;입력: &quot;;
+    if (!(cin &gt;&gt; n) || n &lt;= 0) {
+        cout &lt;&lt; &quot;양의 정수를 입력하세요.\n&quot;;
+        return 1;
+    }
+    while (count &lt; n) {
+        x++;
+        if (is_prime(x)) {
+            count++;
+            cout &lt;&lt; x &lt;&lt; (count &lt; n ? &quot; &quot; : &quot;\n&quot;);
+        }
+    }
+    cout &lt;&lt; n &lt;&lt; &quot;번째 소수: &quot; &lt;&lt; x &lt;&lt; &#x27;\n&#x27;;
+    return 0;
+}</code></pre></section><section><h2>4. HTML + JavaScript</h2><button onclick="copyCode(this,'code4')">코드 복사</button><pre><code id="code4">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;n번째 소수&lt;/title&gt;
+&lt;body&gt;
+&lt;label for=&quot;n&quot;&gt;양의 정수 n:&lt;/label&gt; &lt;input id=&quot;n&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;100000&quot; value=&quot;10&quot;&gt; &lt;button onclick=&quot;run()&quot;&gt;실행&lt;/button&gt;&lt;pre id=&quot;out&quot; aria-live=&quot;polite&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+function isPrime(x) {
+    if (x &lt; 2) return false;
+    for (let d = 2; d * d &lt;= x; d++) {
+        if (x % d === 0) return false;
+    }
+    return true;
+}
+function run() {
+    const n = Number(document.getElementById(&quot;n&quot;).value);
+    const out = document.getElementById(&quot;out&quot;);
+    if (!Number.isInteger(n) || n &lt; 1 || n &gt; 100000) {
+        out.textContent = &quot;1~100000 사이의 정수를 입력하세요.&quot;;
+        return;
+    }
+    let x = 1;
+    const primes = [];
+    while (primes.length &lt; n) {
+        x++;
+        if (isPrime(x)) primes.push(x);
+    }
+    out.textContent = primes.join(&quot; &quot;) + &quot;\n&quot; + n + &quot;번째 소수: &quot; + x;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></section><script>function isPrime(x) {
+    if (x < 2) return false;
+    for (let d = 2; d * d <= x; d++) {
+        if (x % d === 0) return false;
+    }
+    return true;
+}
+function run() {
+    const n = Number(document.getElementById("n").value);
+    const out = document.getElementById("out");
+    if (!Number.isInteger(n) || n < 1 || n > 100000) {
+        out.textContent = "1~100000 사이의 정수를 입력하세요.";
+        return;
+    }
+    let x = 1;
+    const primes = [];
+    while (primes.length < n) {
+        x++;
+        if (isPrime(x)) primes.push(x);
+    }
+    out.textContent = primes.join(" ") + "\n" + n + "번째 소수: " + x;
+}
+async function copyCode(btn,id){const el=document.getElementById(id);try{await navigator.clipboard.writeText(el.textContent);}catch(e){const t=document.createElement('textarea');t.value=el.textContent;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){btn.textContent='직접 선택하여 복사하세요';return;}}btn.textContent='복사 완료';setTimeout(()=>btn.textContent='코드 복사',1500);}
+</script></body></html>
